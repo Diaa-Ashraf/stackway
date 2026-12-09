@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PROCESS_STAGES, ProcessStage } from '@/content/site-data';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { Card3D } from '@/components/ui/Card3D';
 
 interface ProcessProps {
   lang?: 'en' | 'ar';
@@ -17,8 +18,8 @@ export function Process({ lang = 'en' }: ProcessProps) {
 
   return (
     <section id="process" className="py-24 md:py-32 border-b border-[var(--line)] bg-transparent relative">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16">
           <SectionHeader
             number="04"
             eyebrow={isAr ? 'منهجية ومراحل العمل' : 'PROCESS'}
@@ -32,10 +33,8 @@ export function Process({ lang = 'en' }: ProcessProps) {
           />
 
           {/* Dynamic Rolling Counter "01 / 06" */}
-          <div className="mt-6 md:mt-0 px-5 py-2.5 rounded-full border border-[var(--line)] bg-[#080d14] flex items-center gap-2 font-mono text-base font-bold shadow-xs">
-            <span className="text-[var(--accent)]">
-              {stage.step}
-            </span>
+          <div className="mt-6 md:mt-0 px-5 py-2.5 rounded-full border border-[var(--line-strong)] bg-[#0E0E10] flex items-center gap-2 font-mono text-base font-bold shadow-lg tabular-nums self-start md:self-auto">
+            <span className="text-[#EBD082]">{stage.step}</span>
             <span className="text-[var(--muted)]">/</span>
             <span className="text-[var(--muted)]">06</span>
           </div>
@@ -43,10 +42,8 @@ export function Process({ lang = 'en' }: ProcessProps) {
 
         {/* Desktop Split Rail Layout */}
         <div className="hidden lg:grid grid-cols-12 gap-12 items-start">
-          {/* Left: Interactive Stage Selector & Progress Line */}
           <div className="col-span-5 relative">
-            {/* Background vertical track */}
-            <div className="absolute top-4 bottom-4 left-6 rtl:left-auto rtl:right-6 w-[2px] bg-[var(--line)] -z-0" />
+            <div className="absolute top-4 bottom-4 start-6 w-[2px] bg-[var(--line)] -z-0" />
 
             <div className="space-y-4 relative z-10">
               {PROCESS_STAGES.map((s, idx) => {
@@ -54,18 +51,19 @@ export function Process({ lang = 'en' }: ProcessProps) {
                 return (
                   <button
                     key={s.step}
+                    type="button"
                     onClick={() => setActiveStage(idx)}
                     className={`w-full text-start p-4 rounded-2xl transition-all duration-300 flex items-center gap-5 cursor-pointer ${
                       isActive
-                        ? 'bg-[#080d14] border border-[var(--accent)]/40 shadow-lg shadow-[var(--accent)]/5 opacity-100'
-                        : 'opacity-40 hover:opacity-80 hover:bg-[#080d14]/50'
+                        ? 'obsidian-surface opacity-100'
+                        : 'opacity-50 hover:opacity-90 hover:bg-[#141417]/60 border border-transparent'
                     }`}
                   >
                     <div
-                      className={`w-10 h-10 rounded-full flex items-center justify-center font-mono text-sm font-bold transition-colors ${
+                      className={`w-10 h-10 rounded-full flex items-center justify-center font-mono text-sm font-bold transition-colors shrink-0 tabular-nums ${
                         isActive
-                          ? 'bg-[var(--accent)] text-[var(--stackway-black)] shadow-sm'
-                          : 'bg-[#05060a] border border-[var(--line)] text-[var(--muted)]'
+                          ? 'bg-gradient-to-br from-[#EBD082] to-[#D4AF37] text-[#070708] shadow-[0_4px_16px_rgba(212,175,55,0.4)]'
+                          : 'bg-[#070708] border border-[var(--line)] text-[var(--muted)]'
                       }`}
                     >
                       {s.step}
@@ -85,70 +83,69 @@ export function Process({ lang = 'en' }: ProcessProps) {
             </div>
           </div>
 
-          {/* Right: Stage Detail Spotlight Card */}
-          <div className="col-span-7 sticky top-32">
+          {/* Right: 3D Stage Detail Spotlight Card */}
+          <div className="col-span-7 sticky top-32 perspective-1200">
             <AnimatePresence mode="wait">
               <motion.div
                 key={stage.step}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="p-10 md:p-14 rounded-3xl border border-[var(--line)] bg-[#080d14] shadow-2xl relative overflow-hidden"
+                transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
               >
-                {/* Background Huge Number Motif */}
-                <div className="absolute -bottom-10 -right-6 rtl:-left-6 rtl:right-auto text-[180px] font-mono font-black text-white/[0.03] select-none pointer-events-none leading-none">
-                  {stage.step}
-                </div>
-
-                <div className="relative z-10 space-y-6">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--accent)]/30 bg-[var(--accent)]/10 text-[var(--accent)] mono-tag text-xs font-semibold">
-                    STAGE // {stage.step} OF 06
+                <Card3D intensity={5} className="p-10 md:p-14 rounded-3xl overflow-hidden">
+                  <div className="absolute -bottom-10 end-4 text-[180px] font-mono font-black text-[#D4AF37]/[0.05] select-none pointer-events-none leading-none tabular-nums">
+                    {stage.step}
                   </div>
 
-                  <h3 className="text-3xl md:text-5xl font-bold font-heading text-[var(--ink)]">
-                    {isAr ? stage.title.ar : stage.title.en}
-                  </h3>
-
-                  <p className="text-lg md:text-xl text-[var(--muted)] leading-relaxed max-w-xl">
-                    {isAr ? stage.description.ar : stage.description.en}
-                  </p>
-
-                  {/* Output Chip */}
-                  <motion.div
-                    initial={{ opacity: 0, x: -16 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.15, duration: 0.3 }}
-                    className="pt-4"
-                  >
-                    <div className="inline-flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--line)] bg-[#05060a] shadow-xs">
-                      <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                      <span className="mono-tag text-xs text-[var(--muted)]">
-                        {isAr ? 'المخرجات المعتمدة:' : 'DELIVERABLE OUTPUT:'}
-                      </span>
-                      <span className="font-heading font-bold text-xs md:text-sm text-[var(--ink)]">
-                        {isAr ? stage.output.ar : stage.output.en}
-                      </span>
+                  <div className="relative z-10 space-y-6">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--line-strong)] bg-[var(--accent-light)] text-[#EBD082] mono-tag text-xs font-semibold tabular-nums">
+                      {isAr ? `المرحلة // ${stage.step} من 06` : `STAGE // ${stage.step} OF 06`}
                     </div>
-                  </motion.div>
-                </div>
+
+                    <h3 className="text-3xl md:text-5xl font-bold font-heading text-[var(--ink)]">
+                      {isAr ? stage.title.ar : stage.title.en}
+                    </h3>
+
+                    <p className="text-lg md:text-xl text-[var(--muted)] leading-relaxed max-w-xl">
+                      {isAr ? stage.description.ar : stage.description.en}
+                    </p>
+
+                    <motion.div
+                      initial={{ opacity: 0, x: isAr ? 12 : -12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.12, duration: 0.3 }}
+                      className="pt-4"
+                    >
+                      <div className="inline-flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--line)] bg-[#070708] shadow-xs">
+                        <div className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
+                        <span className="mono-tag text-xs text-[var(--muted)]">
+                          {isAr ? 'المخرجات المعتمدة:' : 'DELIVERABLE OUTPUT:'}
+                        </span>
+                        <span className="font-heading font-bold text-xs md:text-sm text-[var(--ink)]">
+                          {isAr ? stage.output.ar : stage.output.en}
+                        </span>
+                      </div>
+                    </motion.div>
+                  </div>
+                </Card3D>
               </motion.div>
             </AnimatePresence>
           </div>
         </div>
 
         {/* Mobile Vertical Timeline */}
-        <div className="lg:hidden space-y-6">
+        <div className="lg:hidden space-y-5">
           {PROCESS_STAGES.map((s) => (
             <div
               key={s.step}
-              className="p-6 rounded-2xl border border-[var(--line)] bg-[#080d14] space-y-3"
+              className="p-6 rounded-2xl obsidian-surface space-y-3"
             >
-              <div className="flex items-center justify-between">
-                <span className="mono-tag text-xs font-bold text-[var(--accent)]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="mono-tag text-xs font-bold text-[#EBD082] tabular-nums">
                   {s.step} / 06
                 </span>
-                <span className="mono-tag text-[10px] px-2 py-0.5 rounded bg-[var(--surface)] border border-[var(--line)] text-[var(--muted)]">
+                <span className="mono-tag text-[10px] px-2.5 py-0.5 rounded bg-[#070708] border border-[var(--line)] text-[var(--muted)]">
                   {isAr ? s.output.ar : s.output.en}
                 </span>
               </div>

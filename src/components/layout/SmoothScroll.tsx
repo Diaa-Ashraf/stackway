@@ -31,15 +31,20 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
 
     lenisRef.current = lenis;
 
+    let animId = 0;
+    let destroyed = false;
+
     function raf(time: number) {
+      if (destroyed) return;
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      animId = requestAnimationFrame(raf);
     }
 
-    const animId = requestAnimationFrame(raf);
+    animId = requestAnimationFrame(raf);
 
     return () => {
-      cancelAnimationFrame(animId);
+      destroyed = true;
+      if (animId) cancelAnimationFrame(animId);
       lenis.destroy();
     };
   }, []);

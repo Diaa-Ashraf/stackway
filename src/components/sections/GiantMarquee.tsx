@@ -31,7 +31,7 @@ export function GiantMarquee({ lang = 'en' }: GiantMarqueeProps) {
   }, []);
 
   return (
-    <div dir="ltr" className="py-6 md:py-10 overflow-hidden border-b border-[var(--line)] bg-[#05060a] select-none">
+    <div dir="ltr" className="py-6 md:py-10 overflow-hidden border-b border-[var(--line)] bg-[#070708] select-none">
       <div
         className={`flex whitespace-nowrap will-change-transform ${
           scrollDir === 'left' ? 'animate-marquee-giant' : 'animate-marquee-right'
@@ -42,8 +42,8 @@ export function GiantMarquee({ lang = 'en' }: GiantMarqueeProps) {
             key={i}
             className="text-[10vw] font-black tracking-tighter uppercase font-heading text-transparent transition-all duration-300"
             style={{
-              WebkitTextStroke: '1px rgba(156, 163, 175, 0.25)',
-              opacity: 0.35,
+              WebkitTextStroke: '1px rgba(212, 175, 55, 0.28)',
+              opacity: 0.45,
             }}
           >
             {phrase}

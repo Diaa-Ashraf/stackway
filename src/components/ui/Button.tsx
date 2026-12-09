@@ -30,7 +30,7 @@ export function Button({
   disabled = false,
 }: ButtonProps) {
   const baseClasses =
-    'group inline-flex items-center justify-center font-bold rounded-lg transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5 active:translate-y-0 select-none';
+    'group inline-flex items-center justify-center font-bold rounded-xl transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5 active:translate-y-0 select-none';
 
   const sizeClasses = {
     sm: 'text-xs px-3.5 py-2 gap-1.5',
@@ -40,13 +40,13 @@ export function Button({
 
   const variantClasses = {
     primary:
-      'bg-[var(--accent)] text-[var(--stackway-black)] hover:brightness-110 shadow-[0_4px_24px_-4px_var(--accent-glow)] font-bold',
+      'bg-gradient-to-r from-[#EBD082] via-[#D4AF37] to-[#B89027] text-[#070708] hover:brightness-110 shadow-[0_10px_28px_-6px_rgba(212,175,55,0.45),inset_0_1px_0_rgba(255,255,255,0.4)] font-bold',
     secondary:
-      'bg-[var(--surface)] border border-[var(--line-strong)] text-white hover:border-[var(--accent)]/50 hover:bg-[var(--surface-strong)] backdrop-blur-md font-semibold',
+      'bg-[#141417]/90 border border-[var(--line-strong)] text-[#F7F6F2] hover:border-[#D4AF37] hover:bg-[#1C1C21] backdrop-blur-md shadow-[0_8px_24px_-8px_rgba(0,0,0,0.75)] font-semibold',
     accent:
-      'bg-[var(--accent)] text-[var(--stackway-black)] hover:brightness-110 shadow-[0_6px_28px_-6px_var(--accent-glow)] font-bold',
+      'bg-gradient-to-r from-[#EBD082] via-[#D4AF37] to-[#B89027] text-[#070708] hover:brightness-110 shadow-[0_10px_30px_-6px_rgba(212,175,55,0.45)] font-bold',
     ghost:
-      'bg-transparent text-[var(--muted)] hover:text-white hover:bg-[var(--surface)]',
+      'bg-transparent text-[var(--muted)] hover:text-[#F7F6F2] hover:bg-[var(--surface)]',
   }[variant];
 
   const content = (

@@ -5,7 +5,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { SERVICES_LIST } from '@/content/site-data';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Button } from '@/components/ui/Button';
-import { Check, ArrowRight, ArrowLeft, Send, Sparkles } from 'lucide-react';
+import { Card3D } from '@/components/ui/Card3D';
+import { Check, ArrowLeft } from 'lucide-react';
 
 interface StartProjectViewProps {
   lang?: 'en' | 'ar';
@@ -91,12 +92,12 @@ export function StartProjectView({ lang = 'en' }: StartProjectViewProps) {
 
   return (
     <div className="relative isolate overflow-hidden pt-28 pb-20 md:pt-40 md:pb-32 bg-[var(--bg)] min-h-screen">
-      {/* Subtle Tech Grid Mask & Ambient Top Glow matching HomePage & Work */}
-      <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-70 pointer-events-none" />
+      <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-60 pointer-events-none" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(140,92,255,0.15),transparent)]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(212,175,55,0.14),transparent)]"
       />
+
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <SectionHeader
           number="01"
@@ -109,13 +110,13 @@ export function StartProjectView({ lang = 'en' }: StartProjectViewProps) {
           }
         />
 
-        {/* Multi-step Animated Progress Bar */}
+        {/* Progress Bar */}
         <div className="mb-8 sm:mb-12">
-          <div className="flex items-center justify-between text-xs font-mono text-[var(--muted)] mb-3">
+          <div className="flex items-center justify-between text-xs font-mono text-[var(--muted)] mb-3 tabular-nums">
             <span>
               {isAr ? `الخطوة ${currentStep} من 3` : `STEP 0${currentStep} OF 03`}
             </span>
-            <span className="text-[var(--accent)] font-bold">
+            <span className="text-[#EBD082] font-bold">
               {currentStep === 1
                 ? isAr
                   ? 'اختيار الخدمات'
@@ -130,23 +131,24 @@ export function StartProjectView({ lang = 'en' }: StartProjectViewProps) {
             </span>
           </div>
 
-          <div className="h-2 w-full rounded-full bg-[var(--line)] overflow-hidden">
+          <div className="h-2 w-full rounded-full bg-[#141417] border border-[var(--line)] overflow-hidden">
             <motion.div
-              className="h-full bg-[var(--accent)]"
-              initial={{ width: '33%' }}
+              className="h-full w-full bg-gradient-to-r rtl:bg-gradient-to-l from-[#9B7822] via-[#EBD082] to-[#D4AF37] origin-left rtl:origin-right"
+              initial={{ scaleX: 0.33 }}
               animate={{
-                width: currentStep === 1 ? '33%' : currentStep === 2 ? '66%' : '100%',
+                scaleX: currentStep === 1 ? 0.33 : currentStep === 2 ? 0.66 : 1,
               }}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.35 }}
             />
           </div>
         </div>
 
-        {/* Wizard Card Container */}
-        <div className="p-5 sm:p-8 md:p-14 rounded-3xl border border-[var(--line)] bg-[#070b14]/90 backdrop-blur-xl shadow-2xl relative overflow-hidden">
-          {/* Ambient Corner Glows */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-[radial-gradient(ellipse_at_top_right,rgba(0,242,254,0.1),transparent_70%)] pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[radial-gradient(ellipse_at_bottom_left,rgba(140,92,255,0.1),transparent_70%)] pointer-events-none" />
+        {/* 3D Wizard Card Container */}
+        <Card3D intensity={3} className="p-5 sm:p-8 md:p-14 rounded-3xl overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="absolute top-0 inset-x-0 h-72 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.12),transparent_70%)] pointer-events-none"
+          />
 
           <AnimatePresence mode="wait">
             {submitted ? (
@@ -158,11 +160,11 @@ export function StartProjectView({ lang = 'en' }: StartProjectViewProps) {
                 transition={{ duration: 0.4 }}
                 className="text-center py-12 space-y-6 relative z-10"
               >
-                <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto border border-emerald-500/20 shadow-[0_0_25px_rgba(16,185,129,0.2)]">
+                <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto border border-emerald-500/30 shadow-[0_0_25px_rgba(16,185,129,0.2)]">
                   <Check size={32} />
                 </div>
 
-                <h3 className="text-3xl font-heading font-bold text-white">
+                <h3 className="text-3xl font-heading font-bold text-[#F7F6F2]">
                   {isAr ? 'تم استلام طلبك بنجاح!' : 'Inquiry Received Successfully!'}
                 </h3>
 
@@ -180,7 +182,6 @@ export function StartProjectView({ lang = 'en' }: StartProjectViewProps) {
               </motion.div>
             ) : (
               <div key={`step-${currentStep}`} className="relative z-10">
-                {/* STEP 1: Capabilities Selection */}
                 {currentStep === 1 && (
                   <motion.div
                     initial={{ opacity: 0, y: 15 }}
@@ -189,264 +190,260 @@ export function StartProjectView({ lang = 'en' }: StartProjectViewProps) {
                     transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                     className="space-y-6"
                   >
-                  <div>
-                    <h3 className="text-2xl font-heading font-bold text-[var(--ink)] mb-1">
-                      {isAr ? 'ما هي التخصصات التي تحتاجها في مشروعك؟' : 'Which capabilities does your project require?'}
-                    </h3>
-                    <p className="text-xs md:text-sm text-[var(--muted)]">
-                      {isAr ? 'يمكنك اختيار أكثر من تخصص معاً.' : 'Select all disciplines that apply to your scope.'}
-                    </p>
-                  </div>
+                    <div>
+                      <h3 className="text-2xl font-heading font-bold text-[#F7F6F2] mb-1">
+                        {isAr ? 'ما هي التخصصات التي تحتاجها في مشروعك؟' : 'Which capabilities does your project require?'}
+                      </h3>
+                      <p className="text-xs md:text-sm text-[var(--muted)]">
+                        {isAr ? 'يمكنك اختيار أكثر من تخصص معاً.' : 'Select all disciplines that apply to your scope.'}
+                      </p>
+                    </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 max-h-[380px] overflow-y-auto pe-2">
-                    {SERVICES_LIST.map((s) => {
-                      const isSelected = selectedServices.includes(s.id);
-                      return (
-                        <button
-                          key={s.id}
-                          type="button"
-                          onClick={() => toggleService(s.id)}
-                          className={`p-3.5 rounded-2xl border text-start transition-all cursor-pointer flex items-center justify-between ${
-                            isSelected
-                              ? 'border-[var(--accent)] bg-[var(--accent-light)] text-[var(--ink)] ring-1 ring-[var(--accent)]'
-                              : 'border-[var(--line)] bg-[var(--bg)] text-[var(--muted)] hover:border-[var(--ink)] hover:text-[var(--ink)]'
-                          }`}
-                        >
-                          <div>
-                            <div className="font-mono text-[10px] text-[var(--muted)] mb-0.5">
-                              {s.code}
-                            </div>
-                            <div className="font-heading font-semibold text-xs md:text-sm">
-                              {isAr ? s.title.ar : s.title.en}
-                            </div>
-                          </div>
-
-                          <div
-                            className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 border ${
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 max-h-[380px] overflow-y-auto pe-2">
+                      {SERVICES_LIST.map((s) => {
+                        const isSelected = selectedServices.includes(s.id);
+                        return (
+                          <button
+                            key={s.id}
+                            type="button"
+                            onClick={() => toggleService(s.id)}
+                            className={`p-3.5 rounded-2xl border text-start transition-all cursor-pointer flex items-center justify-between ${
                               isSelected
-                                ? 'bg-[var(--accent)] text-white border-transparent'
-                                : 'border-[var(--line)]'
+                                ? 'border-[#D4AF37] bg-[var(--accent-light)] text-[#F7F6F2] ring-1 ring-[#D4AF37]/60'
+                                : 'border-[var(--line)] bg-[#070708] text-[var(--muted)] hover:border-[var(--line-strong)] hover:text-[#F7F6F2]'
                             }`}
                           >
-                            {isSelected && <Check size={12} />}
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
+                            <div>
+                              <div className="font-mono text-[10px] text-[var(--muted)] mb-0.5">
+                                {s.code}
+                              </div>
+                              <div className="font-heading font-semibold text-xs md:text-sm">
+                                {isAr ? s.title.ar : s.title.en}
+                              </div>
+                            </div>
 
-                  {errors.services && (
-                    <p className="text-xs text-red-500 font-medium">{errors.services}</p>
-                  )}
-
-                  <div className="pt-6 border-t border-[var(--line)] flex justify-end">
-                    <Button onClick={handleNext} variant="primary" size="lg">
-                      {isAr ? 'متابعة الخطوة التالية' : 'Proceed to Timeline'}
-                    </Button>
-                  </div>
-                </motion.div>
-              )}
-
-              {/* STEP 2: Budget & Timeline */}
-              {currentStep === 2 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -15 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="space-y-8"
-                >
-                  <div>
-                    <h3 className="text-2xl font-heading font-bold text-white mb-1">
-                      {isAr ? 'ما هي الميزانية التقديرية والجدول الزمني؟' : 'What is your investment range & timeline?'}
-                    </h3>
-                    <p className="text-xs md:text-sm text-[var(--muted)]">
-                      {isAr ? 'يساعدنا هذا في تخصيص الفريق الهندسي الأنسب لاحتياجاتك.' : 'This helps us assemble the optimal squad and development cadence.'}
-                    </p>
-                  </div>
-
-                  {/* Budget Options */}
-                  <div className="space-y-3">
-                    <span className="mono-tag text-xs text-[var(--muted)] block">
-                      // ESTIMATED INVESTMENT TIER
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {budgetOptions.map((b) => (
-                        <button
-                          key={b.label}
-                          type="button"
-                          onClick={() => setBudget(b.label)}
-                          className={`p-4 rounded-2xl border text-start transition-all cursor-pointer ${
-                            budget === b.label
-                              ? 'border-[var(--accent)] bg-[var(--accent-light)] text-white ring-1 ring-[var(--accent)] shadow-[0_0_20px_rgba(0,242,254,0.15)]'
-                              : 'border-[var(--line)] bg-[#05060a]/80 text-[var(--muted)] hover:border-[var(--line-strong)] hover:text-white'
-                          }`}
-                        >
-                          <div className="font-heading font-bold text-base text-white mb-1">
-                            {b.label}
-                          </div>
-                          <div className="text-xs text-[var(--muted)]">{b.desc}</div>
-                        </button>
-                      ))}
+                            <div
+                              className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 border ${
+                                isSelected
+                                  ? 'bg-[#D4AF37] text-[#070708] border-transparent'
+                                  : 'border-[var(--line)]'
+                              }`}
+                            >
+                              {isSelected && <Check size={12} />}
+                            </div>
+                          </button>
+                        );
+                      })}
                     </div>
-                  </div>
 
-                  {/* Timeline Options */}
-                  <div className="space-y-3">
-                    <span className="mono-tag text-xs text-[var(--muted)] block">
-                      // EXPECTED DELIVERY CADENCE
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
-                      {timelineOptions.map((t) => (
-                        <button
-                          key={t.label}
-                          type="button"
-                          onClick={() => setTimeline(t.label)}
-                          className={`p-3 sm:p-3.5 rounded-xl border text-center transition-all cursor-pointer ${
-                            timeline === t.label
-                              ? 'border-[var(--accent)] bg-[var(--accent-light)] text-white ring-1 ring-[var(--accent)] shadow-[0_0_15px_rgba(0,242,254,0.15)]'
-                              : 'border-[var(--line)] bg-[#05060a]/80 text-[var(--muted)] hover:border-[var(--line-strong)] hover:text-white'
-                          }`}
-                        >
-                          <div className="font-medium text-xs text-white">{t.label}</div>
-                        </button>
-                      ))}
+                    {errors.services && (
+                      <p className="text-xs text-red-400 font-medium">{errors.services}</p>
+                    )}
+
+                    <div className="pt-6 border-t border-[var(--line)] flex justify-end">
+                      <Button onClick={handleNext} variant="primary" size="lg">
+                        {isAr ? 'متابعة الخطوة التالية' : 'Proceed to Timeline'}
+                      </Button>
                     </div>
-                  </div>
+                  </motion.div>
+                )}
 
-                  <div className="pt-6 border-t border-[var(--line)] flex items-center justify-between">
-                    <button
-                      type="button"
-                      onClick={() => setCurrentStep(1)}
-                      className="px-4 py-2 text-xs font-mono text-[var(--muted)] hover:text-white flex items-center gap-1.5 cursor-pointer transition-colors"
-                    >
-                      <ArrowLeft size={14} className="rtl:rotate-180" />
-                      <span>{isAr ? 'الرجوع' : 'Back'}</span>
-                    </button>
+                {currentStep === 2 && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 15 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -15 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="space-y-8"
+                  >
+                    <div>
+                      <h3 className="text-2xl font-heading font-bold text-[#F7F6F2] mb-1">
+                        {isAr ? 'ما هي الميزانية التقديرية والجدول الزمني؟' : 'What is your investment range & timeline?'}
+                      </h3>
+                      <p className="text-xs md:text-sm text-[var(--muted)]">
+                        {isAr ? 'يساعدنا هذا في تخصيص الفريق الهندسي الأنسب لاحتياجاتك.' : 'This helps us assemble the optimal squad and development cadence.'}
+                      </p>
+                    </div>
 
-                    <Button onClick={handleNext} variant="primary" size="lg">
-                      {isAr ? 'متابعة الخطوة الأخيرة' : 'Proceed to Details'}
-                    </Button>
-                  </div>
-                </motion.div>
-              )}
+                    <div className="space-y-3">
+                      <span className="mono-tag text-xs text-[var(--muted)] block">
+                        // ESTIMATED INVESTMENT TIER
+                      </span>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {budgetOptions.map((b) => (
+                          <button
+                            key={b.label}
+                            type="button"
+                            onClick={() => setBudget(b.label)}
+                            className={`p-4 rounded-2xl border text-start transition-all cursor-pointer ${
+                              budget === b.label
+                                ? 'border-[#D4AF37] bg-[var(--accent-light)] text-[#F7F6F2] ring-1 ring-[#D4AF37]/60 shadow-[0_0_20px_rgba(212,175,55,0.16)]'
+                                : 'border-[var(--line)] bg-[#070708] text-[var(--muted)] hover:border-[var(--line-strong)] hover:text-[#F7F6F2]'
+                            }`}
+                          >
+                            <div className="font-heading font-bold text-base text-[#F7F6F2] mb-1 tabular-nums">
+                              {b.label}
+                            </div>
+                            <div className="text-xs text-[var(--muted)]">{b.desc}</div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
 
-              {/* STEP 3: Details & Contact */}
-              {currentStep === 3 && (
-                <motion.form
-                  onSubmit={handleSubmit}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -15 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="space-y-6"
-                >
-                  <div>
-                    <h3 className="text-2xl font-heading font-bold text-white mb-1">
-                      {isAr ? 'تفاصيل المشروع ومعلومات التواصل' : 'Project overview & contact details'}
-                    </h3>
-                    <p className="text-xs md:text-sm text-[var(--muted)]">
-                      {isAr ? 'أين يمكننا إرسال التحليل الهندسي والخطة المبدئية؟' : 'Where should we deliver your engineering roadmap?'}
-                    </p>
-                  </div>
+                    <div className="space-y-3">
+                      <span className="mono-tag text-xs text-[var(--muted)] block">
+                        // EXPECTED DELIVERY CADENCE
+                      </span>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+                        {timelineOptions.map((t) => (
+                          <button
+                            key={t.label}
+                            type="button"
+                            onClick={() => setTimeline(t.label)}
+                            className={`p-3 sm:p-3.5 rounded-xl border text-center transition-all cursor-pointer ${
+                              timeline === t.label
+                                ? 'border-[#D4AF37] bg-[var(--accent-light)] text-[#F7F6F2] ring-1 ring-[#D4AF37]/60'
+                                : 'border-[var(--line)] bg-[#070708] text-[var(--muted)] hover:border-[var(--line-strong)] hover:text-[#F7F6F2]'
+                            }`}
+                          >
+                            <div className="font-medium text-xs text-[#F7F6F2]">{t.label}</div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="pt-6 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setCurrentStep(1)}
+                        className="px-4 py-2 text-xs font-mono text-[var(--muted)] hover:text-[#EBD082] flex items-center gap-1.5 cursor-pointer transition-colors"
+                      >
+                        <ArrowLeft size={14} className="rtl:rotate-180" />
+                        <span>{isAr ? 'الرجوع' : 'Back'}</span>
+                      </button>
+
+                      <Button onClick={handleNext} variant="primary" size="lg">
+                        {isAr ? 'متابعة الخطوة الأخيرة' : 'Proceed to Details'}
+                      </Button>
+                    </div>
+                  </motion.div>
+                )}
+
+                {currentStep === 3 && (
+                  <motion.form
+                    onSubmit={handleSubmit}
+                    initial={{ opacity: 0, y: 15 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -15 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="space-y-6"
+                  >
+                    <div>
+                      <h3 className="text-2xl font-heading font-bold text-[#F7F6F2] mb-1">
+                        {isAr ? 'تفاصيل المشروع ومعلومات التواصل' : 'Project overview & contact details'}
+                      </h3>
+                      <p className="text-xs md:text-sm text-[var(--muted)]">
+                        {isAr ? 'أين يمكننا إرسال التحليل الهندسي والخطة المبدئية؟' : 'Where should we deliver your engineering roadmap?'}
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-mono text-[var(--muted)] mb-1.5">
+                          {isAr ? 'الاسم الكامل *' : 'YOUR NAME *'}
+                        </label>
+                        <input
+                          type="text"
+                          value={formData.name}
+                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                          placeholder={isAr ? 'أحمد محمد' : 'Alexander Wright'}
+                          className="w-full px-4 py-3 rounded-xl border border-[var(--line)] bg-[#070708] text-sm text-[#F7F6F2] placeholder-[var(--muted)]/50 focus:outline-none focus:border-[#D4AF37] transition-colors"
+                        />
+                        {errors.name && <p className="text-[11px] text-red-400 mt-1">{errors.name}</p>}
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-mono text-[var(--muted)] mb-1.5">
+                          {isAr ? 'البريد الإلكتروني للعمل *' : 'WORK EMAIL *'}
+                        </label>
+                        <input
+                          type="email"
+                          value={formData.email}
+                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                          placeholder="name@company.com"
+                          className="w-full px-4 py-3 rounded-xl border border-[var(--line)] bg-[#070708] text-sm text-[#F7F6F2] placeholder-[var(--muted)]/50 focus:outline-none focus:border-[#D4AF37] transition-colors"
+                        />
+                        {errors.email && <p className="text-[11px] text-red-400 mt-1">{errors.email}</p>}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-mono text-[var(--muted)] mb-1.5">
+                          {isAr ? 'رقم الهاتف / واتساب *' : 'PHONE / WHATSAPP *'}
+                        </label>
+                        <input
+                          type="tel"
+                          value={formData.phone}
+                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                          placeholder="+20 111 000 0000"
+                          dir="ltr"
+                          className="w-full px-4 py-3 rounded-xl border border-[var(--line)] bg-[#070708] text-sm text-[#F7F6F2] placeholder-[var(--muted)]/50 focus:outline-none focus:border-[#D4AF37] transition-colors"
+                        />
+                        {errors.phone && <p className="text-[11px] text-red-400 mt-1">{errors.phone}</p>}
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-mono text-[var(--muted)] mb-1.5">
+                          {isAr ? 'اسم الشركة أو العلامة التجارية' : 'COMPANY OR BRAND'}
+                        </label>
+                        <input
+                          type="text"
+                          value={formData.company}
+                          onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                          placeholder={isAr ? 'اسم مؤسستك' : 'Acme Corporation'}
+                          className="w-full px-4 py-3 rounded-xl border border-[var(--line)] bg-[#070708] text-sm text-[#F7F6F2] placeholder-[var(--muted)]/50 focus:outline-none focus:border-[#D4AF37] transition-colors"
+                        />
+                      </div>
+                    </div>
+
                     <div>
                       <label className="block text-xs font-mono text-[var(--muted)] mb-1.5">
-                        {isAr ? 'الاسم الكامل *' : 'YOUR NAME *'}
+                        {isAr ? 'وصف موجز للمشروع أو التحدي' : 'BRIEF PROJECT NOTES & OBJECTIVES'}
                       </label>
-                      <input
-                        type="text"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder={isAr ? 'أحمد محمد' : 'Alexander Wright'}
-                        className="w-full px-4 py-3 rounded-xl border border-[var(--line)] bg-[#05060a]/80 text-sm text-white placeholder-[var(--muted)]/50 focus:outline-none focus:border-[var(--accent)] transition-colors"
-                      />
-                      {errors.name && <p className="text-[11px] text-red-500 mt-1">{errors.name}</p>}
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-mono text-[var(--muted)] mb-1.5">
-                        {isAr ? 'البريد الإلكتروني للعمل *' : 'WORK EMAIL *'}
-                      </label>
-                      <input
-                        type="email"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="name@company.com"
-                        className="w-full px-4 py-3 rounded-xl border border-[var(--line)] bg-[#05060a]/80 text-sm text-white placeholder-[var(--muted)]/50 focus:outline-none focus:border-[var(--accent)] transition-colors"
-                      />
-                      {errors.email && <p className="text-[11px] text-red-500 mt-1">{errors.email}</p>}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-mono text-[var(--muted)] mb-1.5">
-                        {isAr ? 'رقم الهاتف / واتساب *' : 'PHONE / WHATSAPP *'}
-                      </label>
-                      <input
-                        type="tel"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+20 111 000 0000"
-                        dir="ltr"
-                        className="w-full px-4 py-3 rounded-xl border border-[var(--line)] bg-[#05060a]/80 text-sm text-white placeholder-[var(--muted)]/50 focus:outline-none focus:border-[var(--accent)] transition-colors"
-                      />
-                      {errors.phone && <p className="text-[11px] text-red-500 mt-1">{errors.phone}</p>}
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-mono text-[var(--muted)] mb-1.5">
-                        {isAr ? 'اسم الشركة أو العلامة التجارية' : 'COMPANY OR BRAND'}
-                      </label>
-                      <input
-                        type="text"
-                        value={formData.company}
-                        onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                        placeholder={isAr ? 'اسم مؤسستك' : 'Acme Corporation'}
-                        className="w-full px-4 py-3 rounded-xl border border-[var(--line)] bg-[#05060a]/80 text-sm text-white placeholder-[var(--muted)]/50 focus:outline-none focus:border-[var(--accent)] transition-colors"
+                      <textarea
+                        rows={3}
+                        value={formData.notes}
+                        onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                        placeholder={
+                          isAr
+                            ? 'أخبرنا عن فكرتك، الميزات المستهدفة، أو المشكلة التي تريد حلها...'
+                            : 'Tell us what you want to build, current bottlenecks, or target deadlines...'
+                        }
+                        className="w-full px-4 py-3 rounded-xl border border-[var(--line)] bg-[#070708] text-sm text-[#F7F6F2] placeholder-[var(--muted)]/50 focus:outline-none focus:border-[#D4AF37] resize-none transition-colors"
                       />
                     </div>
-                  </div>
 
-                  <div>
-                    <label className="block text-xs font-mono text-[var(--muted)] mb-1.5">
-                      {isAr ? 'وصف موجز للمشروع أو التحدي' : 'BRIEF PROJECT NOTES & OBJECTIVES'}
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={formData.notes}
-                      onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                      placeholder={
-                        isAr
-                          ? 'أخبرنا عن فكرتك، الميزات المستهدفة، أو المشكلة التي تريد حلها...'
-                          : 'Tell us what you want to build, current bottlenecks, or target deadlines...'
-                      }
-                      className="w-full px-4 py-3 rounded-xl border border-[var(--line)] bg-[#05060a]/80 text-sm text-white placeholder-[var(--muted)]/50 focus:outline-none focus:border-[var(--accent)] resize-none transition-colors"
-                    />
-                  </div>
+                    <div className="pt-6 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setCurrentStep(2)}
+                        className="px-4 py-2 text-xs font-mono text-[var(--muted)] hover:text-[#EBD082] flex items-center gap-1.5 cursor-pointer transition-colors"
+                      >
+                        <ArrowLeft size={14} className="rtl:rotate-180" />
+                        <span>{isAr ? 'الرجوع' : 'Back'}</span>
+                      </button>
 
-                  <div className="pt-6 border-t border-[var(--line)] flex items-center justify-between">
-                    <button
-                      type="button"
-                      onClick={() => setCurrentStep(2)}
-                      className="px-4 py-2 text-xs font-mono text-[var(--muted)] hover:text-white flex items-center gap-1.5 cursor-pointer transition-colors"
-                    >
-                      <ArrowLeft size={14} className="rtl:rotate-180" />
-                      <span>{isAr ? 'الرجوع' : 'Back'}</span>
-                    </button>
-
-                    <Button type="submit" variant="primary" size="lg">
-                      {isAr ? 'إرسال طلب المشروع' : 'Submit Engineering Inquiry'}
-                    </Button>
-                  </div>
-                </motion.form>
-              )}
-            </div>
-          )}
+                      <Button type="submit" variant="primary" size="lg">
+                        {isAr ? 'إرسال طلب المشروع' : 'Submit Engineering Inquiry'}
+                      </Button>
+                    </div>
+                  </motion.form>
+                )}
+              </div>
+            )}
           </AnimatePresence>
-        </div>
+        </Card3D>
       </div>
     </div>
   );

@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { HOSTING_PLANS } from '@/content/site-data';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Button } from '@/components/ui/Button';
+import { Card3D } from '@/components/ui/Card3D';
 import { Check, ArrowUpRight, Zap, Shield, HardDrive, RefreshCw, Server, Headphones } from 'lucide-react';
 
 interface HostingSectionProps {
@@ -59,10 +60,10 @@ export function HostingSection({ lang = 'en' }: HostingSectionProps) {
 
   return (
     <section id="hosting" className="py-24 md:py-32 border-b border-[var(--line)] bg-transparent relative">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
           <SectionHeader
-            number="07"
+            number="08"
             eyebrow={isAr ? 'الاستضافة السحابية المدارة' : 'MANAGED CLOUD HOSTING'}
             title={
               isAr
@@ -79,29 +80,25 @@ export function HostingSection({ lang = 'en' }: HostingSectionProps) {
 
           <Link
             href={`${prefix}/hosting`}
-            className="mt-4 md:mt-0 text-sm font-mono text-[var(--accent)] hover:underline inline-flex items-center gap-1"
+            className="mt-4 md:mt-0 text-sm font-mono text-[var(--accent)] hover:text-[#EBD082] hover:underline inline-flex items-center gap-1"
           >
             <span>{isAr ? 'عرض مقارنة الخطط الكاملة' : 'All hosting plans'}</span>
             <ArrowUpRight size={14} className="rtl:scale-x-[-1]" />
           </Link>
         </div>
 
-        {/* 6 Features Strip */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
           {hostingFeatures.map((feat) => {
             const Icon = feat.icon;
             return (
-              <div
-                key={feat.num}
-                className="p-6 rounded-2xl border border-[var(--line)] bg-[#080d14] shadow-xs flex items-start gap-4 hover:border-[var(--accent)]/40 transition-colors"
-              >
-                <div className="p-3 rounded-xl bg-[var(--accent)]/10 text-[var(--accent)] shrink-0">
+              <Card3D key={feat.num} intensity={5} className="p-6 rounded-2xl flex items-start gap-4">
+                <div className="relative z-10 p-3 rounded-xl bg-[var(--accent-light)] border border-[var(--line-strong)] text-[#EBD082] shrink-0">
                   <Icon size={20} />
                 </div>
-                <div>
+                <div className="relative z-10">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="font-mono text-xs text-[var(--muted)]">{feat.num}</span>
-                    <h4 className="font-heading font-bold text-sm md:text-base text-[var(--ink)]">
+                    <span className="font-mono text-xs text-[var(--muted)] tabular-nums">{feat.num}</span>
+                    <h4 className="font-heading font-bold text-sm md:text-base text-[#F7F6F2]">
                       {isAr ? feat.title.ar : feat.title.en}
                     </h4>
                   </div>
@@ -109,14 +106,12 @@ export function HostingSection({ lang = 'en' }: HostingSectionProps) {
                     {isAr ? feat.text.ar : feat.text.en}
                   </p>
                 </div>
-              </div>
+              </Card3D>
             );
           })}
         </div>
 
-        {/* Plan Tabs & Currency Toggle Bar */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-6 mb-12 p-3 rounded-2xl border border-[var(--line)] bg-[#080d14]">
-          {/* Plan-type tabs */}
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-6 mb-12 p-3 rounded-2xl obsidian-surface">
           <div className="flex items-center justify-center sm:justify-start flex-wrap gap-2">
             {[
               { id: 'shared', label: isAr ? 'استضافة مشتركة' : 'Shared Hosting' },
@@ -125,56 +120,57 @@ export function HostingSection({ lang = 'en' }: HostingSectionProps) {
             ].map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setActivePlanTab(tab.id as any)}
+                type="button"
+                onClick={() => setActivePlanTab(tab.id as 'shared' | 'cloud' | 'email')}
                 className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                   activePlanTab === tab.id
-                    ? 'bg-[var(--accent)] text-[var(--stackway-black)] font-bold shadow-xs'
-                    : 'text-[var(--muted)] hover:text-[var(--ink)]'
+                    ? 'bg-gradient-to-r from-[#EBD082] to-[#D4AF37] text-[#070708] font-bold shadow-xs'
+                    : 'text-[var(--muted)] hover:text-[#F7F6F2]'
                 }`}
               >
                 {tab.label}
               </button>
             ))}
 
-            {/* Soon Tabs */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs text-[var(--muted)] opacity-60 cursor-not-allowed">
+            <div className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs text-[var(--muted)] opacity-75 cursor-not-allowed">
               <span>{isAr ? 'استضافة الموزعين' : 'Reseller Hosting'}</span>
-              <span className="mono-tag text-[9px] px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-400 font-bold">
+              <span className="mono-tag text-[9px] px-1.5 py-0.5 rounded bg-[var(--accent-light)] border border-[var(--line)] text-[#EBD082] font-bold">
                 {isAr ? 'قريباً' : 'SOON'}
               </span>
             </div>
 
-            <div className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs text-[var(--muted)] opacity-60 cursor-not-allowed">
+            <div className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs text-[var(--muted)] opacity-75 cursor-not-allowed">
               <span>{isAr ? 'خوادم مخصصة' : 'Dedicated Servers'}</span>
-              <span className="mono-tag text-[9px] px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-400 font-bold">
+              <span className="mono-tag text-[9px] px-1.5 py-0.5 rounded bg-[var(--accent-light)] border border-[var(--line)] text-[#EBD082] font-bold">
                 {isAr ? 'قريباً' : 'SOON'}
               </span>
             </div>
           </div>
 
-          {/* Currency Toggle & Billing label */}
           <div className="flex items-center justify-center gap-4 w-full lg:w-auto">
             <span className="text-xs font-mono text-[var(--muted)]">
               {isAr ? 'الفوترة سنوية' : 'Billed yearly'}
             </span>
 
-            <div className="p-1 rounded-full border border-[var(--line)] bg-[#05060a] flex items-center">
+            <div className="p-1 rounded-full border border-[var(--line)] bg-[#070708] flex items-center">
               <button
+                type="button"
                 onClick={() => setCurrency('EGP')}
                 className={`px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
                   currency === 'EGP'
-                    ? 'bg-[var(--accent)] text-[var(--stackway-black)] shadow-xs'
-                    : 'text-[var(--muted)] hover:text-[var(--ink)]'
+                    ? 'bg-gradient-to-r from-[#EBD082] to-[#D4AF37] text-[#070708]'
+                    : 'text-[var(--muted)] hover:text-[#F7F6F2]'
                 }`}
               >
                 EGP
               </button>
               <button
+                type="button"
                 onClick={() => setCurrency('USD')}
                 className={`px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
                   currency === 'USD'
-                    ? 'bg-[var(--accent)] text-[var(--stackway-black)] shadow-xs'
-                    : 'text-[var(--muted)] hover:text-[var(--ink)]'
+                    ? 'bg-gradient-to-r from-[#EBD082] to-[#D4AF37] text-[#070708]'
+                    : 'text-[var(--muted)] hover:text-[#F7F6F2]'
                 }`}
               >
                 USD
@@ -183,34 +179,27 @@ export function HostingSection({ lang = 'en' }: HostingSectionProps) {
           </div>
         </div>
 
-        {/* 3 Pricing Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 xl:gap-8 items-stretch mb-12">
           {HOSTING_PLANS.map((plan) => {
             const price = currency === 'EGP' ? `${plan.priceEGP.toLocaleString()} EGP` : `$${plan.priceUSD}`;
             const isPopular = plan.popular;
 
             return (
-              <div
+              <Card3D
                 key={plan.id}
-                className={`relative rounded-3xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-2 ${
-                  isPopular
-                    ? 'shimmer-border p-[2px] shadow-2xl ring-2 ring-[var(--accent)]/40 scale-[1.02] bg-[#0c1524]'
-                    : 'border border-[var(--line)] bg-[#080d14] p-8 md:p-10 shadow-sm'
+                intensity={6}
+                className={`rounded-3xl p-6 sm:p-7 xl:p-10 flex flex-col justify-between ${
+                  isPopular ? 'ring-1 ring-[#D4AF37]/60 xl:scale-[1.02]' : ''
                 }`}
               >
-                <div
-                  className={`${
-                    isPopular ? 'shimmer-inner rounded-[calc(1.5rem-2px)] p-8 md:p-10' : ''
-                  } flex flex-col justify-between h-full`}
-                >
+                <div className="relative z-10 flex flex-col justify-between h-full">
                   <div>
-                    {/* Header meta */}
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="font-heading font-extrabold text-2xl text-[var(--ink)]">
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span className="font-heading font-extrabold text-2xl text-[#F7F6F2]">
                         {isAr ? plan.name.ar : plan.name.en}
                       </span>
                       {isPopular && (
-                        <span className="mono-tag text-[10px] px-3 py-1 rounded-full bg-[var(--accent)] text-white font-bold shadow-xs">
+                        <span className="mono-tag text-[10px] px-3 py-1 rounded-full bg-gradient-to-r from-[#EBD082] to-[#D4AF37] text-[#070708] font-bold shrink-0">
                           {isAr ? 'الأكثر طلباً' : 'MOST CHOSEN'}
                         </span>
                       )}
@@ -220,17 +209,16 @@ export function HostingSection({ lang = 'en' }: HostingSectionProps) {
                       {isAr ? plan.tagline.ar : plan.tagline.en}
                     </p>
 
-                    {/* Price Rolling Container */}
                     <div className="mb-8 pb-6 border-b border-[var(--line)]">
-                      <div className="flex items-baseline gap-2">
+                      <div className="flex flex-wrap items-baseline gap-2">
                         <AnimatePresence mode="wait">
                           <motion.span
                             key={price}
-                            initial={{ opacity: 0, y: -16 }}
+                            initial={{ opacity: 0, y: -12 }}
                             animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: 16 }}
-                            transition={{ duration: 0.3 }}
-                            className="font-heading font-black text-4xl md:text-5xl text-[var(--ink)] tracking-tight"
+                            exit={{ opacity: 0, y: 12 }}
+                            transition={{ duration: 0.25 }}
+                            className="font-heading font-black text-3xl sm:text-4xl xl:text-5xl text-[#F7F6F2] tracking-tight tabular-nums"
                           >
                             {price}
                           </motion.span>
@@ -241,14 +229,13 @@ export function HostingSection({ lang = 'en' }: HostingSectionProps) {
                       </div>
                     </div>
 
-                    {/* Features checklist */}
                     <div className="space-y-3.5 mb-10">
                       <span className="mono-tag text-[11px] text-[var(--muted)] tracking-wider uppercase block">
                         {isAr ? '// المواصفات والمزايا:' : '// INCLUDED SPECIFICATIONS:'}
                       </span>
                       {(isAr ? plan.specs.ar : plan.specs.en).map((spec, i) => (
-                        <div key={i} className="flex items-start gap-3 text-xs md:text-sm text-[var(--ink)]">
-                          <div className="w-4 h-4 rounded-full bg-[var(--accent)]/15 text-[var(--accent)] flex items-center justify-center shrink-0 mt-0.5">
+                        <div key={i} className="flex items-start gap-3 text-xs md:text-sm text-[#D4D4D8]">
+                          <div className="w-4 h-4 rounded-full bg-[var(--accent-light)] text-[#EBD082] flex items-center justify-center shrink-0 mt-0.5">
                             <Check size={11} />
                           </div>
                           <span>{spec}</span>
@@ -257,24 +244,22 @@ export function HostingSection({ lang = 'en' }: HostingSectionProps) {
                     </div>
                   </div>
 
-                  {/* Order Button */}
                   <Button
                     href={`https://clients.stackway.net/cart.php?a=add&pid=${plan.id}`}
                     external
-                    variant={isPopular ? 'accent' : 'primary'}
+                    variant={isPopular ? 'accent' : 'secondary'}
                     size="lg"
                     className="w-full"
                   >
                     {isAr ? 'اشترك الآن وفعل استضافتك' : 'Order now'}
                   </Button>
                 </div>
-              </div>
+              </Card3D>
             );
           })}
         </div>
 
-        {/* Footnotes */}
-        <div className="p-6 rounded-2xl border border-[var(--line)] bg-[#080d14] text-[11px] text-[var(--muted)] leading-relaxed space-y-1">
+        <div className="p-6 rounded-2xl obsidian-surface text-[11px] text-[var(--muted)] leading-relaxed space-y-1">
           <p>
             {isAr
               ? '• نطاق .com: 971 جنيه مصري / سنوياً، ومجاني للسنة الأولى مع باقة Pro.'

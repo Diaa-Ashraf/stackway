@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { SERVICES_LIST } from '@/content/site-data';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Button } from '@/components/ui/Button';
+import { Card3D } from '@/components/ui/Card3D';
 import { ArrowUpRight } from 'lucide-react';
 
 interface WhatWeBuildProps {
@@ -17,12 +18,13 @@ export function WhatWeBuild({ lang = 'en' }: WhatWeBuildProps) {
   const prefix = isAr ? '/ar' : '';
   const [selectedId, setSelectedId] = useState<string>(SERVICES_LIST[0].id);
   const [userInteracted, setUserInteracted] = useState(false);
-  const autoTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const autoTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const selectedService = SERVICES_LIST.find((s) => s.id === selectedId) || SERVICES_LIST[0];
 
   useEffect(() => {
     if (userInteracted) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     autoTimerRef.current = setInterval(() => {
       setSelectedId((prev) => {
@@ -70,14 +72,15 @@ export function WhatWeBuild({ lang = 'en' }: WhatWeBuildProps) {
             return (
               <button
                 key={service.id}
+                type="button"
                 onClick={() => handleSelect(service.id)}
-                className={`shrink-0 px-3.5 sm:px-4 py-2 rounded-lg border text-xs font-medium transition-all ${
+                className={`shrink-0 px-3.5 sm:px-4 py-2 rounded-xl border text-xs font-medium transition-all ${
                   isSelected
-                    ? 'bg-[var(--accent)] text-[var(--stackway-black)] font-bold border-[var(--accent)]'
-                    : 'bg-[var(--surface)] text-[var(--muted)] border-[var(--line)]'
+                    ? 'bg-gradient-to-r from-[#EBD082] to-[#D4AF37] text-[#070708] font-bold border-[#EBD082]'
+                    : 'bg-[#0E0E10] text-[var(--muted)] border-[var(--line)]'
                 }`}
               >
-                <span className="font-mono me-1.5 opacity-70">{service.number}</span>
+                <span className="font-mono me-1.5 opacity-75 tabular-nums">{service.number}</span>
                 <span>{isAr ? service.title.ar : service.title.en}</span>
               </button>
             );
@@ -87,7 +90,7 @@ export function WhatWeBuild({ lang = 'en' }: WhatWeBuildProps) {
         {/* Desktop Split Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Column: Grouped Vertical Tabs */}
-          <div className="hidden lg:block lg:col-span-5 space-y-8 pr-4">
+          <div className="hidden lg:block lg:col-span-5 space-y-8 pe-4">
             {groups.map((group) => {
               const servicesInGroup = SERVICES_LIST.filter((s) => s.group === group.key);
 
@@ -103,23 +106,24 @@ export function WhatWeBuild({ lang = 'en' }: WhatWeBuildProps) {
                       return (
                         <button
                           key={service.id}
+                          type="button"
                           onClick={() => handleSelect(service.id)}
                           className={`relative w-full text-start px-4 py-3 rounded-xl transition-all duration-200 flex items-center justify-between group cursor-pointer ${
-                            isSelected ? 'text-white' : 'text-[var(--muted)] hover:text-white hover:bg-[var(--surface)]'
+                            isSelected ? 'text-[#F7F6F2]' : 'text-[var(--muted)] hover:text-[#F7F6F2] hover:bg-[#141417]/70'
                           }`}
                         >
                           {isSelected && (
                             <motion.div
                               layoutId="activeServiceTabPill"
-                              className="absolute inset-0 bg-[var(--surface-strong)] border border-[var(--line-strong)] rounded-xl -z-10 shadow-xs"
+                              className="absolute inset-0 bg-[#141417] border border-[var(--line-strong)] rounded-xl -z-10 shadow-[0_10px_28px_-10px_rgba(212,175,55,0.2)]"
                               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                             />
                           )}
 
                           <div className="flex items-center gap-3">
                             <span
-                              className={`font-mono text-xs font-semibold ${
-                                isSelected ? 'text-[var(--accent)]' : 'text-[var(--muted)]'
+                              className={`font-mono text-xs font-semibold tabular-nums ${
+                                isSelected ? 'text-[#EBD082]' : 'text-[var(--muted)]'
                               }`}
                             >
                               {service.number}
@@ -132,8 +136,8 @@ export function WhatWeBuild({ lang = 'en' }: WhatWeBuildProps) {
                           <span
                             className={`mono-tag text-[10px] px-2 py-0.5 rounded border ${
                               isSelected
-                                ? 'bg-[var(--accent-light)] border-[var(--accent)]/30 text-[var(--accent)] font-bold'
-                                : 'bg-[var(--surface)] border-[var(--line)] text-[var(--muted)]'
+                                ? 'bg-[var(--accent-light)] border-[var(--line-strong)] text-[#EBD082] font-bold'
+                                : 'bg-[#0E0E10] border-[var(--line-neutral)] text-[var(--muted)]'
                             }`}
                           >
                             {service.code}
@@ -149,7 +153,7 @@ export function WhatWeBuild({ lang = 'en' }: WhatWeBuildProps) {
             <div className="pt-4">
               <Link
                 href={`${prefix}/services`}
-                className="inline-flex items-center gap-2 text-sm font-mono text-[var(--accent)] hover:underline"
+                className="inline-flex items-center gap-2 text-sm font-mono text-[var(--accent)] hover:text-[#EBD082] hover:underline"
               >
                 <span>{isAr ? 'عرض كافة الخدمات بتفاصيلها الكاملة' : 'Explore all capabilities & scopes'}</span>
                 <ArrowUpRight size={14} className="rtl:scale-x-[-1]" />
@@ -157,146 +161,157 @@ export function WhatWeBuild({ lang = 'en' }: WhatWeBuildProps) {
             </div>
           </div>
 
-          {/* Right Column: Sticky Detail Panel */}
-          <div className="lg:col-span-7 sticky top-28">
+          {/* Right Column: Sticky 3D Detail Panel */}
+          <div className="lg:col-span-7 sticky top-28 perspective-1200">
             <AnimatePresence mode="wait">
               <motion.div
                 key={selectedService.id}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="p-5 sm:p-8 md:p-12 rounded-3xl border border-[var(--line)] bg-[#080d14] shadow-xl flex flex-col justify-between min-h-[420px] md:min-h-[500px]"
+                transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
               >
-                {/* Top Meta */}
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="mono-tag text-xs font-bold text-[var(--accent)] px-3 py-1 rounded-full bg-[var(--accent-light)] border border-[var(--accent)]/30">
-                      {selectedService.number} / {selectedService.code}
+                <Card3D intensity={5} className="p-5 sm:p-8 md:p-12 rounded-3xl flex flex-col justify-between min-h-[420px] md:min-h-[500px]">
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between mb-6">
+                      <span className="mono-tag text-xs font-bold text-[#EBD082] px-3 py-1 rounded-full bg-[var(--accent-light)] border border-[var(--line-strong)] tabular-nums">
+                        {selectedService.number} / {selectedService.code}
+                      </span>
+                      <span className="mono-tag text-xs text-[var(--muted)]">
+                        {isAr ? selectedService.groupName.ar : selectedService.groupName.en}
+                      </span>
+                    </div>
+
+                    <h3 className="text-xl sm:text-2xl md:text-3xl font-bold font-heading text-[#F7F6F2] mb-4">
+                      {isAr ? selectedService.title.ar : selectedService.title.en}
+                    </h3>
+
+                    <p className="text-base md:text-lg text-[#D4D4D8] font-medium mb-3 leading-relaxed">
+                      {isAr ? selectedService.subtitle.ar : selectedService.subtitle.en}
+                    </p>
+
+                    <p className="text-xs sm:text-sm md:text-base text-[var(--muted)] mb-8 leading-relaxed">
+                      {isAr ? selectedService.description.ar : selectedService.description.en}
+                    </p>
+
+                    <div className="space-y-2.5 mb-8 sm:mb-10">
+                      <span className="mono-tag text-xs text-[var(--muted)] tracking-wider uppercase block mb-1">
+                        {isAr ? '// مخرجات التنفيذ' : '// WHAT WE DELIVER'}
+                      </span>
+                      {(isAr ? selectedService.deliverables.ar : selectedService.deliverables.en).map((item, idx) => (
+                        <div key={idx} className="flex items-center gap-3 text-xs md:text-sm text-[var(--ink)]">
+                          <div className="w-1.5 h-1.5 rotate-45 bg-[var(--accent)] shrink-0" />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* 3D Layered Architectural Module Stage */}
+                  <div className="relative z-10 my-4 sm:my-6 p-4 sm:p-6 rounded-2xl border border-[var(--line)] bg-[#070708]/95 overflow-hidden">
+                    <div className="flex items-center justify-between mb-3 border-b border-[var(--line)] pb-2 text-[10px] font-mono text-[var(--muted)]">
+                      <span>SYSTEM_MODULE // {selectedService.code}</span>
+                      <span className="text-[#EBD082] tabular-nums">ONLINE // 99.9%</span>
+                    </div>
+
+                    <div className="h-32 flex items-center justify-center perspective-1200">
+                      <div
+                        className="w-full max-w-md flex items-center justify-center"
+                        style={{ transform: 'rotateX(10deg)' }}
+                      >
+                        <div className="w-full flex items-center justify-center">
+                          {selectedService.iconType === 'browser' && (
+                            <div
+                              className="w-full h-28 border border-[var(--line-strong)] rounded-xl p-3 flex flex-col justify-between bg-[#141417]/80 shadow-xl"
+                              style={{ transform: 'rotateX(8deg) rotateY(-4deg)' }}
+                            >
+                              <div className="flex items-center gap-2">
+                                <div className="w-2 h-2 rounded-full bg-[#D4AF37]" />
+                                <div className="w-2 h-2 rounded-full bg-[#D4D4D8]/60" />
+                                <div className="w-2 h-2 rounded-full bg-[#9A9892]/50" />
+                                <div className="h-2 w-36 bg-white/10 rounded-full ms-2" />
+                              </div>
+                              <div className="grid grid-cols-3 gap-2">
+                                <div className="h-12 bg-[var(--accent-light)] border border-[var(--line-strong)] rounded-lg" />
+                                <div className="h-12 bg-white/[0.04] border border-white/10 rounded-lg" />
+                                <div className="h-12 bg-white/[0.04] border border-white/10 rounded-lg" />
+                              </div>
+                            </div>
+                          )}
+
+                          {selectedService.iconType === 'phone' && (
+                            <div
+                              className="w-36 h-28 border-2 border-[var(--line-strong)] rounded-2xl p-2.5 flex flex-col justify-between bg-[#141417] shadow-2xl"
+                              style={{ transform: 'rotateY(-12deg) rotateX(8deg)' }}
+                            >
+                              <div className="w-8 h-1 bg-[#D4AF37]/60 rounded-full mx-auto" />
+                              <div className="space-y-1.5">
+                                <div className="h-2 w-full bg-[var(--accent-light)] border border-[var(--line)] rounded" />
+                                <div className="h-2 w-3/4 bg-white/10 rounded" />
+                              </div>
+                              <div className="w-4 h-4 rounded-full bg-gradient-to-br from-[#EBD082] to-[#D4AF37] mx-auto" />
+                            </div>
+                          )}
+
+                          {selectedService.iconType === 'cart' && (
+                            <div
+                              className="p-4 rounded-xl border border-[var(--line-strong)] bg-[#141417] flex items-center gap-3 shadow-2xl"
+                              style={{ transform: 'rotateX(8deg) rotateY(8deg)' }}
+                            >
+                              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#EBD082] to-[#D4AF37] text-[#070708] flex items-center justify-center font-bold text-xs">
+                                SHOP
+                              </div>
+                              <div>
+                                <div className="text-xs font-bold text-[#F7F6F2]">1-Click Fast Checkout</div>
+                                <div className="text-[10px] text-[#EBD082] font-mono tabular-nums">Conversion: 4.8%</div>
+                              </div>
+                            </div>
+                          )}
+
+                          {selectedService.iconType === 'nodes' && (
+                            <div className="flex items-center gap-3 sm:gap-4 flex-wrap justify-center">
+                              <div className="px-3 py-1.5 rounded-lg border border-[var(--line-strong)] bg-[var(--accent-light)] text-xs font-mono text-[#EBD082]">
+                                Core ERP
+                              </div>
+                              <div className="w-6 sm:w-8 h-0.5 bg-[#D4AF37]" />
+                              <div className="px-3 py-1.5 rounded-lg border border-[var(--line-neutral)] bg-[#141417] text-xs font-mono text-[#D4D4D8]">
+                                API Gateway
+                              </div>
+                              <div className="w-6 sm:w-8 h-0.5 bg-white/20" />
+                              <div className="px-3 py-1.5 rounded-lg border border-[var(--line-neutral)] bg-[#141417] text-xs font-mono text-[#D4D4D8]">
+                                Microservices
+                              </div>
+                            </div>
+                          )}
+
+                          {selectedService.iconType !== 'browser' &&
+                            selectedService.iconType !== 'phone' &&
+                            selectedService.iconType !== 'cart' &&
+                            selectedService.iconType !== 'nodes' && (
+                              <div className="p-3.5 rounded-xl border border-[var(--line-strong)] bg-[#141417] text-xs font-mono shadow-xl">
+                                <span className="text-[#EBD082] font-bold">{selectedService.code}</span> :: ACTIVE PROTOCOL
+                              </div>
+                            )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Bottom Action Link */}
+                  <div className="relative z-10 pt-4 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
+                    <Button
+                      href={`${prefix}/services/${selectedService.slug}`}
+                      variant="primary"
+                      size="md"
+                    >
+                      {isAr ? `استكشف ${selectedService.title.ar}` : `Explore ${selectedService.title.en}`}
+                    </Button>
+
+                    <span className="text-xs font-mono text-[var(--muted)] tabular-nums">
+                      EST_TIME // 2-4 WEEKS
                     </span>
-                    <span className="mono-tag text-xs text-[var(--muted)]">
-                      {isAr ? selectedService.groupName.ar : selectedService.groupName.en}
-                    </span>
                   </div>
-
-                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold font-heading text-white mb-4">
-                    {isAr ? selectedService.title.ar : selectedService.title.en}
-                  </h3>
-
-                  <p className="text-base md:text-lg text-[var(--ink)]/90 font-medium mb-3 leading-relaxed">
-                    {isAr ? selectedService.subtitle.ar : selectedService.subtitle.en}
-                  </p>
-
-                  <p className="text-xs sm:text-sm md:text-base text-[var(--muted)] mb-8 leading-relaxed">
-                    {isAr ? selectedService.description.ar : selectedService.description.en}
-                  </p>
-
-                  {/* Deliverables Bullet List */}
-                  <div className="space-y-2.5 mb-8 sm:mb-10">
-                    <span className="mono-tag text-xs text-[var(--muted)] tracking-wider uppercase block mb-1">
-                      {isAr ? '// مخرجات التنفيذ' : '// WHAT WE DELIVER'}
-                    </span>
-                    {(isAr ? selectedService.deliverables.ar : selectedService.deliverables.en).map((item, idx) => (
-                      <div key={idx} className="flex items-center gap-3 text-xs md:text-sm text-[var(--ink)]">
-                        <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Abstract Visual representation */}
-                <div className="my-4 sm:my-6 p-4 sm:p-6 rounded-2xl border border-[var(--line)] bg-[#05060a] overflow-hidden relative">
-                  <div className="flex items-center justify-between mb-3 border-b border-[var(--line)] pb-2 text-[10px] font-mono text-[var(--muted)]">
-                    <span>SYSTEM_MODULE // {selectedService.code}</span>
-                    <span className="text-[var(--accent)]">ONLINE // 99.9%</span>
-                  </div>
-
-                  <div className="h-32 flex items-center justify-center">
-                    {selectedService.iconType === 'browser' && (
-                      <div className="w-full h-full border border-dashed border-[var(--line)] rounded-lg p-3 flex flex-col justify-between bg-[var(--surface)]">
-                        <div className="flex items-center gap-2">
-                          <div className="w-2 h-2 rounded-full bg-red-400" />
-                          <div className="w-2 h-2 rounded-full bg-amber-400" />
-                          <div className="w-2 h-2 rounded-full bg-emerald-400" />
-                          <div className="h-2 w-36 bg-[var(--line)] rounded-full ms-2" />
-                        </div>
-                        <div className="grid grid-cols-3 gap-2">
-                          <div className="h-12 bg-[var(--accent-light)] border border-[var(--accent)]/30 rounded" />
-                          <div className="h-12 bg-[var(--line)]/50 rounded" />
-                          <div className="h-12 bg-[var(--line)]/50 rounded" />
-                        </div>
-                      </div>
-                    )}
-
-                    {selectedService.iconType === 'phone' && (
-                      <div className="w-36 h-28 border-2 border-[var(--line)] rounded-2xl p-2 flex flex-col justify-between bg-[var(--surface)]">
-                        <div className="w-8 h-1 bg-[var(--line)] rounded-full mx-auto" />
-                        <div className="space-y-1.5">
-                          <div className="h-2 w-full bg-[var(--accent-light)] rounded" />
-                          <div className="h-2 w-3/4 bg-[var(--line)] rounded" />
-                        </div>
-                        <div className="w-4 h-4 rounded-full bg-[var(--accent)] mx-auto" />
-                      </div>
-                    )}
-
-                    {selectedService.iconType === 'cart' && (
-                      <div className="flex items-center gap-4">
-                        <div className="p-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-[var(--accent)] text-[var(--stackway-black)] flex items-center justify-center font-bold text-xs">
-                            SHOP
-                          </div>
-                          <div>
-                            <div className="text-xs font-bold text-white">1-Click Fast Checkout</div>
-                            <div className="text-[10px] text-emerald-400 font-mono">Conversion: 4.8%</div>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {selectedService.iconType === 'nodes' && (
-                      <div className="flex items-center gap-4">
-                        <div className="px-3 py-1.5 rounded-lg border border-[var(--accent)] bg-[var(--accent-light)] text-xs font-mono text-[var(--accent)]">
-                          Core ERP
-                        </div>
-                        <div className="w-8 h-0.5 bg-[var(--accent)] animate-pulse" />
-                        <div className="px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] text-xs font-mono">
-                          API Gateway
-                        </div>
-                        <div className="w-8 h-0.5 bg-[var(--line)]" />
-                        <div className="px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] text-xs font-mono">
-                          Microservices
-                        </div>
-                      </div>
-                    )}
-
-                    {selectedService.iconType !== 'browser' &&
-                      selectedService.iconType !== 'phone' &&
-                      selectedService.iconType !== 'cart' &&
-                      selectedService.iconType !== 'nodes' && (
-                        <div className="flex items-center gap-4">
-                          <div className="p-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-mono">
-                            <span className="text-[var(--accent)] font-bold">{selectedService.code}</span> :: ACTIVE PROTOCOL
-                          </div>
-                        </div>
-                      )}
-                  </div>
-                </div>
-
-                {/* Bottom Action Link */}
-                <div className="pt-4 border-t border-[var(--line)] flex items-center justify-between">
-                  <Button
-                    href={`${prefix}/services/${selectedService.slug}`}
-                    variant="primary"
-                    size="md"
-                  >
-                    {isAr ? `استكشف ${selectedService.title.ar}` : `Explore ${selectedService.title.en}`}
-                  </Button>
-
-                  <span className="text-xs font-mono text-[var(--muted)]">
-                    EST_TIME // 2-4 WEEKS
-                  </span>
-                </div>
+                </Card3D>
               </motion.div>
             </AnimatePresence>
           </div>

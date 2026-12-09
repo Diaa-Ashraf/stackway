@@ -7,8 +7,7 @@ import { SelectedWork } from '@/components/sections/SelectedWork';
 import { Process } from '@/components/sections/Process';
 import { Technology } from '@/components/sections/Technology';
 import { DigitalInfrastructure } from '@/components/sections/DigitalInfrastructure';
-import { WhyWebonio } from '@/components/sections/WhyWebonio';
-import { Testimonials } from '@/components/sections/Testimonials';
+import { WhyStackway } from '@/components/sections/WhyStackway';
 import { InsightsSection } from '@/components/sections/InsightsSection';
 import { FinalCta } from '@/components/sections/FinalCta';
 
@@ -51,10 +50,7 @@ export function HomePage({ lang = 'en' }: HomePageProps) {
         <DigitalInfrastructure lang={lang} />
       </div>
       <div className="section-deferred">
-        <WhyWebonio lang={lang} />
-      </div>
-      <div className="section-deferred">
-        <Testimonials lang={lang} />
+        <WhyStackway lang={lang} />
       </div>
       <div className="section-deferred">
         <InsightsSection lang={lang} />

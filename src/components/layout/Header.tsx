@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, ArrowUpRight, ChevronDown, Server, Mail, Shield, HardDrive, ArrowRight, Search, Moon, User } from 'lucide-react';
+import { Menu, ArrowUpRight, ChevronDown, ArrowRight, Search, User } from 'lucide-react';
 import { MenuOverlay } from './MenuOverlay';
 import { SERVICES_LIST } from '@/content/site-data';
 
@@ -18,7 +18,8 @@ export function Header({ lang = 'en' }: HeaderProps) {
   const [servicesOpen, setServicesOpen] = useState(false);
   const pathname = usePathname();
 
-  const servicesTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const servicesTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const megaMenuContainerRef = useRef<HTMLDivElement | null>(null);
 
   const isAr = lang === 'ar' || pathname.startsWith('/ar');
   const prefix = isAr ? '/ar' : '';
@@ -38,10 +39,33 @@ export function Header({ lang = 'en' }: HeaderProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close dropdowns on route change
   useEffect(() => {
     setServicesOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    return () => {
+      if (servicesTimeoutRef.current) clearTimeout(servicesTimeoutRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!servicesOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setServicesOpen(false);
+    };
+    const handleClickOutside = (e: MouseEvent) => {
+      if (megaMenuContainerRef.current && !megaMenuContainerRef.current.contains(e.target as Node)) {
+        setServicesOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [servicesOpen]);
 
   const currentPathWithoutLang = isAr
     ? pathname.replace(/^\/ar/, '') || '/'
@@ -60,20 +84,20 @@ export function Header({ lang = 'en' }: HeaderProps) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-[#05060a]/90 backdrop-blur-xl py-3 border-b border-[var(--line)] shadow-xl'
+            ? 'bg-[#070708]/92 backdrop-blur-xl py-3 border-b border-[var(--line)] shadow-[0_12px_40px_rgba(0,0,0,0.8)]'
             : 'bg-transparent py-4 md:py-5 border-b border-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3 sm:gap-4">
-          {/* Logo with 3D Circular Badge & Modern Geometric Wordmark */}
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
+          {/* Logo with Metallic Gold 3D Badge */}
           <Link
             href={prefix || '/'}
             className="group flex items-center gap-2 sm:gap-3 transition-transform duration-200 hover:scale-[1.02] shrink-0"
-            aria-label="Stackway home"
+            aria-label={isAr ? 'الصفحة الرئيسية لستاك واي' : 'Stackway home'}
           >
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-[#d4af37]/60 shadow-[0_0_15px_rgba(212,175,55,0.3)] shrink-0 bg-black">
+            <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-[#D4AF37]/70 shadow-[0_0_20px_rgba(212,175,55,0.28)] shrink-0 bg-[#070708]">
               <Image
                 src="/images/stackway-brand-logo.webp"
                 alt="Stackway"
@@ -84,31 +108,31 @@ export function Header({ lang = 'en' }: HeaderProps) {
               />
             </div>
             <div className="flex flex-col" dir="ltr">
-              <span className="font-heading font-black text-xl sm:text-2xl tracking-tight bg-gradient-to-r from-white via-slate-100 to-[#d4af37] bg-clip-text text-transparent select-none leading-none">
-                STACKWAY<span className="text-[#d4af37]">.</span>
+              <span className="font-heading font-black text-lg sm:text-2xl tracking-tight gold-metallic-text select-none leading-none">
+                STACKWAY<span className="text-[#EBD082]">.</span>
               </span>
-              <span className="hidden sm:block text-[8px] sm:text-[9px] font-mono tracking-[0.2em] text-[#d4af37]/80 uppercase mt-0.5 select-none">
-                BUILD • GROW • TOGETHER
+              <span className="hidden sm:block text-[8px] sm:text-[9px] font-mono tracking-[0.2em] text-[#D4AF37]/85 uppercase mt-0.5 select-none">
+                BUILD · GROW · TOGETHER
               </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation (Matching Webonio Primary Navigation) */}
-          <nav aria-label="Primary" className="mx-auto hidden lg:flex items-center gap-1 xl:gap-2">
-            {/* Home Link */}
+          {/* Desktop Navigation */}
+          <nav aria-label={isAr ? 'التنقل الرئيسي' : 'Primary'} className="mx-auto hidden lg:flex items-center gap-0.5 xl:gap-1.5">
             <Link
               href={prefix || '/'}
-              className={`px-3.5 py-2 rounded-md text-xs xl:text-sm font-medium transition-colors ${
+              className={`px-2.5 xl:px-3.5 py-2 rounded-lg text-xs xl:text-sm font-medium transition-colors whitespace-nowrap ${
                 pathname === '/' || pathname === '/ar'
-                  ? 'text-white bg-[var(--surface-strong)]'
-                  : 'text-[var(--muted)] hover:text-white hover:bg-[var(--surface)]'
+                  ? 'text-[#F7F6F2] bg-[var(--surface-strong)] border border-[var(--line)]'
+                  : 'text-[var(--muted)] hover:text-[#F7F6F2] hover:bg-[var(--surface)]'
               }`}
             >
               {isAr ? 'الرئيسية' : 'Home'}
             </Link>
 
-            {/* Services Dropdown (Mega-Menu) */}
+            {/* Services Mega-Menu */}
             <div
+              ref={megaMenuContainerRef}
               className="relative"
               onMouseEnter={() => {
                 if (servicesTimeoutRef.current) clearTimeout(servicesTimeoutRef.current);
@@ -120,21 +144,22 @@ export function Header({ lang = 'en' }: HeaderProps) {
             >
               <button
                 type="button"
+                aria-expanded={servicesOpen}
+                aria-haspopup="true"
                 onClick={() => setServicesOpen(!servicesOpen)}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs xl:text-sm font-medium transition-colors cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 rounded-lg text-xs xl:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
                   servicesOpen || pathname.includes('/services')
-                    ? 'text-white bg-[var(--surface-strong)]'
-                    : 'text-[var(--muted)] hover:text-white hover:bg-[var(--surface)]'
+                    ? 'text-[#F7F6F2] bg-[var(--surface-strong)] border border-[var(--line)]'
+                    : 'text-[var(--muted)] hover:text-[#F7F6F2] hover:bg-[var(--surface)]'
                 }`}
               >
                 <span>{isAr ? 'الخدمات' : 'Services'}</span>
                 <ChevronDown
                   size={14}
-                  className={`transition-transform duration-200 ${servicesOpen ? 'rotate-180' : ''}`}
+                  className={`transition-transform duration-200 ${servicesOpen ? 'rotate-180 text-[#D4AF37]' : ''}`}
                 />
               </button>
 
-              {/* Mega-menu Popover Panel */}
               {servicesOpen && (
                 <div
                   className="fixed start-1/2 top-[4.5rem] -translate-x-1/2 rtl:translate-x-1/2 z-50 pt-2 w-[min(64rem,calc(100vw-3rem))]"
@@ -143,8 +168,7 @@ export function Header({ lang = 'en' }: HeaderProps) {
                   }}
                   onMouseLeave={() => setServicesOpen(false)}
                 >
-                  <div className="rounded-2xl border border-[var(--line-strong)] bg-[#080d14]/98 backdrop-blur-2xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)] overflow-hidden">
-                    {/* Header bar inside mega menu */}
+                  <div className="rounded-2xl obsidian-surface backdrop-blur-2xl shadow-[0_32px_90px_-15px_rgba(0,0,0,0.9)] overflow-hidden">
                     <div className="flex items-center justify-between border-b border-[var(--line)] px-6 py-3.5 bg-white/[0.02]">
                       <span className="font-mono text-xs tracking-wider uppercase text-[var(--accent)] font-semibold">
                         {isAr ? '// خمسة عشر تخصصاً هندسياً، فريق متكامل' : '// FIFTEEN SERVICES, ONE TEAM.'}
@@ -152,20 +176,19 @@ export function Header({ lang = 'en' }: HeaderProps) {
                       <Link
                         href={`${prefix}/services`}
                         onClick={() => setServicesOpen(false)}
-                        className="text-xs font-mono text-[var(--muted)] hover:text-white flex items-center gap-1"
+                        className="text-xs font-mono text-[var(--muted)] hover:text-[#EBD082] flex items-center gap-1"
                       >
                         <span>{isAr ? 'عرض كافة الخدمات' : 'View all capabilities'}</span>
                         <ArrowUpRight size={12} className="rtl:scale-x-[-1]" />
                       </Link>
                     </div>
 
-                    {/* 4 Columns Grid */}
                     <div className="grid grid-cols-4 gap-4 p-6">
                       {groups.map((group) => {
                         const items = SERVICES_LIST.filter((s) => s.group === group.key);
                         return (
                           <div key={group.key} className="space-y-2.5">
-                            <h4 className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]/80 pb-2 border-b border-[var(--line)]/50">
+                            <h4 className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] pb-2 border-b border-[var(--line)]">
                               {group.label}
                             </h4>
                             <ul className="space-y-1.5">
@@ -176,10 +199,10 @@ export function Header({ lang = 'en' }: HeaderProps) {
                                     onClick={() => setServicesOpen(false)}
                                     className="group flex items-center justify-between p-2 rounded-lg hover:bg-[var(--surface-strong)] transition-all"
                                   >
-                                    <span className="text-xs font-medium text-[var(--ink)]/90 group-hover:text-[var(--accent)] transition-colors line-clamp-1">
+                                    <span className="text-xs font-medium text-[var(--ink)]/90 group-hover:text-[#EBD082] transition-colors line-clamp-1">
                                       {isAr ? svc.title.ar : svc.title.en}
                                     </span>
-                                    <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-black/40 text-[var(--muted)] group-hover:text-[var(--accent)] border border-[var(--line)]">
+                                    <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#070708] text-[var(--muted)] group-hover:text-[var(--accent)] border border-[var(--line)]">
                                       {svc.code}
                                     </span>
                                   </Link>
@@ -195,100 +218,84 @@ export function Header({ lang = 'en' }: HeaderProps) {
               )}
             </div>
 
-            {/* Solutions Link */}
             <Link
               href={`${prefix}/solutions`}
-              className={`px-3.5 py-2 rounded-md text-xs xl:text-sm font-medium transition-colors ${
+              className={`px-2.5 xl:px-3.5 py-2 rounded-lg text-xs xl:text-sm font-medium transition-colors whitespace-nowrap ${
                 pathname.includes('/solutions')
-                  ? 'text-white bg-[var(--surface-strong)]'
-                  : 'text-[var(--muted)] hover:text-white hover:bg-[var(--surface)]'
+                  ? 'text-[#F7F6F2] bg-[var(--surface-strong)] border border-[var(--line)]'
+                  : 'text-[var(--muted)] hover:text-[#F7F6F2] hover:bg-[var(--surface)]'
               }`}
             >
               {isAr ? 'الحلول' : 'Solutions'}
             </Link>
 
-            {/* Work Link */}
             <Link
               href={`${prefix}/work`}
-              className={`px-3.5 py-2 rounded-md text-xs xl:text-sm font-medium transition-colors ${
+              className={`px-2.5 xl:px-3.5 py-2 rounded-lg text-xs xl:text-sm font-medium transition-colors whitespace-nowrap ${
                 pathname.includes('/work')
-                  ? 'text-white bg-[var(--surface-strong)]'
-                  : 'text-[var(--muted)] hover:text-white hover:bg-[var(--surface)]'
+                  ? 'text-[#F7F6F2] bg-[var(--surface-strong)] border border-[var(--line)]'
+                  : 'text-[var(--muted)] hover:text-[#F7F6F2] hover:bg-[var(--surface)]'
               }`}
             >
               {isAr ? 'أعمالنا' : 'Work'}
             </Link>
 
-            {/* Company Link */}
             <Link
               href={`${prefix}/company`}
-              className={`px-3.5 py-2 rounded-md text-xs xl:text-sm font-medium transition-colors ${
+              className={`px-2.5 xl:px-3.5 py-2 rounded-lg text-xs xl:text-sm font-medium transition-colors whitespace-nowrap ${
                 pathname.includes('/company')
-                  ? 'text-white bg-[var(--surface-strong)]'
-                  : 'text-[var(--muted)] hover:text-white hover:bg-[var(--surface)]'
+                  ? 'text-[#F7F6F2] bg-[var(--surface-strong)] border border-[var(--line)]'
+                  : 'text-[var(--muted)] hover:text-[#F7F6F2] hover:bg-[var(--surface)]'
               }`}
             >
               {isAr ? 'الشركة' : 'Company'}
             </Link>
 
-            {/* Insights Link */}
             <Link
               href={`${prefix}/insights`}
-              className={`px-3.5 py-2 rounded-md text-xs xl:text-sm font-medium transition-colors ${
+              className={`px-2.5 xl:px-3.5 py-2 rounded-lg text-xs xl:text-sm font-medium transition-colors whitespace-nowrap ${
                 pathname.includes('/insights')
-                  ? 'text-white bg-[var(--surface-strong)]'
-                  : 'text-[var(--muted)] hover:text-white hover:bg-[var(--surface)]'
+                  ? 'text-[#F7F6F2] bg-[var(--surface-strong)] border border-[var(--line)]'
+                  : 'text-[var(--muted)] hover:text-[#F7F6F2] hover:bg-[var(--surface)]'
               }`}
             >
               {isAr ? 'المقالات' : 'Insights'}
             </Link>
           </nav>
 
-          {/* Right Controls matching Webonio layout */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            {/* Search Icon Trigger */}
+          {/* Right Controls */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              aria-label="Search services, pages"
-              className="p-2 rounded-md text-[var(--muted)] hover:text-white hover:bg-[var(--surface)] transition-colors cursor-pointer"
+              aria-label={isAr ? 'البحث في الخدمات والصفحات' : 'Search services and pages'}
+              className="p-2 rounded-lg text-[var(--muted)] hover:text-[#EBD082] hover:bg-[var(--surface)] transition-colors cursor-pointer"
             >
               <Search size={17} />
             </button>
 
-            {/* Language Switch */}
             <Link
               href={switchLangHref}
-              className="px-2.5 py-1.5 rounded-md font-mono text-xs font-semibold text-[var(--muted)] hover:text-white hover:bg-[var(--surface)] transition-colors"
+              className="px-2 sm:px-2.5 py-1.5 rounded-lg font-mono text-xs font-semibold text-[var(--muted)] hover:text-[#EBD082] hover:bg-[var(--surface)] transition-colors"
               title={isAr ? 'Switch to English' : 'التحويل إلى العربية'}
             >
               {isAr ? 'EN' : 'AR'}
             </Link>
 
-            {/* Theme / Night indicator */}
-            <div
-              className="p-2 text-[var(--muted)] select-none hidden sm:block"
-              title="Night Mode"
-            >
-              <Moon size={16} />
-            </div>
-
-            {/* Login / Register Outline Button matching Webonio */}
             <a
               href="https://clients.stackway.net"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-md border border-[var(--line-strong)] bg-black/25 text-white hover:border-[var(--accent)]/50 hover:bg-[var(--surface-strong)] text-xs font-semibold tracking-wide backdrop-blur-sm transition-all"
+              className="hidden xl:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-[var(--line-strong)] bg-[#0E0E10]/85 text-[#F7F6F2] hover:border-[#D4AF37] hover:bg-[#141417] text-xs font-semibold tracking-wide backdrop-blur-sm transition-all whitespace-nowrap"
               title={isAr ? 'دخول / تسجيل حساب' : 'Login / Register'}
             >
               <User size={14} className="text-[var(--accent)]" />
               <span>{isAr ? 'تسجيل الدخول' : 'Login / Register'}</span>
             </a>
 
-            {/* Start a Project (Primary Solid Cyan Button matching Webonio) */}
             <Link
               href={`${prefix}/start`}
-              className="group hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[var(--accent)] text-[#05060a] text-xs font-bold hover:brightness-110 shadow-[0_4px_20px_-4px_rgba(52,209,209,0.45)] transition-all duration-200"
+              className="group hidden sm:inline-flex items-center gap-2 px-3.5 xl:px-4 py-2 rounded-lg bg-gradient-to-r from-[#EBD082] via-[#D4AF37] to-[#B89027] text-[#070708] text-xs font-bold hover:brightness-110 shadow-[0_6px_24px_-4px_rgba(212,175,55,0.45)] transition-all duration-200 whitespace-nowrap"
             >
               <span>{isAr ? 'ابدأ مشروعاً' : 'Start a Project'}</span>
               <ArrowRight
@@ -297,14 +304,14 @@ export function Header({ lang = 'en' }: HeaderProps) {
               />
             </Link>
 
-            {/* Menu Trigger Button */}
             <button
+              type="button"
               onClick={() => setMenuOpen(true)}
-              aria-label="Open menu"
-              className="flex items-center gap-1.5 px-3 py-2 rounded-md border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)]/50 transition-all cursor-pointer"
+              aria-label={isAr ? 'فتح القائمة' : 'Open menu'}
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)] transition-all cursor-pointer"
             >
               <Menu size={16} />
-              <span className="text-xs font-semibold uppercase tracking-wider hidden md:inline">
+              <span className="text-xs font-semibold uppercase tracking-wider hidden xl:inline">
                 {isAr ? 'القائمة' : 'Menu'}
               </span>
             </button>
@@ -312,7 +319,6 @@ export function Header({ lang = 'en' }: HeaderProps) {
         </div>
       </header>
 
-      {/* Fullscreen Overlay */}
       <MenuOverlay isOpen={menuOpen} onClose={() => setMenuOpen(false)} lang={lang} />
     </>
   );
