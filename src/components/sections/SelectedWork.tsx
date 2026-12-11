@@ -1,14 +1,14 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PROJECTS_LIST, ProjectItem } from '@/content/site-data';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Button } from '@/components/ui/Button';
 import { Card3D } from '@/components/ui/Card3D';
-import { Check, ArrowRight, ArrowLeft, ArrowUpRight, ExternalLink, Layers, Cpu, ShieldCheck } from 'lucide-react';
+import { ProjectDeviceShowcase3D } from '@/components/motion/ProjectDeviceShowcase3D';
+import { Check, ArrowRight, ArrowLeft, ArrowUpRight, Layers, Cpu, ShieldCheck } from 'lucide-react';
 
 interface SelectedWorkProps {
   lang?: 'en' | 'ar';
@@ -156,10 +156,10 @@ export function SelectedWork({ lang = 'en' }: SelectedWorkProps) {
         ) : (
           /* Active 3D Architectural Exhibition Stage when PROJECTS_LIST is populated */
           <div className="space-y-6">
-            <Card3D intensity={4} className="rounded-3xl p-5 sm:p-8 md:p-10 arch-corner-frame">
+            <Card3D intensity={4} className="group rounded-3xl p-5 sm:p-8 md:p-10 arch-corner-frame">
               <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 {/* 3D Visual Stage */}
-                <div className="lg:col-span-7 relative h-64 sm:h-80 md:h-96 rounded-2xl bg-[#070708] border border-[var(--line)] flex items-center justify-center overflow-hidden perspective-1200">
+                <div className="lg:col-span-7 relative h-72 sm:h-80 md:h-96 rounded-2xl bg-[#070708] border border-[var(--line)] flex items-center justify-center overflow-hidden perspective-1200">
                   <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-45 pointer-events-none" />
                   <div
                     aria-hidden="true"
@@ -176,21 +176,16 @@ export function SelectedWork({ lang = 'en' }: SelectedWorkProps) {
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.94, y: -10 }}
                       transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                      className="relative z-10 flex items-center justify-center p-6 w-full h-full"
+                      className="relative z-10 w-full h-full flex items-center justify-center"
                     >
-                      {currentProject.logo || currentProject.image ? (
-                        <Image
-                          src={currentProject.logo || currentProject.image}
-                          alt={isAr ? currentProject.title.ar : currentProject.title.en}
-                          width={360}
-                          height={180}
-                          className="object-contain max-h-[140px] sm:max-h-[180px] w-auto drop-shadow-[0_14px_34px_rgba(0,0,0,0.9)]"
-                        />
-                      ) : (
-                        <span className="font-heading font-black text-3xl gold-metallic-text">
-                          {isAr ? currentProject.title.ar : currentProject.title.en}
-                        </span>
-                      )}
+                      <ProjectDeviceShowcase3D
+                        title={isAr ? currentProject.title.ar : currentProject.title.en}
+                        desktopImage={currentProject.image}
+                        mobileImages={currentProject.mobileImages}
+                        logo={currentProject.logo}
+                        accentColor={currentProject.color}
+                        variant="stage"
+                      />
                     </motion.div>
                   </AnimatePresence>
                 </div>
@@ -229,8 +224,7 @@ export function SelectedWork({ lang = 'en' }: SelectedWorkProps) {
                     </Button>
                     {currentProject.liveUrl && (
                       <Button href={currentProject.liveUrl} external variant="secondary" size="sm">
-                        <span>{isAr ? 'الموقع الحي' : 'Visit live'}</span>
-                        <ExternalLink size={13} className="ms-1.5 opacity-80" />
+                        {isAr ? 'الموقع الحي' : 'Visit live'}
                       </Button>
                     )}
                   </div>
@@ -262,25 +256,29 @@ export function SelectedWork({ lang = 'en' }: SelectedWorkProps) {
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  aria-label={isAr ? 'المشروع السابق' : 'Previous project'}
-                  className="p-2.5 rounded-xl border border-[var(--line)] bg-[#070708] text-[#F7F6F2] hover:border-[#D4AF37] transition-colors cursor-pointer"
-                >
-                  <ArrowLeft size={15} className="rtl:rotate-180" />
-                </button>
+                {PROJECTS_LIST.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    aria-label={isAr ? 'المشروع السابق' : 'Previous project'}
+                    className="p-2.5 rounded-xl border border-[var(--line)] bg-[#070708] text-[#F7F6F2] hover:border-[#D4AF37] transition-colors cursor-pointer"
+                  >
+                    <ArrowLeft size={15} className="rtl:rotate-180" />
+                  </button>
+                )}
                 <span className="font-mono text-xs text-[#EBD082] px-2 tabular-nums">
                   {currentIndex + 1} / {PROJECTS_LIST.length}
                 </span>
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  aria-label={isAr ? 'المشروع التالي' : 'Next project'}
-                  className="p-2.5 rounded-xl border border-[var(--line)] bg-[#070708] text-[#F7F6F2] hover:border-[#D4AF37] transition-colors cursor-pointer"
-                >
-                  <ArrowRight size={15} className="rtl:rotate-180" />
-                </button>
+                {PROJECTS_LIST.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label={isAr ? 'المشروع التالي' : 'Next project'}
+                    className="p-2.5 rounded-xl border border-[var(--line)] bg-[#070708] text-[#F7F6F2] hover:border-[#D4AF37] transition-colors cursor-pointer"
+                  >
+                    <ArrowRight size={15} className="rtl:rotate-180" />
+                  </button>
+                )}
               </div>
             </div>
           </div>

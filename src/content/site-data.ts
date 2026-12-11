@@ -25,6 +25,7 @@ export interface ProjectItem {
   whatWeBuilt: { en: string[]; ar: string[] };
   stats: { label: { en: string; ar: string }; value: string }[];
   image: string;
+  mobileImages?: string[];
   logo?: string;
   color?: string;
   liveUrl?: string;
@@ -428,7 +429,68 @@ export const SERVICES_LIST: ServiceItem[] = [
   },
 ];
 
-export const PROJECTS_LIST: ProjectItem[] = [];
+export const PROJECTS_LIST: ProjectItem[] = [
+  {
+    id: 'horus-group',
+    slug: 'horus-group',
+    number: '01',
+    title: {
+      en: 'Horus Group Finishing & Decor',
+      ar: 'حورس جروب للتشطيبات والديكور',
+    },
+    subtitle: {
+      en: 'Omnichannel E-Commerce & B2B Finishing Materials Supply Platform',
+      ar: 'منصة تجارة إلكترونية وتوريد خامات التشطيب والديكور للعملاء والمقاولين',
+    },
+    category: {
+      en: 'E-Commerce / Finishing & Decor',
+      ar: 'تجارة إلكترونية / تشطيبات وديكور',
+    },
+    tags: {
+      en: ['E-Commerce', 'B2B Supply', 'WhatsApp Checkout', 'RTL Arabic'],
+      ar: ['متجر إلكتروني', 'توريد مقاولات', 'طلب عبر واتساب', 'عربي RTL'],
+    },
+    summary: {
+      en: 'Full digital commerce platform for Horus Group (Authorized SCIB Paints & Knauf/Futec distributor in Egypt), engineered with smart category search, delivery-zone pricing, direct WhatsApp B2B contracting quotes, and real-time shipment tracking.',
+      ar: 'منصة تجارة إلكترونية متكاملة لمؤسسة حورس جروب (الموزع المعتمد لدهانات SCIB وخامات كناوف وفيوتك)، مصممة ببحث ذكي عبر الأقسام، تحديد نطاق التوصيل، تسعير جملة مباشر للمقاولين عبر واتساب، وتتبع فوري للشحنات.',
+    },
+    whatWeBuilt: {
+      en: [
+        'Department-scoped storefront covering SCIB paints, Knauf gypsum board, Futec cornices, wood/marble alternatives, and contracting tools',
+        'Location-aware delivery zone selector and live shipment/order tracking workflow',
+        'Direct WhatsApp B2B quotation and express order flow tailored for engineers and contractors',
+        'Responsive desktop and mobile catalog architecture with Arabic RTL precision and conversion CTAs',
+      ],
+      ar: [
+        'واجهة متجر مقسمة حسب التخصص تشمل دهانات SCIB، جبسون بورد كناوف، كرانيش فيوتك، بدائل الخشب والرخام، ومستلزمات البناء',
+        'محدد ذكي لنطاق التوصيل مع نظام متكامل لتتبع الطلبات والشحنات لحظيا',
+        'مسار تسعير جملة وطلب مباشر عبر واتساب مصمم خصيصا للمهندسين وشركات المقاولات',
+        'تصميم متجاوب بالكامل للكمبيوتر والموبايل بواجهة عربية RTL دقيقة وسريعة التحويل',
+      ],
+    },
+    stats: [
+      {
+        label: { en: 'Core Catalog Divisions', ar: 'أقسام المتجر الرئيسية' },
+        value: '5+',
+      },
+      {
+        label: { en: 'Channel Modes', ar: 'قنوات البيع' },
+        value: 'B2C + B2B',
+      },
+      {
+        label: { en: 'Express Quote Flow', ar: 'تسعير المقاولات' },
+        value: 'WhatsApp',
+      },
+    ],
+    image: '/images/projects/horus-group/desktop.jpg',
+    mobileImages: [
+      '/images/projects/horus-group/mobile-1.jpg',
+      '/images/projects/horus-group/mobile-2.jpg',
+    ],
+    color: '#D4AF37',
+    liveUrl: 'https://hourosgroup.online/',
+  },
+];
 
 export const PROCESS_STAGES: ProcessStage[] = [
   {

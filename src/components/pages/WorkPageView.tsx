@@ -1,13 +1,13 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Layers, Cpu, ShieldCheck } from 'lucide-react';
 import { PROJECTS_SHOWCASE, ProjectShowcaseItem } from '@/content/projects-showcase';
 import { FinalCta } from '@/components/sections/FinalCta';
 import { Card3D } from '@/components/ui/Card3D';
 import { Button } from '@/components/ui/Button';
+import { ProjectDeviceShowcase3D } from '@/components/motion/ProjectDeviceShowcase3D';
 
 interface WorkPageViewProps {
   lang?: 'en' | 'ar';
@@ -23,6 +23,8 @@ interface ProjectCardData {
   descAr: string;
   color: string;
   logo: string;
+  desktopImage?: string;
+  mobileImages?: string[];
   liveUrl?: string;
 }
 
@@ -40,6 +42,8 @@ export function WorkPageView({ lang = 'en' }: WorkPageViewProps) {
     descAr: proj.overview.ar,
     color: proj.color,
     logo: proj.logo,
+    desktopImage: proj.desktopImage,
+    mobileImages: proj.mobileImages,
     liveUrl: proj.liveUrl,
   }));
 
@@ -177,19 +181,14 @@ export function WorkPageView({ lang = 'en' }: WorkPageViewProps) {
                             background: `radial-gradient(ellipse at 50% 100%, ${proj.color || '#D4AF37'}38 0%, transparent 70%)`,
                           }}
                         />
-                        <div className="relative w-auto max-w-[72%] h-16 flex items-center justify-center p-2 z-10">
-                          {proj.logo ? (
-                            <Image
-                              src={proj.logo}
-                              alt={title}
-                              width={280}
-                              height={80}
-                              className="relative max-h-16 w-auto object-contain opacity-90 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100"
-                            />
-                          ) : (
-                            <span className="font-heading font-bold text-xl gold-metallic-text">{title}</span>
-                          )}
-                        </div>
+                        <ProjectDeviceShowcase3D
+                          title={title}
+                          desktopImage={proj.desktopImage}
+                          mobileImages={proj.mobileImages}
+                          logo={proj.logo}
+                          accentColor={proj.color}
+                          variant="card"
+                        />
                       </div>
 
                       <div className="relative z-10 flex flex-1 flex-col gap-3 p-5 sm:p-6">

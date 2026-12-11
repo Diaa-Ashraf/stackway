@@ -13,6 +13,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { FinalCta } from '@/components/sections/FinalCta';
 import { Card3D } from '@/components/ui/Card3D';
+import { ProjectDeviceShowcase3D } from '@/components/motion/ProjectDeviceShowcase3D';
 
 interface WorkSlugViewProps {
   slug: string;
@@ -83,7 +84,7 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
                   <span className="text-[var(--line-strong)]">/</span>
                 </li>
                 <li>
-                  <span className="text-[#F7F6F2] font-medium truncate max-w-[180px] sm:max-w-none" aria-current="page">
+                  <span className="inline-block align-bottom text-[#F7F6F2] font-medium truncate max-w-[180px] sm:max-w-none" aria-current="page">
                     {title}
                   </span>
                 </li>
@@ -156,8 +157,8 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
 
       {/* 2. Showcase Banner & Specs */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 lg:pt-16">
-        <Card3D intensity={3} className="rounded-t-2xl overflow-hidden">
-          <div className="relative grid place-items-center overflow-hidden bg-[#070708] aspect-[21/9] max-sm:aspect-[4/3]">
+        <Card3D intensity={3} className="group rounded-t-2xl overflow-hidden">
+          <div className="relative grid place-items-center overflow-hidden bg-[#070708] min-h-[290px] sm:min-h-[420px] lg:min-h-[500px]">
             <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-50 pointer-events-none" />
             <div
               aria-hidden="true"
@@ -166,20 +167,15 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
                 background: `radial-gradient(ellipse at 50% 100%, ${accentColor}38 0%, transparent 75%)`,
               }}
             />
-            <div className="relative w-auto max-w-[70%] h-20 sm:h-28 flex items-center justify-center p-4 z-10">
-              {project.logo ? (
-                <Image
-                  src={project.logo}
-                  alt={title}
-                  width={586}
-                  height={140}
-                  priority
-                  className="relative max-h-20 sm:max-h-28 w-auto object-contain opacity-95"
-                />
-              ) : (
-                <span className="font-heading font-black text-3xl sm:text-5xl gold-metallic-text">{title}</span>
-              )}
-            </div>
+            <ProjectDeviceShowcase3D
+              title={title}
+              desktopImage={project.desktopImage}
+              mobileImages={project.mobileImages}
+              logo={project.logo}
+              accentColor={accentColor}
+              variant="banner"
+              priority
+            />
           </div>
         </Card3D>
 
@@ -218,6 +214,87 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
           </div>
         </dl>
       </section>
+
+      {/* 2.5 Responsive Multi-Device Gallery */}
+      {(project.desktopImage || (project.mobileImages && project.mobileImages.length > 0)) && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 lg:pt-16">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <h2 className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] flex items-center gap-2">
+                <span className="size-2 rounded-full" style={{ background: accentColor }} />
+                <span>{isAr ? 'واجهة المنصة عبر الأجهزة' : 'Multi-Device Interface'}</span>
+              </h2>
+              <p className="mt-2 text-lg sm:text-xl font-heading font-bold text-[#F7F6F2]">
+                {isAr
+                  ? 'تجربة متكاملة على شاشات الكمبيوتر والموبايل'
+                  : 'Precision-built across desktop and mobile viewports'}
+              </p>
+            </div>
+            <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
+              {isAr ? 'ديسكتوب + موبايل RTL' : 'Desktop + Mobile Viewport'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {project.desktopImage && (
+              <Card3D
+                intensity={4}
+                className="lg:col-span-7 rounded-2xl p-4 sm:p-5 obsidian-surface border border-[var(--line)] flex flex-col justify-between"
+              >
+                <div className="flex items-center justify-between pb-3 mb-3 border-b border-[var(--line)]">
+                  <div className="flex items-center gap-1.5">
+                    <span className="size-2.5 rounded-full bg-[#D4AF37]/80" />
+                    <span className="size-2.5 rounded-full bg-white/20" />
+                    <span className="size-2.5 rounded-full bg-white/10" />
+                  </div>
+                  <span className="font-mono text-[11px] text-[var(--muted)] uppercase tracking-wider">
+                    {isAr ? 'نسخة سطح المكتب' : 'Desktop Viewport'}
+                  </span>
+                </div>
+                <div className="relative w-full aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-[#070708]">
+                  <Image
+                    src={project.desktopImage}
+                    alt={`${title} desktop view`}
+                    fill
+                    className="object-cover object-top"
+                  />
+                </div>
+              </Card3D>
+            )}
+
+            {project.mobileImages && project.mobileImages.length > 0 && (
+              <div
+                className={`grid gap-4 sm:gap-5 ${
+                  project.desktopImage ? 'lg:col-span-5 grid-cols-2' : 'lg:col-span-12 grid-cols-1 sm:grid-cols-2 md:grid-cols-3'
+                }`}
+              >
+                {project.mobileImages.map((mobImg, idx) => (
+                  <Card3D
+                    key={mobImg}
+                    intensity={5}
+                    className="rounded-2xl p-3 sm:p-4 obsidian-surface border border-[var(--line)] flex flex-col items-center"
+                  >
+                    <div className="w-full flex items-center justify-between pb-2.5 mb-2.5 border-b border-[var(--line)]">
+                      <span className="w-6 h-1 rounded-full bg-[#D4AF37]/60" />
+                      <span className="font-mono text-[10px] text-[var(--muted)] uppercase tabular-nums">
+                        {isAr ? `موبايل 0${idx + 1}` : `Mobile 0${idx + 1}`}
+                      </span>
+                    </div>
+                    <div className="relative w-full aspect-[9/19] overflow-hidden rounded-[1.1rem] border border-[#D4AF37]/35 bg-[#070708] shadow-[0_14px_34px_rgba(0,0,0,0.85)]">
+                      <Image
+                        src={mobImg}
+                        alt={`${title} mobile screen ${idx + 1}`}
+                        fill
+                        className="object-cover object-top"
+                      />
+                    </div>
+                  </Card3D>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* 3. Overview & What We Built */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-24 border-b border-[var(--line)]">
@@ -274,21 +351,16 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
                 <li key={adj.slug}>
                   <Link href={`${prefix}/work/${adj.slug}`} className="group block">
                     <Card3D intensity={5} className="rounded-2xl overflow-hidden arch-corner-frame">
-                      <div className="relative grid place-items-center overflow-hidden bg-[#070708] aspect-[16/9] border-b border-[var(--line)]">
+                      <div className="relative grid place-items-center overflow-hidden bg-[#070708] aspect-[4/3] border-b border-[var(--line)]">
                         <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-50 pointer-events-none" />
-                        <div className="relative w-auto max-w-[70%] h-12 flex items-center justify-center p-2 z-10">
-                          {adj.logo ? (
-                            <Image
-                              src={adj.logo}
-                              alt={adjTitle}
-                              width={280}
-                              height={70}
-                              className="relative max-h-12 w-auto object-contain opacity-90 group-hover:scale-105 transition-transform"
-                            />
-                          ) : (
-                            <span className="font-heading font-bold text-lg gold-metallic-text">{adjTitle}</span>
-                          )}
-                        </div>
+                        <ProjectDeviceShowcase3D
+                          title={adjTitle}
+                          desktopImage={adj.desktopImage}
+                          mobileImages={adj.mobileImages}
+                          logo={adj.logo}
+                          accentColor={adj.color}
+                          variant="card"
+                        />
                       </div>
 
                       <div className="relative z-10 flex items-center justify-between gap-4 p-5 sm:p-6">

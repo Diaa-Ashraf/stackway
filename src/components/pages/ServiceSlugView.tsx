@@ -182,7 +182,7 @@ export function ServiceSlugView({ slug, lang = 'en' }: ServiceSlugViewProps) {
                           src={p.image}
                           alt={isAr ? p.title.ar : p.title.en}
                           fill
-                          className="object-cover group-hover:scale-105 transition-transform duration-500"
+                          className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                         />
                       )}
                     </div>
