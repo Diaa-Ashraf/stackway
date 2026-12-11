@@ -46,9 +46,9 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
 
   return (
     <div className="relative z-10 pt-28 md:pt-40 pb-0 bg-transparent overflow-hidden">
-      {/* 1. Project Hero */}
+      {/* 1. Project Architectural Hero */}
       <section className="relative isolate overflow-hidden pb-12 lg:pb-16 border-b border-[var(--line)]">
-        <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-60 pointer-events-none" />
+        <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-50 pointer-events-none" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 opacity-40"
@@ -59,12 +59,12 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid items-center gap-10 lg:grid-cols-12">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 lg:col-span-7 space-y-6"
           >
-            <nav aria-label="Breadcrumb">
+            <nav aria-label={isAr ? 'مسار التنقل' : 'Breadcrumb'}>
               <ol className="font-mono text-xs flex items-center gap-2 text-[var(--muted)]">
                 <li>
                   <Link href={prefix || '/'} className="hover:text-[#EBD082] transition-colors">
@@ -91,7 +91,7 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
             </nav>
 
             <div className="flex items-center gap-3 font-mono text-xs text-[var(--muted)] pt-2">
-              <span className="h-px w-8" style={{ background: accentColor }} />
+              <span className="w-2 h-2 rotate-45" style={{ background: accentColor }} />
               <span className="tracking-widest uppercase font-semibold text-[#EBD082]">
                 {isAr ? 'دراسة حالة تفصيلية' : 'Case study'}
               </span>
@@ -99,9 +99,7 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
               <span className="text-[#F7F6F2] font-mono tabular-nums">{project.number}</span>
             </div>
 
-            <h1 className="hero-h1 text-[#F7F6F2]">
-              {title}
-            </h1>
+            <h1 className="hero-h1 text-[#F7F6F2]">{title}</h1>
 
             <p className="text-sm sm:text-lg md:text-xl text-[var(--muted)] max-w-2xl leading-relaxed font-sans">
               {category}
@@ -125,63 +123,34 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
             )}
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 flex items-center justify-center select-none perspective-1200"
-          >
-            <div
-              className="relative mx-auto aspect-square w-full max-w-[18rem] sm:max-w-[26rem] flex items-center justify-center"
-              style={{ transform: 'rotateX(10deg) rotateY(-10deg)' }}
+          {/* 3D Isometric Case Spec Monolith (Replaces gyroscope SVG) */}
+          <div className="lg:col-span-5 perspective-1200 flex items-center justify-center">
+            <Card3D
+              intensity={6}
+              className="w-full max-w-sm rounded-3xl p-6 sm:p-8 arch-corner-frame space-y-5"
             >
-              <svg viewBox="0 0 400 400" className="h-full w-full" fill="none" aria-hidden="true">
-                <defs>
-                  <radialGradient id={`project-core-glow-${slug}`} cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor={accentColor} stopOpacity="0.42" />
-                    <stop offset="60%" stopColor="#D4AF37" stopOpacity="0.14" />
-                    <stop offset="100%" stopColor="#070708" stopOpacity="0" />
-                  </radialGradient>
-                </defs>
-
-                <circle cx="200" cy="200" r="170" fill={`url(#project-core-glow-${slug})`} opacity="0.6" />
-
-                <g className="origin-center animate-[spin_90s_linear_infinite]" style={{ transformOrigin: '200px 200px' }}>
-                  <ellipse cx="200" cy="200" rx="92" ry="57" stroke="rgba(212,175,55,0.45)" strokeWidth="0.8" />
-                  <ellipse cx="200" cy="200" rx="140" ry="87" stroke="rgba(212,212,216,0.28)" strokeWidth="0.8" />
-                  <ellipse cx="200" cy="200" rx="180" ry="112" stroke="rgba(212,175,55,0.22)" strokeWidth="0.8" />
-                  <circle cx="292" cy="200" r="3" fill={accentColor} />
-                  <circle cx="200" cy="257" r="3" fill={accentColor} />
-                  <circle cx="108" cy="200" r="3" fill="#D4D4D8" />
-                  <circle cx="200" cy="143" r="3" fill={accentColor} />
-                </g>
-
-                <g>
-                  <rect
-                    x="165"
-                    y="165"
-                    width="70"
-                    height="70"
-                    rx="18"
-                    fill="#0E0E10"
-                    stroke={accentColor}
-                    strokeWidth="1.5"
-                  />
-                  <text
-                    x="200"
-                    y="209"
-                    textAnchor="middle"
-                    fill={accentColor}
-                    fontFamily="var(--font-heading)"
-                    fontWeight="900"
-                    fontSize="32"
-                  >
-                    {project.number}
-                  </text>
-                </g>
-              </svg>
-            </div>
-          </motion.div>
+              <div className="relative z-10 flex items-center justify-between border-b border-[var(--line)] pb-4">
+                <span className="font-mono text-xs text-[#EBD082] font-bold tabular-nums">
+                  {isAr ? `مشروع #${project.number}` : `CASE #${project.number}`}
+                </span>
+                <span className="w-2.5 h-2.5 rotate-45" style={{ background: accentColor }} />
+              </div>
+              <div className="relative z-10 space-y-3 text-xs font-mono">
+                <div className="flex justify-between gap-3">
+                  <span className="text-[var(--muted)]">{isAr ? 'القطاع' : 'INDUSTRY'}</span>
+                  <span className="text-[#F7F6F2] text-end">{industry}</span>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <span className="text-[var(--muted)]">{isAr ? 'البنية' : 'RUNTIME'}</span>
+                  <span className="text-[#EBD082] text-end">{runsOn}</span>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <span className="text-[var(--muted)]">{isAr ? 'اللغات' : 'LOCALES'}</span>
+                  <span className="text-[#F7F6F2] text-end">{languages}</span>
+                </div>
+              </div>
+            </Card3D>
+          </div>
         </div>
       </section>
 
@@ -281,7 +250,7 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
         </div>
       </section>
 
-      {/* 4. Adjacent Projects (Only when available) */}
+      {/* 4. Adjacent Projects */}
       {adjacentList.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-24 border-b border-[var(--line)]">
           <div className="flex items-center justify-between mb-8">
@@ -304,7 +273,7 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
               return (
                 <li key={adj.slug}>
                   <Link href={`${prefix}/work/${adj.slug}`} className="group block">
-                    <Card3D intensity={5} className="rounded-2xl overflow-hidden">
+                    <Card3D intensity={5} className="rounded-2xl overflow-hidden arch-corner-frame">
                       <div className="relative grid place-items-center overflow-hidden bg-[#070708] aspect-[16/9] border-b border-[var(--line)]">
                         <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-50 pointer-events-none" />
                         <div className="relative w-auto max-w-[70%] h-12 flex items-center justify-center p-2 z-10">

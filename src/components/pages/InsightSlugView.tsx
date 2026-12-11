@@ -43,11 +43,11 @@ export function InsightSlugView({ slug, lang = 'en' }: InsightSlugViewProps) {
   };
 
   return (
-    <div className="relative isolate overflow-hidden pt-32 pb-0 md:pt-44 bg-[var(--bg)] min-h-screen">
-      <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-60 pointer-events-none" />
+    <div className="relative isolate overflow-hidden pt-28 pb-0 md:pt-40 bg-[var(--bg)] min-h-screen">
+      <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-55 pointer-events-none" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(212,175,55,0.13),transparent)]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(212,175,55,0.12),transparent)]"
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
@@ -66,9 +66,9 @@ export function InsightSlugView({ slug, lang = 'en' }: InsightSlugViewProps) {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55 }}
+          transition={{ duration: 0.5 }}
           className="mb-10 sm:mb-14 space-y-4 sm:space-y-6 border-b border-[var(--line)] pb-8 sm:pb-12"
         >
           <div className="flex items-center gap-3">
@@ -96,7 +96,7 @@ export function InsightSlugView({ slug, lang = 'en' }: InsightSlugViewProps) {
           </p>
 
           <div className="flex items-center justify-between pt-4 text-xs text-[var(--muted)] font-mono">
-            <span>BY STACKWAY ARCHITECTURE LABS</span>
+            <span>{isAr ? 'مختبرات ستاك واي الهندسية' : 'STACKWAY ARCHITECTURE LABS'}</span>
             <button
               type="button"
               onClick={handleShare}
@@ -140,10 +140,10 @@ export function InsightSlugView({ slug, lang = 'en' }: InsightSlugViewProps) {
           })}
         </div>
 
-        <div className="p-6 sm:p-10 rounded-3xl obsidian-surface mb-20">
+        <div className="p-6 sm:p-10 rounded-3xl obsidian-surface arch-corner-frame mb-20">
           <div className="mb-6">
-            <span className="mono-tag text-xs text-[var(--muted)]">
-              // CONTINUE READING
+            <span className="mono-tag text-xs text-[#EBD082] block">
+              {isAr ? 'تابع القراءة' : 'CONTINUE READING'}
             </span>
             <h3 className="text-2xl font-bold font-heading text-[#F7F6F2] mt-1">
               {isAr ? 'مقالات وأفكار أخرى قد تهمك' : 'Related Engineering Insights'}

@@ -2,8 +2,8 @@
 
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { Mail, ArrowRight, MessageCircle } from 'lucide-react';
+import { Card3D } from '@/components/ui/Card3D';
+import { Mail, ArrowRight, MessageCircle, ShieldCheck } from 'lucide-react';
 
 interface FinalCtaProps {
   lang?: 'en' | 'ar';
@@ -34,8 +34,8 @@ export function FinalCta({ lang = 'en' }: FinalCtaProps) {
 
     if (distance < 110) {
       setBtnOffset({
-        x: (distX / 110) * 14,
-        y: (distY / 110) * 14,
+        x: (distX / 110) * 12,
+        y: (distY / 110) * 12,
       });
     } else {
       setBtnOffset({ x: 0, y: 0 });
@@ -50,85 +50,84 @@ export function FinalCta({ lang = 'en' }: FinalCtaProps) {
     <section
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="py-28 md:py-40 relative overflow-hidden bg-transparent border-t border-[var(--line)] text-[#F7F6F2] transition-colors duration-300"
+      className="py-20 md:py-28 relative overflow-hidden bg-transparent"
     >
-      {/* Subtle Brand Mark Watermark */}
-      <div className="absolute top-1/2 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2 text-[42vw] font-black font-heading select-none pointer-events-none opacity-[0.025] leading-none text-[#D4AF37]">
-        S
-      </div>
-
-      {/* Volumetric Metallic Gold & Platinum Glows */}
-      <div className="absolute top-1/3 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2 w-[min(620px,100vw)] h-[620px] rounded-full bg-[#D4AF37] opacity-[0.12] blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-1/4 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 w-[min(460px,90vw)] h-[460px] rounded-full bg-[#D4D4D8] opacity-[0.06] blur-[150px] pointer-events-none" />
-
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10 text-center space-y-6 sm:space-y-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--line-strong)] bg-[var(--accent-light)] text-xs font-mono tracking-widest uppercase text-[#EBD082]"
-        >
-          <span>{isAr ? '// الخطوة التالية' : '// NEXT STEP'}</span>
-        </motion.div>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-          className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-heading font-black tracking-tight max-w-4xl mx-auto leading-tight text-[#F7F6F2]"
-        >
-          {isAr ? 'لديك فكرة أو مشروع؟ لنقم ببنائه الآن.' : "Have an idea? Let's build it."}
-        </motion.h2>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55, delay: 0.12 }}
-          className="text-sm sm:text-base md:text-xl text-[var(--muted)] max-w-2xl mx-auto leading-relaxed"
-        >
-          {isAr
-            ? 'أخبرنا بما تخطط لبنائه. سنعود إليك بخطة عمل مكتوبة بدقة، وفريق هندسي متكامل، وجدول زمني محدد.'
-            : "Tell us what you're building. We'll come back with a clear plan, a team and a timeline."}
-        </motion.p>
-
-        <div className="pt-4 sm:pt-6 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 md:gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        {/* Asymmetric 3D Obsidian Command Panel */}
+        <Card3D intensity={3} className="rounded-3xl p-6 sm:p-10 md:p-14 arch-corner-frame overflow-hidden">
           <div
-            ref={buttonRef}
-            className="w-full sm:w-auto"
-            style={{
-              transform: `translate3d(${btnOffset.x}px, ${btnOffset.y}px, 0)`,
-              transition: 'transform 0.15s ease-out',
-            }}
-          >
-            <Link
-              href={`${prefix}/start`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#EBD082] via-[#D4AF37] to-[#B89027] text-[#070708] font-heading font-bold text-sm sm:text-base md:text-lg hover:brightness-110 shadow-[0_14px_38px_-6px_rgba(212,175,55,0.5),inset_0_1px_0_rgba(255,255,255,0.4)] transition-all duration-200 text-center"
-            >
-              <span>{isAr ? 'ابدأ مشروعك الآن' : 'Start a Project'}</span>
-              <ArrowRight size={18} className="rtl:rotate-180" />
-            </Link>
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-28 end-[-5%] w-[min(420px,90vw)] h-[420px] rounded-full bg-[#D4AF37] opacity-[0.1] blur-[130px]"
+          />
+
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Start Column: Value Proposition */}
+            <div className="lg:col-span-7 space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--line-strong)] bg-[#070708] text-[11px] font-mono text-[#EBD082]">
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#D4AF37]" />
+                <span>{isAr ? 'الخطوة التالية' : 'INITIATE PROJECT'}</span>
+              </div>
+
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight text-[#F7F6F2] leading-[1.12]">
+                {isAr ? 'لديك فكرة أو مشروع؟ لنقم ببنائه الآن.' : "Have an idea? Let's engineer it."}
+              </h2>
+
+              <p className="text-sm sm:text-base md:text-lg text-[var(--muted)] max-w-xl leading-relaxed">
+                {isAr
+                  ? 'أخبرنا بما تخطط لبنائه. سنعود إليك بخطة هندسية واضحة، وفريق متخصص، وجدول زمني محدد.'
+                  : "Tell us what you're building. We will respond within 24 hours with a clear architecture plan, team, and timeline."}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-mono text-[var(--muted)] tabular-nums">
+                <span className="inline-flex items-center gap-1.5 text-emerald-400">
+                  <ShieldCheck size={14} />
+                  <span>{isAr ? 'ملكية الكود 100% للعميل' : '100% IP Ownership'}</span>
+                </span>
+                <span className="text-[var(--line-strong)]">·</span>
+                <span>{isAr ? 'استجابة خلال 24 ساعة' : '24h Response SLA'}</span>
+              </div>
+            </div>
+
+            {/* End Column: Structured 3D Action Deck */}
+            <div className="lg:col-span-5 p-5 sm:p-7 rounded-2xl border border-[var(--line)] bg-[#070708]/95 space-y-4">
+              <div
+                ref={buttonRef}
+                style={{
+                  transform: `translate3d(${btnOffset.x}px, ${btnOffset.y}px, 0)`,
+                  transition: 'transform 0.15s ease-out',
+                }}
+              >
+                <Link
+                  href={`${prefix}/start`}
+                  className="w-full inline-flex items-center justify-between px-6 py-4 rounded-xl bg-gradient-to-r from-[#EBD082] via-[#D4AF37] to-[#B89027] text-[#070708] font-heading font-bold text-sm sm:text-base hover:brightness-110 shadow-[0_12px_32px_-6px_rgba(212,175,55,0.45),inset_0_1px_0_rgba(255,255,255,0.4)] transition-all duration-200"
+                >
+                  <span>{isAr ? 'ابدأ مشروعك الآن' : 'Start a Project'}</span>
+                  <ArrowRight size={18} className="rtl:rotate-180" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                <a
+                  href="https://wa.me/201202325201"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between px-5 py-3.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 text-emerald-400 font-semibold text-xs sm:text-sm hover:bg-emerald-500/20 hover:border-emerald-500/60 transition-all"
+                >
+                  <span>{isAr ? 'تواصل مباشر عبر واتساب' : 'Direct WhatsApp'}</span>
+                  <MessageCircle size={16} />
+                </a>
+
+                <a
+                  href="mailto:hello@stackway.net"
+                  className="flex items-center justify-between px-5 py-3.5 rounded-xl border border-[var(--line)] bg-[#0E0E10] text-xs sm:text-sm font-mono text-[#F7F6F2] hover:border-[#D4AF37] transition-colors"
+                >
+                  <span>hello@stackway.net</span>
+                  <Mail size={15} className="text-[#D4AF37]" />
+                </a>
+              </div>
+            </div>
           </div>
-
-          <a
-            href="https://wa.me/201202325201"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 sm:py-4 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 font-heading font-semibold text-xs sm:text-sm md:text-base hover:bg-emerald-500/20 hover:border-emerald-500/60 shadow-lg transition-all duration-200 text-center"
-          >
-            <MessageCircle size={18} className="text-emerald-400" />
-            <span>{isAr ? 'تواصل عبر واتساب' : 'Chat on WhatsApp'}</span>
-          </a>
-
-          <a
-            href="mailto:hello@stackway.net"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 sm:py-4 rounded-full border border-[var(--line)] bg-[#0E0E10] text-xs sm:text-sm font-mono text-[#F7F6F2] hover:border-[#D4AF37] hover:bg-[#141417] transition-colors text-center"
-          >
-            <Mail size={15} className="text-[#D4AF37]" />
-            <span>hello@stackway.net</span>
-          </a>
-        </div>
+        </Card3D>
       </div>
     </section>
   );

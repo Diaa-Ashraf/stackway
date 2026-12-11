@@ -2,12 +2,12 @@ import React from 'react';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { Hero } from '@/components/sections/Hero';
 import { ClientsMarquee } from '@/components/sections/ClientsMarquee';
+import { DigitalInfrastructure } from '@/components/sections/DigitalInfrastructure';
 import { WhatWeBuild } from '@/components/sections/WhatWeBuild';
 import { SelectedWork } from '@/components/sections/SelectedWork';
 import { Process } from '@/components/sections/Process';
-import { Technology } from '@/components/sections/Technology';
-import { DigitalInfrastructure } from '@/components/sections/DigitalInfrastructure';
 import { WhyStackway } from '@/components/sections/WhyStackway';
+import { Technology } from '@/components/sections/Technology';
 import { InsightsSection } from '@/components/sections/InsightsSection';
 import { FinalCta } from '@/components/sections/FinalCta';
 
@@ -35,6 +35,9 @@ export function HomePage({ lang = 'en' }: HomePageProps) {
       <Hero lang={lang} />
       <ClientsMarquee lang={lang} />
       <div className="section-deferred">
+        <DigitalInfrastructure lang={lang} />
+      </div>
+      <div className="section-deferred">
         <WhatWeBuild lang={lang} />
       </div>
       <div className="section-deferred">
@@ -44,13 +47,10 @@ export function HomePage({ lang = 'en' }: HomePageProps) {
         <Process lang={lang} />
       </div>
       <div className="section-deferred">
-        <Technology lang={lang} />
-      </div>
-      <div className="section-deferred">
-        <DigitalInfrastructure lang={lang} />
-      </div>
-      <div className="section-deferred">
         <WhyStackway lang={lang} />
+      </div>
+      <div className="section-deferred">
+        <Technology lang={lang} />
       </div>
       <div className="section-deferred">
         <InsightsSection lang={lang} />

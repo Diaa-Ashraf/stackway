@@ -83,29 +83,23 @@ export function HostingPageView({ lang = 'en' }: HostingPageViewProps) {
 
   return (
     <div className="relative isolate overflow-hidden pt-28 pb-0 md:pt-40 bg-[var(--bg)] min-h-screen">
-      <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-60 pointer-events-none" />
+      <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-55 pointer-events-none" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(212,175,55,0.13),transparent)]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(212,175,55,0.12),transparent)]"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <SectionHeader
-            number="07"
-            eyebrow={isAr ? 'خطط واستضافة الخوادم السحابية' : 'INFRASTRUCTURE & PRICING'}
-            title={isAr ? 'استضافة سحابية مدارة، فائقة السرعة.' : 'Managed NVMe cloud hosting engineered for speed.'}
-            subtitle={
-              isAr
-                ? 'أقراص NVMe، خوادم LiteSpeed المسرعة، وعزل CloudLinux، مع ضمان تشغيل 99.9% ودعم فني بشري متواصل.'
-                : 'Enterprise-grade NVMe solid-state storage, LiteSpeed caching, and proactive patch management.'
-            }
-          />
-        </motion.div>
+        <SectionHeader
+          number="07"
+          eyebrow={isAr ? 'الاستضافة السحابية المدارة' : 'CLOUD INFRASTRUCTURE'}
+          title={isAr ? 'استضافة سحابية مدارة، فائقة السرعة.' : 'Managed NVMe cloud hosting engineered for speed.'}
+          subtitle={
+            isAr
+              ? 'أقراص NVMe، خوادم LiteSpeed المسرعة، وعزل CloudLinux، مع ضمان تشغيل 99.9% ودعم فني بشري متواصل.'
+              : 'Enterprise-grade NVMe solid-state storage, LiteSpeed caching, and proactive patch management.'
+          }
+        />
 
         {/* Currency Switch Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-10 sm:mb-14 p-4 rounded-2xl obsidian-surface">
@@ -155,7 +149,7 @@ export function HostingPageView({ lang = 'en' }: HostingPageViewProps) {
               <Card3D
                 key={plan.id}
                 intensity={6}
-                className={`rounded-3xl flex flex-col justify-between p-6 sm:p-7 xl:p-10 ${
+                className={`rounded-3xl arch-corner-frame flex flex-col justify-between p-6 sm:p-7 xl:p-10 ${
                   isPopular ? 'ring-1 ring-[#D4AF37]/60 xl:scale-[1.02]' : ''
                 }`}
               >
@@ -189,7 +183,7 @@ export function HostingPageView({ lang = 'en' }: HostingPageViewProps) {
 
                     <div className="space-y-3.5 mb-10">
                       <span className="mono-tag text-[11px] text-[var(--muted)] tracking-wider uppercase block">
-                        {isAr ? '// المواصفات الأساسية:' : '// SPECS:'}
+                        {isAr ? 'المواصفات الأساسية' : 'INCLUDED SPECS'}
                       </span>
                       {(isAr ? plan.specs.ar : plan.specs.en).map((spec, i) => (
                         <div key={i} className="flex items-start gap-3 text-xs md:text-sm text-[#D4D4D8]">
@@ -220,8 +214,8 @@ export function HostingPageView({ lang = 'en' }: HostingPageViewProps) {
         {/* Comparison Table */}
         <div className="mb-24 sm:mb-32">
           <div className="mb-8">
-            <span className="mono-tag text-xs text-[var(--muted)] tracking-wider uppercase">
-              // DETAILED COMPARISON MATRIX
+            <span className="mono-tag text-xs text-[#EBD082] tracking-wider uppercase block">
+              {isAr ? 'مصفوفة المقارنة التفصيلية' : 'DETAILED COMPARISON MATRIX'}
             </span>
             <h3 className="text-2xl md:text-3xl font-bold font-heading text-[#F7F6F2] mt-1">
               {isAr ? 'جدول المقارنة التفصيلي بين الخطط' : 'Compare All Hosting Plans Side-by-Side'}
@@ -251,23 +245,15 @@ export function HostingPageView({ lang = 'en' }: HostingPageViewProps) {
                   <React.Fragment key={idx}>
                     <tr className="bg-[#0B0B0D] border-b border-[var(--line)]">
                       <td colSpan={4} className="p-3 md:p-4 font-mono font-bold text-xs text-[#EBD082]">
-                        // {cat.title}
+                        {cat.title}
                       </td>
                     </tr>
                     {cat.rows.map((r, rIdx) => (
                       <tr key={rIdx} className="border-b border-[var(--line)] hover:bg-white/[0.02] transition-colors">
-                        <td className="p-4 md:p-5 font-medium text-[#D4D4D8]">
-                          {r.name}
-                        </td>
-                        <td className="p-4 md:p-5 text-center text-[var(--muted)] font-mono tabular-nums">
-                          {r.starter}
-                        </td>
-                        <td className="p-4 md:p-5 text-center font-bold text-[#EBD082] font-mono tabular-nums">
-                          {r.business}
-                        </td>
-                        <td className="p-4 md:p-5 text-center font-medium text-[#F7F6F2] font-mono tabular-nums">
-                          {r.pro}
-                        </td>
+                        <td className="p-4 md:p-5 font-medium text-[#D4D4D8]">{r.name}</td>
+                        <td className="p-4 md:p-5 text-center text-[var(--muted)] font-mono tabular-nums">{r.starter}</td>
+                        <td className="p-4 md:p-5 text-center font-bold text-[#EBD082] font-mono tabular-nums">{r.business}</td>
+                        <td className="p-4 md:p-5 text-center font-medium text-[#F7F6F2] font-mono tabular-nums">{r.pro}</td>
                       </tr>
                     ))}
                   </React.Fragment>
@@ -280,8 +266,8 @@ export function HostingPageView({ lang = 'en' }: HostingPageViewProps) {
         {/* FAQ Accordion */}
         <div className="mb-20 max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <span className="mono-tag text-xs text-[var(--muted)] uppercase">
-              // ANSWERS & ARCHITECTURE
+            <span className="mono-tag text-xs text-[#EBD082] uppercase block">
+              {isAr ? 'الأسئلة الشائعة' : 'ANSWERS & ARCHITECTURE'}
             </span>
             <h3 className="text-2xl md:text-3xl font-bold font-heading text-[#F7F6F2] mt-1">
               {isAr ? 'الأسئلة الشائعة حول الاستضافة' : 'Frequently Asked Questions'}

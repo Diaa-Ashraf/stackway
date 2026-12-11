@@ -34,32 +34,26 @@ export function ServicesPageView({ lang = 'en' }: ServicesPageViewProps) {
 
   return (
     <div className="relative isolate overflow-hidden pt-28 pb-0 md:pt-40 bg-[var(--bg)] min-h-screen">
-      <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-60 pointer-events-none" />
+      <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-55 pointer-events-none" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(212,175,55,0.13),transparent)]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(212,175,55,0.12),transparent)]"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <SectionHeader
-            number="01"
-            eyebrow={isAr ? 'مجالات العمل والخدمات الهندسية' : 'CAPABILITIES & DISCIPLINES'}
-            title={isAr ? 'خمس عشرة خدمة متخصصة، تحت سقف واحد.' : 'Fifteen disciplines, one team.'}
-            subtitle={
-              isAr
-                ? 'من كتابة أول سطر كود حتى تشغيل خوادم الاستضافة وإطلاق الحملات، كل ما تحتاجه شركتك للنمو الرقمي.'
-                : 'From first commit to managed cloud virtualization and conversion marketing. Engineered with zero compromises.'
-            }
-          />
-        </motion.div>
+        <SectionHeader
+          number="01"
+          eyebrow={isAr ? 'دليل القدرات الهندسية' : 'CAPABILITY DIRECTORY'}
+          title={isAr ? 'خمس عشرة خدمة متخصصة، تحت سقف واحد.' : 'Fifteen disciplines, one team.'}
+          subtitle={
+            isAr
+              ? 'من كتابة أول سطر كود حتى تشغيل خوادم الاستضافة وإطلاق الحملات، كل ما تحتاجه شركتك للنمو الرقمي.'
+              : 'From first commit to managed cloud virtualization and conversion marketing. Engineered with zero compromises.'
+          }
+        />
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2 mb-12">
+        {/* Filter Bar */}
+        <div className="flex flex-wrap items-center gap-2 mb-12 p-2 rounded-2xl border border-[var(--line)] bg-[#0E0E10]/85 w-fit max-w-full">
           {groups.map((g) => {
             const isActive = activeFilter === g.id;
             return (
@@ -67,10 +61,10 @@ export function ServicesPageView({ lang = 'en' }: ServicesPageViewProps) {
                 key={g.id}
                 type="button"
                 onClick={() => setActiveFilter(g.id)}
-                className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                className={`relative px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer tabular-nums ${
                   isActive
                     ? 'text-[#070708] bg-gradient-to-r from-[#EBD082] to-[#D4AF37] shadow-[0_6px_20px_-4px_rgba(212,175,55,0.45)] font-bold'
-                    : 'border border-[var(--line)] bg-[#0E0E10] text-[var(--muted)] hover:text-[#F7F6F2] hover:border-[#D4AF37]/60'
+                    : 'text-[var(--muted)] hover:text-[#F7F6F2]'
                 }`}
               >
                 {g.label}
@@ -79,7 +73,7 @@ export function ServicesPageView({ lang = 'en' }: ServicesPageViewProps) {
           })}
         </div>
 
-        {/* 15 Services 3D Grid */}
+        {/* 15 Services 3D Architectural Grid */}
         <motion.div
           layout
           variants={staggerContainer(0.04)}
@@ -96,14 +90,14 @@ export function ServicesPageView({ lang = 'en' }: ServicesPageViewProps) {
                 initial="hidden"
                 animate="visible"
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.35 }}
+                transition={{ duration: 0.3 }}
               >
                 <Link href={`${prefix}/services/${service.slug}`} className="group block h-full">
-                  <Card3D intensity={6} className="flex flex-col justify-between h-full p-6 sm:p-8 rounded-3xl">
+                  <Card3D intensity={6} className="flex flex-col justify-between h-full p-6 sm:p-8 rounded-3xl arch-corner-frame">
                     <div className="relative z-10">
                       <div className="flex items-center justify-between mb-6">
-                        <span className="mono-tag text-xs font-bold text-[#EBD082] px-2.5 py-1 rounded bg-[#070708] border border-[var(--line-strong)] tabular-nums">
-                          {service.number} // {service.code}
+                        <span className="mono-tag text-xs font-bold text-[#EBD082] px-2.5 py-1 rounded-lg bg-[#070708] border border-[var(--line-strong)] tabular-nums">
+                          {service.number} · {service.code}
                         </span>
                         <span className="mono-tag text-[10px] text-[var(--muted)]">
                           {isAr ? service.groupName.ar : service.groupName.en}

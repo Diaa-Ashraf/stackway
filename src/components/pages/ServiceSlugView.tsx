@@ -30,10 +30,10 @@ export function ServiceSlugView({ slug, lang = 'en' }: ServiceSlugViewProps) {
 
   return (
     <div className="relative isolate overflow-hidden pt-28 pb-0 md:pt-40 bg-[var(--bg)] min-h-screen">
-      <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-60 pointer-events-none" />
+      <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-55 pointer-events-none" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(212,175,55,0.13),transparent)]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(212,175,55,0.12),transparent)]"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -51,42 +51,47 @@ export function ServiceSlugView({ slug, lang = 'en' }: ServiceSlugViewProps) {
           </Link>
         </motion.div>
 
-        {/* Hero 3D Card */}
+        {/* Architectural Spec Hero */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55 }}
+          transition={{ duration: 0.5 }}
           className="mb-14 sm:mb-20"
         >
-          <Card3D intensity={3} className="p-6 sm:p-10 md:p-14 rounded-3xl overflow-hidden">
-            <div className="relative z-10">
-              <div className="flex items-center gap-3 mb-6">
-                <span className="mono-tag text-xs font-bold text-[#EBD082] px-3 py-1 rounded-full bg-[#070708] border border-[var(--line-strong)] tabular-nums">
-                  {service.number} // {service.code}
-                </span>
-                <span className="mono-tag text-xs text-[var(--muted)]">
-                  {isAr ? service.groupName.ar : service.groupName.en}
-                </span>
+          <Card3D intensity={3} className="p-6 sm:p-10 md:p-14 rounded-3xl arch-corner-frame overflow-hidden">
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-8 space-y-5">
+                <div className="flex items-center gap-3">
+                  <span className="mono-tag text-xs font-bold text-[#EBD082] px-3 py-1 rounded-full bg-[#070708] border border-[var(--line-strong)] tabular-nums">
+                    {service.number} · {service.code}
+                  </span>
+                  <span className="mono-tag text-xs text-[var(--muted)]">
+                    {isAr ? service.groupName.ar : service.groupName.en}
+                  </span>
+                </div>
+
+                <h1 className="hero-h1 text-[#F7F6F2]">
+                  {isAr ? service.title.ar : service.title.en}
+                </h1>
+
+                <p className="text-base sm:text-lg md:text-2xl text-[#EBD082] font-medium leading-relaxed">
+                  {isAr ? service.subtitle.ar : service.subtitle.en}
+                </p>
+
+                <p className="text-xs sm:text-base text-[var(--muted)] leading-relaxed font-sans">
+                  {isAr ? service.description.ar : service.description.en}
+                </p>
               </div>
 
-              <h1 className="hero-h1 text-[#F7F6F2] mb-4 sm:mb-6">
-                {isAr ? service.title.ar : service.title.en}
-              </h1>
-
-              <p className="text-base sm:text-lg md:text-2xl text-[#EBD082] font-medium max-w-3xl mb-4 sm:mb-6 leading-relaxed">
-                {isAr ? service.subtitle.ar : service.subtitle.en}
-              </p>
-
-              <p className="text-xs sm:text-base md:text-lg text-[var(--muted)] max-w-3xl leading-relaxed mb-8 sm:mb-10 font-sans">
-                {isAr ? service.description.ar : service.description.en}
-              </p>
-
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 pt-2">
-                <Button href={`${prefix}/start`} variant="primary" size="lg" className="w-full sm:w-auto text-center justify-center">
-                  {isAr ? `ابدأ مشروعك في ${service.title.ar}` : `Initiate ${service.title.en}`}
+              <div className="lg:col-span-4 p-6 rounded-2xl border border-[var(--line)] bg-[#070708]/95 space-y-4">
+                <span className="mono-tag text-[10px] text-[#EBD082] block">
+                  {isAr ? 'ابدأ التنفيذ الآن' : 'DISCIPLINE ACTION'}
+                </span>
+                <Button href={`${prefix}/start`} variant="primary" size="lg" className="w-full justify-center">
+                  {isAr ? 'طلب خطة التنفيذ' : 'Initiate Scope'}
                 </Button>
-                <Button href={`${prefix}/work`} variant="secondary" size="lg" className="w-full sm:w-auto text-center justify-center">
-                  {isAr ? 'معرض الأعمال' : 'Portfolio Showcase'}
+                <Button href={`${prefix}/work`} variant="secondary" size="md" className="w-full justify-center">
+                  {isAr ? 'معرض الأعمال' : 'Portfolio Exhibition'}
                 </Button>
               </div>
             </div>
@@ -97,7 +102,7 @@ export function ServiceSlugView({ slug, lang = 'en' }: ServiceSlugViewProps) {
         <div className="mb-20 sm:mb-28">
           <SectionHeader
             number="01"
-            eyebrow={isAr ? 'نطاق العمل والتسليم' : "WHAT'S INCLUDED"}
+            eyebrow={isAr ? 'نطاق العمل والتسليم' : 'TECHNICAL DELIVERABLES'}
             title={isAr ? 'مخرجات العمل المشمولة بدقة.' : 'Technical Scope & Deliverables'}
             subtitle={
               isAr
@@ -108,7 +113,7 @@ export function ServiceSlugView({ slug, lang = 'en' }: ServiceSlugViewProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {(isAr ? service.deliverables.ar : service.deliverables.en).map((item, idx) => (
-              <Card3D key={idx} intensity={5} className="group p-6 sm:p-7 rounded-2xl flex items-start gap-4">
+              <Card3D key={idx} intensity={5} className="group p-6 sm:p-7 rounded-2xl arch-corner-frame flex items-start gap-4">
                 <div className="relative z-10 w-9 h-9 rounded-xl bg-[#070708] border border-[var(--line-strong)] text-[#EBD082] flex items-center justify-center shrink-0 mt-0.5">
                   <Check size={18} />
                 </div>
@@ -127,11 +132,11 @@ export function ServiceSlugView({ slug, lang = 'en' }: ServiceSlugViewProps) {
           </div>
         </div>
 
-        {/* Process Strip */}
-        <div className="mb-20 sm:mb-28 p-6 sm:p-10 md:p-12 rounded-3xl obsidian-surface">
+        {/* Execution Timeline */}
+        <div className="mb-20 sm:mb-28 p-6 sm:p-10 md:p-12 rounded-3xl obsidian-surface arch-corner-frame">
           <div className="mb-8">
-            <span className="mono-tag text-xs text-[var(--muted)] tracking-wider">
-              // EXECUTION TIMELINE
+            <span className="mono-tag text-xs text-[#EBD082] tracking-wider block">
+              {isAr ? 'مسار التنفيذ' : 'EXECUTION TIMELINE'}
             </span>
             <h3 className="text-2xl sm:text-3xl font-bold font-heading text-[#F7F6F2] mt-1">
               {isAr ? 'كيف يتم تنفيذ هذا التخصص خطوة بخطوة:' : 'How this capability unfolds:'}
@@ -158,7 +163,7 @@ export function ServiceSlugView({ slug, lang = 'en' }: ServiceSlugViewProps) {
           </div>
         </div>
 
-        {/* Related Case Studies (shown only when projects exist) */}
+        {/* Related Case Studies (when projects exist) */}
         {relatedProjects.length > 0 && (
           <div className="mb-20 sm:mb-28">
             <SectionHeader
@@ -170,7 +175,7 @@ export function ServiceSlugView({ slug, lang = 'en' }: ServiceSlugViewProps) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {relatedProjects.map((p) => (
                 <Link key={p.id} href={`${prefix}/work/${p.slug}`} className="group block">
-                  <Card3D intensity={5} className="rounded-3xl overflow-hidden">
+                  <Card3D intensity={5} className="rounded-3xl overflow-hidden arch-corner-frame">
                     <div className="relative h-64 bg-[#070708] overflow-hidden">
                       {p.image && (
                         <Image

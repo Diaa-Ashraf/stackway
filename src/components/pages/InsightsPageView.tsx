@@ -20,7 +20,7 @@ export function InsightsPageView({ lang = 'en' }: InsightsPageViewProps) {
   const [activeCategory, setActiveCategory] = useState('all');
 
   const categories = [
-    { id: 'all', label: isAr ? 'جميع المقالات (3)' : 'All Insights (3)' },
+    { id: 'all', label: isAr ? `جميع المقالات (${INSIGHTS_ARTICLES.length})` : `All Insights (${INSIGHTS_ARTICLES.length})` },
     { id: 'copywriting', label: isAr ? 'كتابة المحتوى' : 'Copywriting' },
     { id: 'domains', label: isAr ? 'النطاقات والـ DNS' : 'Domains' },
   ];
@@ -32,31 +32,25 @@ export function InsightsPageView({ lang = 'en' }: InsightsPageViewProps) {
 
   return (
     <div className="relative isolate overflow-hidden pt-28 pb-0 md:pt-40 bg-[var(--bg)] min-h-screen">
-      <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-60 pointer-events-none" />
+      <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-55 pointer-events-none" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(212,175,55,0.13),transparent)]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(212,175,55,0.12),transparent)]"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <SectionHeader
-            number="10"
-            eyebrow={isAr ? 'الأفكار والملاحظات الهندسية' : 'EDITORIAL PERSPECTIVES'}
-            title={isAr ? 'ملاحظات حول بناء وتطوير المنتجات الرقمية.' : 'Notes on building digital products.'}
-            subtitle={
-              isAr
-                ? 'مقالات عملية وأطر عمل مجربة كتبها مهندسونا حول كتابة النصوص الإعلانية، وتطوير الواجهات، وإدارة الخوادم.'
-                : 'Actionable essays and proven frameworks written by our practitioners on conversion copy, frontend architecture, and hosting.'
-            }
-          />
-        </motion.div>
+        <SectionHeader
+          number="07"
+          eyebrow={isAr ? 'مجلة الرؤى الهندسية' : 'EDITORIAL JOURNAL'}
+          title={isAr ? 'ملاحظات حول بناء وتطوير المنتجات الرقمية.' : 'Notes on building digital products.'}
+          subtitle={
+            isAr
+              ? 'مقالات عملية وأطر عمل مجربة كتبها مهندسونا حول كتابة النصوص الإعلانية، وتطوير الواجهات، وإدارة الخوادم.'
+              : 'Actionable essays and proven frameworks written by our practitioners on conversion copy, frontend architecture, and hosting.'
+          }
+        />
 
-        <div className="flex flex-wrap items-center gap-2 mb-12">
+        <div className="flex flex-wrap items-center gap-2 mb-12 p-2 rounded-2xl border border-[var(--line)] bg-[#0E0E10]/85 w-fit max-w-full">
           {categories.map((c) => {
             const isActive = activeCategory === c.id;
             return (
@@ -64,10 +58,10 @@ export function InsightsPageView({ lang = 'en' }: InsightsPageViewProps) {
                 key={c.id}
                 type="button"
                 onClick={() => setActiveCategory(c.id)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer tabular-nums ${
                   isActive
                     ? 'text-[#070708] bg-gradient-to-r from-[#EBD082] to-[#D4AF37] font-bold shadow-[0_6px_20px_-4px_rgba(212,175,55,0.45)]'
-                    : 'border border-[var(--line)] bg-[#0E0E10] text-[var(--muted)] hover:text-[#F7F6F2] hover:border-[#D4AF37]/60'
+                    : 'text-[var(--muted)] hover:text-[#F7F6F2]'
                 }`}
               >
                 {c.label}
@@ -84,7 +78,7 @@ export function InsightsPageView({ lang = 'en' }: InsightsPageViewProps) {
           className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-24 sm:mb-32"
         >
           <AnimatePresence mode="popLayout">
-            {filtered.map((article) => (
+            {filtered.map((article, idx) => (
               <motion.div
                 key={article.slug}
                 layout
@@ -92,10 +86,10 @@ export function InsightsPageView({ lang = 'en' }: InsightsPageViewProps) {
                 initial="hidden"
                 animate="visible"
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.35 }}
+                transition={{ duration: 0.32 }}
               >
                 <Link href={`${prefix}/insights/${article.slug}`} className="group block h-full">
-                  <Card3D intensity={6} className="flex flex-col justify-between h-full p-6 sm:p-9 rounded-3xl">
+                  <Card3D intensity={6} className="flex flex-col justify-between h-full p-6 sm:p-9 rounded-3xl arch-corner-frame">
                     <div className="relative z-10">
                       <div className="flex items-center justify-between mb-6">
                         <span className="mono-tag text-[10px] px-2.5 py-1 rounded-full bg-[#070708] border border-[var(--line-strong)] text-[#EBD082] font-semibold">
@@ -105,6 +99,10 @@ export function InsightsPageView({ lang = 'en' }: InsightsPageViewProps) {
                           <Clock size={12} />
                           <span>{article.readTime}</span>
                         </span>
+                      </div>
+
+                      <div className="font-mono text-3xl font-black text-[#D4AF37]/20 mb-2 tabular-nums">
+                        0{idx + 1}
                       </div>
 
                       <h3 className="font-heading font-bold text-xl md:text-2xl text-[#F7F6F2] mb-4 leading-snug group-hover:text-[#EBD082] transition-colors">

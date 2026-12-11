@@ -198,6 +198,56 @@ body {
   transform-style: preserve-3d;
 }
 
+.iso-stack-scene {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.arch-corner-frame {
+  position: relative;
+}
+
+.arch-corner-frame::before,
+.arch-corner-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: rgba(212, 175, 55, 0.55);
+}
+
+.arch-corner-frame::before {
+  top: -1px;
+  inset-inline-start: -1px;
+  border-top: 1.5px solid rgba(212, 175, 55, 0.55);
+  border-inline-start: 1.5px solid rgba(212, 175, 55, 0.55);
+  border-start-start-radius: inherit;
+}
+
+.arch-corner-frame::after {
+  bottom: -1px;
+  inset-inline-end: -1px;
+  border-bottom: 1.5px solid rgba(212, 175, 55, 0.55);
+  border-inline-end: 1.5px solid rgba(212, 175, 55, 0.55);
+  border-end-end-radius: inherit;
+}
+
+.gold-hairline-h {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.45), rgba(212, 212, 216, 0.14) 55%, transparent);
+}
+
+[dir="rtl"] .gold-hairline-h,
+.rtl .gold-hairline-h {
+  background: linear-gradient(270deg, rgba(212, 175, 55, 0.45), rgba(212, 212, 216, 0.14) 55%, transparent);
+}
+
+.gold-hairline-v {
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.35), transparent);
+}
+
 .gold-metallic-text {
   background: linear-gradient(135deg, #F7F6F2 0%, #EBD082 42%, #D4AF37 72%, #9B7822 100%);
   -webkit-background-clip: text;

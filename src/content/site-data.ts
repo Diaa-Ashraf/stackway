@@ -551,7 +551,8 @@ export const DIGITAL_INFRASTRUCTURE_LAYERS = [
     nameAr: "التطبيقات والواجهات",
     desc: "Web, mobile and internal tools",
     descAr: "واجهات الويب وتطبيقات الجوال والأنظمة الإدارية الداخلية",
-    detail: "Next.js, React Native, responsive web apps, and native frontends tailored for instant response."
+    detail: "Next.js, React Native, responsive web apps, and native frontends tailored for instant response.",
+    detailAr: "واجهات ويب تفاعلية وتطبيقات جوال وأنظمة تشغيل داخلية مصممة بسرعة استجابة فائقة وتجربة مستخدم سلسة."
   },
   {
     number: "02",
@@ -559,7 +560,8 @@ export const DIGITAL_INFRASTRUCTURE_LAYERS = [
     nameAr: "واجهات الربط البرمجي APIs",
     desc: "Integrations between every system",
     descAr: "قنوات الربط اللحظي بين الأنظمة والخدمات الخارجية",
-    detail: "REST and GraphQL endpoints linking your CRM, ERP, mobile apps, and third-party partners."
+    detail: "REST and GraphQL endpoints linking your CRM, ERP, mobile apps, and third-party partners.",
+    detailAr: "نقاط ربط برمجية REST و GraphQL تصل أنظمة المبيعات والمحاسبة وتطبيقات الجوال والشركاء الخارجيين لحظياً."
   },
   {
     number: "03",
@@ -567,7 +569,8 @@ export const DIGITAL_INFRASTRUCTURE_LAYERS = [
     nameAr: "بوابات الدفع والفوترة",
     desc: "Gateways, checkout and billing",
     descAr: "بوابات الدفع الإلكتروني والاشتراكات الدورية",
-    detail: "Secure checkout pipelines supporting credit cards, digital wallets (Apple Pay, Mada), and recurring billing."
+    detail: "Secure checkout pipelines supporting credit cards, digital wallets (Apple Pay, Mada), and recurring billing.",
+    detailAr: "مسارات دفع إلكتروني مؤمنة تدعم البطاقات البنكية والمحافظ الرقمية (Apple Pay و مدى) والفوترة التلقائية."
   },
   {
     number: "04",
@@ -575,7 +578,8 @@ export const DIGITAL_INFRASTRUCTURE_LAYERS = [
     nameAr: "قواعد البيانات وإدارة العمليات",
     desc: "Customers, orders and operations",
     descAr: "بيانات العملاء، وسجلات الطلبات، والعمليات التجارية",
-    detail: "Relational and document storage with read-replicas, indexing, and automated point-in-time recovery."
+    detail: "Relational and document storage with read-replicas, indexing, and automated point-in-time recovery.",
+    detailAr: "قواعد بيانات علائقية ومفهرسة مع نسخ قراءة متوازية واستعادة زمنية فورية لضمان سلامة بيانات العمليات."
   },
   {
     number: "05",
@@ -583,7 +587,8 @@ export const DIGITAL_INFRASTRUCTURE_LAYERS = [
     nameAr: "التحليلات ومؤشرات الأداء",
     desc: "Search, campaigns and reporting",
     descAr: "تتبع الحملات، وتحليل سلوك الزوار، وتقارير العائد",
-    detail: "Server-side event streaming, conversion funnels, and real-time business health telemetry."
+    detail: "Server-side event streaming, conversion funnels, and real-time business health telemetry.",
+    detailAr: "تتبع الأحداث من الخادم مباشرة، وقياس مسارات التحويل، ولوحات مؤشرات أداء لحظية لدعم قرارات النمو."
   },
   {
     number: "06",
@@ -591,7 +596,8 @@ export const DIGITAL_INFRASTRUCTURE_LAYERS = [
     nameAr: "الأمان السيبراني والعزل",
     desc: "SSL, isolation and backups",
     descAr: "تشفير SSL، وعزل الحسابات، والنسخ الاحتياطي المستمر",
-    detail: "CloudLinux CageFS isolation, automated SSL renewal, DDoS mitigation, and daily off-site data archives."
+    detail: "CloudLinux CageFS isolation, automated SSL renewal, DDoS mitigation, and daily off-site data archives.",
+    detailAr: "عزل كامل بتقنية CloudLinux CageFS وتجديد تلقائي لشهادات SSL وصد هجمات DDoS ونسخ احتياطي يومي مشفر."
   },
   {
     number: "07",
@@ -599,7 +605,8 @@ export const DIGITAL_INFRASTRUCTURE_LAYERS = [
     nameAr: "السحابة والخوادم المدارة",
     desc: "Hosting, servers and AWS",
     descAr: "الاستضافة فائقة السرعة وخوادم AWS و LiteSpeed",
-    detail: "High-frequency NVMe storage nodes, LiteSpeed Web Server, and scalable compute fabric."
+    detail: "High-frequency NVMe storage nodes, LiteSpeed Web Server, and scalable compute fabric.",
+    detailAr: "عقد تخزين NVMe فائقة التردد وخوادم LiteSpeed مع قدرات توسع سحابية مرنة تتحمل ذروة الزيارات."
   }
 ];
 

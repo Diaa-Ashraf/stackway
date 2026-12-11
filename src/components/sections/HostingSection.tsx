@@ -17,7 +17,6 @@ export function HostingSection({ lang = 'en' }: HostingSectionProps) {
   const isAr = lang === 'ar';
   const prefix = isAr ? '/ar' : '';
   const [currency, setCurrency] = useState<'EGP' | 'USD'>('EGP');
-  const [activePlanTab, setActivePlanTab] = useState<'shared' | 'cloud' | 'email'>('shared');
 
   const hostingFeatures = [
     {
@@ -61,37 +60,35 @@ export function HostingSection({ lang = 'en' }: HostingSectionProps) {
   return (
     <section id="hosting" className="py-24 md:py-32 border-b border-[var(--line)] bg-transparent relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
-          <SectionHeader
-            number="08"
-            eyebrow={isAr ? 'الاستضافة السحابية المدارة' : 'MANAGED CLOUD HOSTING'}
-            title={
-              isAr
-                ? 'موقعك يستحق بنية تحتية بُنيت خصيصاً لأجله.'
-                : 'Your website deserves infrastructure built for it.'
-            }
-            subtitle={
-              isAr
-                ? 'استضافة سحابية مُدارة على أقراص NVMe وتقنيات LiteSpeed و CloudLinux، يديرها نفس الفريق الهندسي الذي يبني موقعك.'
-                : 'Managed hosting on NVMe storage, LiteSpeed and CloudLinux, run by the same team that builds your site.'
-            }
-            className="mb-0 md:mb-0"
-          />
+        <SectionHeader
+          number="08"
+          eyebrow={isAr ? 'الاستضافة السحابية المدارة' : 'MANAGED CLOUD HOSTING'}
+          title={
+            isAr
+              ? 'موقعك يستحق بنية تحتية بُنيت خصيصاً لأجله.'
+              : 'Your website deserves infrastructure built for it.'
+          }
+          subtitle={
+            isAr
+              ? 'استضافة سحابية مُدارة على أقراص NVMe وتقنيات LiteSpeed و CloudLinux، يديرها نفس الفريق الهندسي الذي يبني موقعك.'
+              : 'Managed hosting on NVMe storage, LiteSpeed and CloudLinux, run by the same team that builds your site.'
+          }
+          action={
+            <Link
+              href={`${prefix}/hosting`}
+              className="text-sm font-mono text-[#EBD082] hover:underline inline-flex items-center gap-1"
+            >
+              <span>{isAr ? 'عرض مقارنة الخطط الكاملة' : 'All hosting plans'}</span>
+              <ArrowUpRight size={14} className="rtl:scale-x-[-1]" />
+            </Link>
+          }
+        />
 
-          <Link
-            href={`${prefix}/hosting`}
-            className="mt-4 md:mt-0 text-sm font-mono text-[var(--accent)] hover:text-[#EBD082] hover:underline inline-flex items-center gap-1"
-          >
-            <span>{isAr ? 'عرض مقارنة الخطط الكاملة' : 'All hosting plans'}</span>
-            <ArrowUpRight size={14} className="rtl:scale-x-[-1]" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {hostingFeatures.map((feat) => {
             const Icon = feat.icon;
             return (
-              <Card3D key={feat.num} intensity={5} className="p-6 rounded-2xl flex items-start gap-4">
+              <Card3D key={feat.num} intensity={5} className="p-6 rounded-2xl arch-corner-frame flex items-start gap-4">
                 <div className="relative z-10 p-3 rounded-xl bg-[var(--accent-light)] border border-[var(--line-strong)] text-[#EBD082] shrink-0">
                   <Icon size={20} />
                 </div>
@@ -111,71 +108,35 @@ export function HostingSection({ lang = 'en' }: HostingSectionProps) {
           })}
         </div>
 
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-6 mb-12 p-3 rounded-2xl obsidian-surface">
-          <div className="flex items-center justify-center sm:justify-start flex-wrap gap-2">
-            {[
-              { id: 'shared', label: isAr ? 'استضافة مشتركة' : 'Shared Hosting' },
-              { id: 'cloud', label: isAr ? 'استضافة سحابية' : 'Cloud Hosting' },
-              { id: 'email', label: isAr ? 'استضافة البريد' : 'Email Hosting' },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActivePlanTab(tab.id as 'shared' | 'cloud' | 'email')}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                  activePlanTab === tab.id
-                    ? 'bg-gradient-to-r from-[#EBD082] to-[#D4AF37] text-[#070708] font-bold shadow-xs'
-                    : 'text-[var(--muted)] hover:text-[#F7F6F2]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+        {/* Currency Bar */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-10 p-3.5 rounded-2xl obsidian-surface">
+          <span className="text-xs font-mono text-[var(--muted)]">
+            {isAr ? 'الفوترة سنوية · عزل سحابي كامل' : 'BILLED YEARLY · FULL ACCOUNT ISOLATION'}
+          </span>
 
-            <div className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs text-[var(--muted)] opacity-75 cursor-not-allowed">
-              <span>{isAr ? 'استضافة الموزعين' : 'Reseller Hosting'}</span>
-              <span className="mono-tag text-[9px] px-1.5 py-0.5 rounded bg-[var(--accent-light)] border border-[var(--line)] text-[#EBD082] font-bold">
-                {isAr ? 'قريباً' : 'SOON'}
-              </span>
-            </div>
-
-            <div className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs text-[var(--muted)] opacity-75 cursor-not-allowed">
-              <span>{isAr ? 'خوادم مخصصة' : 'Dedicated Servers'}</span>
-              <span className="mono-tag text-[9px] px-1.5 py-0.5 rounded bg-[var(--accent-light)] border border-[var(--line)] text-[#EBD082] font-bold">
-                {isAr ? 'قريباً' : 'SOON'}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-center gap-4 w-full lg:w-auto">
-            <span className="text-xs font-mono text-[var(--muted)]">
-              {isAr ? 'الفوترة سنوية' : 'Billed yearly'}
-            </span>
-
-            <div className="p-1 rounded-full border border-[var(--line)] bg-[#070708] flex items-center">
-              <button
-                type="button"
-                onClick={() => setCurrency('EGP')}
-                className={`px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
-                  currency === 'EGP'
-                    ? 'bg-gradient-to-r from-[#EBD082] to-[#D4AF37] text-[#070708]'
-                    : 'text-[var(--muted)] hover:text-[#F7F6F2]'
-                }`}
-              >
-                EGP
-              </button>
-              <button
-                type="button"
-                onClick={() => setCurrency('USD')}
-                className={`px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
-                  currency === 'USD'
-                    ? 'bg-gradient-to-r from-[#EBD082] to-[#D4AF37] text-[#070708]'
-                    : 'text-[var(--muted)] hover:text-[#F7F6F2]'
-                }`}
-              >
-                USD
-              </button>
-            </div>
+          <div className="p-1 rounded-full border border-[var(--line)] bg-[#070708] flex items-center">
+            <button
+              type="button"
+              onClick={() => setCurrency('EGP')}
+              className={`px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
+                currency === 'EGP'
+                  ? 'bg-gradient-to-r from-[#EBD082] to-[#D4AF37] text-[#070708]'
+                  : 'text-[var(--muted)] hover:text-[#F7F6F2]'
+              }`}
+            >
+              EGP
+            </button>
+            <button
+              type="button"
+              onClick={() => setCurrency('USD')}
+              className={`px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
+                currency === 'USD'
+                  ? 'bg-gradient-to-r from-[#EBD082] to-[#D4AF37] text-[#070708]'
+                  : 'text-[var(--muted)] hover:text-[#F7F6F2]'
+              }`}
+            >
+              USD
+            </button>
           </div>
         </div>
 
@@ -188,7 +149,7 @@ export function HostingSection({ lang = 'en' }: HostingSectionProps) {
               <Card3D
                 key={plan.id}
                 intensity={6}
-                className={`rounded-3xl p-6 sm:p-7 xl:p-10 flex flex-col justify-between ${
+                className={`rounded-3xl arch-corner-frame p-6 sm:p-7 xl:p-10 flex flex-col justify-between ${
                   isPopular ? 'ring-1 ring-[#D4AF37]/60 xl:scale-[1.02]' : ''
                 }`}
               >
@@ -231,7 +192,7 @@ export function HostingSection({ lang = 'en' }: HostingSectionProps) {
 
                     <div className="space-y-3.5 mb-10">
                       <span className="mono-tag text-[11px] text-[var(--muted)] tracking-wider uppercase block">
-                        {isAr ? '// المواصفات والمزايا:' : '// INCLUDED SPECIFICATIONS:'}
+                        {isAr ? 'المواصفات والمزايا' : 'INCLUDED SPECIFICATIONS'}
                       </span>
                       {(isAr ? plan.specs.ar : plan.specs.en).map((spec, i) => (
                         <div key={i} className="flex items-start gap-3 text-xs md:text-sm text-[#D4D4D8]">

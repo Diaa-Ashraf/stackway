@@ -92,16 +92,16 @@ export function StartProjectView({ lang = 'en' }: StartProjectViewProps) {
 
   return (
     <div className="relative isolate overflow-hidden pt-28 pb-20 md:pt-40 md:pb-32 bg-[var(--bg)] min-h-screen">
-      <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-60 pointer-events-none" />
+      <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-55 pointer-events-none" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(212,175,55,0.14),transparent)]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(212,175,55,0.13),transparent)]"
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <SectionHeader
           number="01"
-          eyebrow={isAr ? 'بدء مشروع جديد' : 'PROJECT DISCOVERY WIZARD'}
+          eyebrow={isAr ? 'بدء مشروع جديد' : 'PROJECT DISCOVERY STUDIO'}
           title={isAr ? 'دعنا نضع الخطة الهندسية لمشروعك.' : "Let's engineer your next digital platform."}
           subtitle={
             isAr
@@ -144,7 +144,7 @@ export function StartProjectView({ lang = 'en' }: StartProjectViewProps) {
         </div>
 
         {/* 3D Wizard Card Container */}
-        <Card3D intensity={3} className="p-5 sm:p-8 md:p-14 rounded-3xl overflow-hidden">
+        <Card3D intensity={3} className="p-5 sm:p-8 md:p-14 rounded-3xl arch-corner-frame overflow-hidden">
           <div
             aria-hidden="true"
             className="absolute top-0 inset-x-0 h-72 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.12),transparent_70%)] pointer-events-none"
@@ -157,7 +157,7 @@ export function StartProjectView({ lang = 'en' }: StartProjectViewProps) {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.4 }}
+                transition={{ duration: 0.35 }}
                 className="text-center py-12 space-y-6 relative z-10"
               >
                 <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto border border-emerald-500/30 shadow-[0_0_25px_rgba(16,185,129,0.2)]">
@@ -187,7 +187,7 @@ export function StartProjectView({ lang = 'en' }: StartProjectViewProps) {
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -15 }}
-                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                     className="space-y-6"
                   >
                     <div>
@@ -253,7 +253,7 @@ export function StartProjectView({ lang = 'en' }: StartProjectViewProps) {
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -15 }}
-                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                     className="space-y-8"
                   >
                     <div>
@@ -266,8 +266,8 @@ export function StartProjectView({ lang = 'en' }: StartProjectViewProps) {
                     </div>
 
                     <div className="space-y-3">
-                      <span className="mono-tag text-xs text-[var(--muted)] block">
-                        // ESTIMATED INVESTMENT TIER
+                      <span className="mono-tag text-xs text-[#EBD082] block">
+                        {isAr ? 'الميزانية التقديرية' : 'ESTIMATED INVESTMENT TIER'}
                       </span>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {budgetOptions.map((b) => (
@@ -291,8 +291,8 @@ export function StartProjectView({ lang = 'en' }: StartProjectViewProps) {
                     </div>
 
                     <div className="space-y-3">
-                      <span className="mono-tag text-xs text-[var(--muted)] block">
-                        // EXPECTED DELIVERY CADENCE
+                      <span className="mono-tag text-xs text-[#EBD082] block">
+                        {isAr ? 'الجدول الزمني المتوقع' : 'EXPECTED DELIVERY CADENCE'}
                       </span>
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
                         {timelineOptions.map((t) => (
@@ -335,7 +335,7 @@ export function StartProjectView({ lang = 'en' }: StartProjectViewProps) {
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -15 }}
-                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                     className="space-y-6"
                   >
                     <div>

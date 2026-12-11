@@ -16,7 +16,7 @@ export function NotFoundPage() {
     >
       <div className="text-center max-w-lg mx-auto space-y-6">
         <span className="font-mono text-sm tracking-widest text-[#EBD082] uppercase font-semibold tabular-nums">
-          {isAr ? '// خطأ 404' : '// 404 ERROR'}
+          {isAr ? 'خطأ 404' : '404 ERROR'}
         </span>
         <h1 className="text-4xl sm:text-6xl font-heading font-black text-[#F7F6F2]">
           {isAr ? 'الصفحة غير موجودة' : 'Page Not Found'}

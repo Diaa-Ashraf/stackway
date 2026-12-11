@@ -17,36 +17,31 @@ export function CompanyPageView({ lang = 'en' }: CompanyPageViewProps) {
 
   return (
     <div className="relative isolate overflow-hidden pt-28 pb-0 md:pt-40 bg-[var(--bg)] min-h-screen">
-      <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-60 pointer-events-none" />
+      <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-55 pointer-events-none" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(212,175,55,0.13),transparent)]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(212,175,55,0.12),transparent)]"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <SectionHeader
-            number="05"
-            eyebrow={isAr ? 'قصة ورؤية ستاك واي' : 'ABOUT STACKWAY'}
-            title={isAr ? '11 عاماً من البناء الهندسي والشراكة.' : 'Eleven years building with clients, not just for them.'}
-            subtitle={
-              isAr
-                ? 'تأسست ستاك واي على مبدأ بسيط: التصميم البصري الخلاب لا قيمة له دون كود برمجي متماسك وبنية تحتية سحابية لا تسقط.'
-                : 'Founded on a foundational principle: visual elegance is meaningless without resilient code and bulletproof cloud infrastructure.'
-            }
-          />
-        </motion.div>
+        <SectionHeader
+          number="05"
+          eyebrow={isAr ? 'قصة ورؤية ستاك واي' : 'ABOUT STACKWAY'}
+          title={isAr ? '11 عاماً من البناء الهندسي والشراكة.' : 'Eleven years building with clients, not just for them.'}
+          subtitle={
+            isAr
+              ? 'تأسست ستاك واي على مبدأ بسيط: التصميم البصري الخلاب لا قيمة له دون كود برمجي متماسك وبنية تحتية سحابية لا تسقط.'
+              : 'Founded on a foundational principle: visual elegance is meaningless without resilient code and bulletproof cloud infrastructure.'
+          }
+        />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-20 sm:mb-28 items-center">
+        {/* Narrative + Brand Monolith */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-16 sm:mb-24 items-center">
           <motion.div
             initial={{ opacity: 0, x: isAr ? 20 : -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.55 }}
+            transition={{ duration: 0.5 }}
             className="lg:col-span-7 space-y-6 text-sm sm:text-base md:text-lg text-[var(--muted)] leading-relaxed"
           >
             <p className="text-[#F7F6F2] font-medium text-lg sm:text-xl md:text-2xl leading-snug">
@@ -66,21 +61,10 @@ export function CompanyPageView({ lang = 'en' }: CompanyPageViewProps) {
             </p>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55 }}
-            className="lg:col-span-5"
-          >
-            <Card3D intensity={6} className="p-6 sm:p-8 md:p-12 rounded-3xl space-y-6 sm:space-y-8 overflow-hidden">
-              <div
-                aria-hidden="true"
-                className="absolute -top-24 -end-24 w-48 h-48 bg-[#D4AF37]/12 rounded-full blur-3xl pointer-events-none"
-              />
-
+          <div className="lg:col-span-5">
+            <Card3D intensity={6} className="p-6 sm:p-8 md:p-12 rounded-3xl arch-corner-frame space-y-6 sm:space-y-8 overflow-hidden">
               <div className="flex items-center gap-4 relative z-10">
-                <div className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-[#D4AF37]/70 shadow-[0_0_24px_rgba(212,175,55,0.35)] shrink-0 bg-[#070708]">
+                <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-[#D4AF37]/70 shadow-[0_0_24px_rgba(212,175,55,0.35)] shrink-0 bg-[#070708]">
                   <Image
                     src="/images/stackway-brand-logo.webp"
                     alt="Stackway"
@@ -92,7 +76,7 @@ export function CompanyPageView({ lang = 'en' }: CompanyPageViewProps) {
                 <div>
                   <h4 className="font-heading font-bold text-lg sm:text-xl text-[#F7F6F2]">Stackway LLC</h4>
                   <p className="text-[10px] sm:text-xs font-mono text-[#EBD082] tabular-nums">
-                    {isAr ? 'تأسست 2018 // هندسة رقمية' : 'EST. 2018 // DIGITAL ENGINEERING'}
+                    {isAr ? 'تأسست 2018 · هندسة رقمية' : 'EST. 2018 · DIGITAL ENGINEERING'}
                   </p>
                 </div>
               </div>
@@ -114,30 +98,30 @@ export function CompanyPageView({ lang = 'en' }: CompanyPageViewProps) {
                 </div>
               </div>
             </Card3D>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Stats Row */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-20 sm:mb-28">
-          {STATS_LIST.map((stat, i) => (
-            <Card3D key={i} intensity={6} className="p-5 sm:p-8 rounded-2xl text-center">
-              <div className="relative z-10">
-                <div className="font-heading font-black text-3xl sm:text-4xl md:text-6xl text-[#F7F6F2] mb-2 tabular-nums">
+        {/* Seamless Metric Band */}
+        <div className="rounded-3xl obsidian-surface arch-corner-frame overflow-hidden mb-16 sm:mb-24">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--line)]">
+            {STATS_LIST.map((stat, i) => (
+              <div key={i} className="p-6 sm:p-8 bg-[#0E0E10] text-center">
+                <div className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-[#F7F6F2] mb-2 tabular-nums">
                   {stat.value}{stat.value !== '24/7' && <span className="gold-metallic-text">+</span>}
                 </div>
                 <div className="text-[11px] sm:text-xs md:text-sm text-[var(--muted)] font-medium">
                   {isAr ? stat.label.ar : stat.label.en}
                 </div>
               </div>
-            </Card3D>
-          ))}
+            ))}
+          </div>
         </div>
 
         {/* Core Principles */}
-        <div className="mb-20 sm:mb-28">
-          <div className="mb-12">
-            <span className="mono-tag text-xs text-[var(--muted)] tracking-wider">
-              {isAr ? '// القيم الهندسية' : '// ARCHITECTURAL CODE & VALUES'}
+        <div className="mb-16 sm:mb-24">
+          <div className="mb-10">
+            <span className="mono-tag text-xs text-[#EBD082] tracking-wider block">
+              {isAr ? 'المبادئ الهندسية' : 'ARCHITECTURAL PRINCIPLES'}
             </span>
             <h3 className="text-3xl font-bold font-heading text-[#F7F6F2] mt-1">
               {isAr ? 'المبادئ والقيم التي تحكم عملنا' : 'The principles we engineer by'}
@@ -146,7 +130,7 @@ export function CompanyPageView({ lang = 'en' }: CompanyPageViewProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {COMPANY_VALUES.map((val) => (
-              <Card3D key={val.num} intensity={5} className="group p-6 sm:p-9 rounded-3xl overflow-hidden">
+              <Card3D key={val.num} intensity={5} className="group p-6 sm:p-9 rounded-3xl arch-corner-frame overflow-hidden">
                 <div className="relative z-10">
                   <div className="font-mono text-xs font-bold text-[#EBD082] mb-3 tabular-nums">
                     {val.num}
@@ -163,11 +147,11 @@ export function CompanyPageView({ lang = 'en' }: CompanyPageViewProps) {
           </div>
         </div>
 
-        {/* Technology Partners */}
-        <div className="p-6 sm:p-10 md:p-14 rounded-3xl obsidian-surface mb-20">
+        {/* Infrastructure Partners */}
+        <div className="p-6 sm:p-10 md:p-14 rounded-3xl obsidian-surface arch-corner-frame mb-20">
           <div className="text-center mb-10">
-            <span className="mono-tag text-xs text-[var(--muted)]">
-              {isAr ? '// تحالف البنية التحتية' : '// INFRASTRUCTURE ALLIANCE'}
+            <span className="mono-tag text-xs text-[#EBD082] block">
+              {isAr ? 'تحالف البنية التحتية' : 'INFRASTRUCTURE ALLIANCE'}
             </span>
             <h3 className="text-2xl sm:text-3xl font-bold font-heading text-[#F7F6F2] mt-1">
               {isAr ? 'شركاء البنية التحتية والمنصات المعتمدة' : 'Official Technology & Cloud Partners'}

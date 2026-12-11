@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Layers } from 'lucide-react';
+import { ArrowRight, Layers, Cpu, ShieldCheck } from 'lucide-react';
 import { PROJECTS_SHOWCASE, ProjectShowcaseItem } from '@/content/projects-showcase';
 import { FinalCta } from '@/components/sections/FinalCta';
 import { Card3D } from '@/components/ui/Card3D';
@@ -45,17 +45,17 @@ export function WorkPageView({ lang = 'en' }: WorkPageViewProps) {
 
   return (
     <div className="relative z-10 pt-28 md:pt-40 pb-0 bg-transparent overflow-hidden">
-      {/* 1. Hero Section */}
+      {/* Architectural Hero */}
       <section className="relative isolate overflow-hidden pb-16 lg:pb-24 border-b border-[var(--line)]">
-        <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-60 pointer-events-none" />
+        <div aria-hidden="true" className="bg-grid mask-radial absolute inset-0 -z-10 opacity-50 pointer-events-none" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(212,175,55,0.14),transparent)]"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(212,175,55,0.12),transparent)]"
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid items-center gap-10 lg:grid-cols-12">
           <div className="relative z-10 lg:col-span-7 space-y-6">
-            <nav aria-label="Breadcrumb">
+            <nav aria-label={isAr ? 'مسار التنقل' : 'Breadcrumb'}>
               <ol className="font-mono text-xs flex items-center gap-2 text-[var(--muted)]">
                 <li>
                   <Link href={prefix || '/'} className="hover:text-[#EBD082] transition-colors">
@@ -74,9 +74,9 @@ export function WorkPageView({ lang = 'en' }: WorkPageViewProps) {
             </nav>
 
             <div className="flex items-center gap-3 font-mono text-xs text-[var(--muted)] pt-2">
-              <span className="h-px w-8 bg-[var(--accent)]" />
+              <span className="w-2 h-2 rotate-45 bg-[#D4AF37]" />
               <span className="tracking-widest uppercase font-semibold text-[#EBD082]">
-                {isAr ? 'أعمال ومشاريع مختارة' : 'Selected work'}
+                {isAr ? 'معرض الأعمال الثلاثي الأبعاد' : 'EXHIBITION ARCHIVE'}
               </span>
             </div>
 
@@ -91,80 +91,54 @@ export function WorkPageView({ lang = 'en' }: WorkPageViewProps) {
             </p>
           </div>
 
-          {/* 3D Gold & Platinum Architectural Gyroscope */}
-          <div className="lg:col-span-5 flex items-center justify-center select-none perspective-1200">
-            <div
-              className="relative mx-auto aspect-square w-full max-w-[18rem] sm:max-w-[26rem] flex items-center justify-center"
-              style={{ transform: 'rotateX(12deg) rotateY(-10deg)' }}
-            >
-              <svg viewBox="0 0 400 400" className="h-full w-full" fill="none" aria-hidden="true">
-                <defs>
-                  <radialGradient id="work-gold-glow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#EBD082" stopOpacity="0.45" />
-                    <stop offset="55%" stopColor="#D4AF37" stopOpacity="0.16" />
-                    <stop offset="100%" stopColor="#070708" stopOpacity="0" />
-                  </radialGradient>
-                </defs>
-
-                <circle cx="200" cy="200" r="170" fill="url(#work-gold-glow)" opacity="0.6" />
-
-                <g className="origin-center animate-[spin_90s_linear_infinite]" style={{ transformOrigin: '200px 200px' }}>
-                  <ellipse cx="200" cy="200" rx="92" ry="57" stroke="rgba(212,175,55,0.45)" strokeWidth="0.9" />
-                  <ellipse cx="200" cy="200" rx="140" ry="87" stroke="rgba(212,212,216,0.28)" strokeWidth="0.8" />
-                  <ellipse cx="200" cy="200" rx="180" ry="112" stroke="rgba(212,175,55,0.22)" strokeWidth="0.8" />
-
-                  <circle cx="292" cy="200" r="3.5" fill="#EBD082" />
-                  <circle cx="200" cy="257" r="3" fill="#D4AF37" />
-                  <circle cx="108" cy="200" r="3" fill="#D4D4D8" />
-                  <circle cx="200" cy="143" r="3.5" fill="#EBD082" />
-                </g>
-
-                <g>
-                  <rect
-                    x="165"
-                    y="165"
-                    width="70"
-                    height="70"
-                    rx="18"
-                    fill="#0E0E10"
-                    stroke="#D4AF37"
-                    strokeWidth="1.5"
-                  />
-                  <text
-                    x="200"
-                    y="211"
-                    textAnchor="middle"
-                    fill="#EBD082"
-                    fontFamily="var(--font-heading)"
-                    fontWeight="900"
-                    fontSize="34"
+          {/* 3D Isometric Stacked Exhibition Monolith (Replaces old gyroscope) */}
+          <div className="lg:col-span-5 iso-stack-scene flex items-center justify-center">
+            <div className="w-full max-w-sm space-y-3">
+              {[
+                { num: '01', label: isAr ? 'الأنظمة السحابية' : 'Cloud Systems', icon: Cpu, z: 'translateZ(20px)' },
+                { num: '02', label: isAr ? 'المنصات المؤسسية' : 'Enterprise Portals', icon: Layers, z: 'translateZ(10px)' },
+                { num: '03', label: isAr ? 'الأمان والاستقرار' : 'Hardened Infrastructure', icon: ShieldCheck, z: 'translateZ(0px)' },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.num}
+                    style={{ transform: `perspective(1000px) rotateX(12deg) rotateY(-10deg) ${item.z}` }}
+                    className="p-4 sm:p-5 rounded-2xl obsidian-surface arch-corner-frame flex items-center justify-between gap-4 shadow-2xl"
                   >
-                    S
-                  </text>
-                </g>
-              </svg>
+                    <div className="flex items-center gap-3.5">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#EBD082] to-[#D4AF37] text-[#070708] flex items-center justify-center shrink-0">
+                        <Icon size={18} />
+                      </div>
+                      <div>
+                        <span className="font-mono text-[10px] text-[#EBD082] block tabular-nums">{item.num}</span>
+                        <span className="font-heading font-bold text-sm sm:text-base text-[#F7F6F2]">{item.label}</span>
+                      </div>
+                    </div>
+                    <span className="w-2 h-2 rotate-45 bg-[#D4AF37]" />
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Projects Grid or 3D Empty Showcase */}
+      {/* Portfolio Content */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-24">
         {projects.length === 0 ? (
-          <Card3D intensity={4} className="rounded-3xl p-8 sm:p-12 md:p-16 text-center space-y-6">
+          <Card3D intensity={4} className="rounded-3xl p-8 sm:p-12 md:p-16 arch-corner-frame text-center space-y-6">
             <div className="relative z-10 max-w-2xl mx-auto space-y-5">
               <div className="w-16 h-16 mx-auto rounded-2xl border border-[var(--line-strong)] bg-[#070708] flex items-center justify-center shadow-[0_12px_30px_rgba(212,175,55,0.22)]">
                 <Layers size={28} className="text-[#EBD082]" />
               </div>
 
               <span className="mono-tag inline-block text-xs text-[#EBD082] px-3 py-1 rounded-full border border-[var(--line-strong)] bg-[var(--accent-light)]">
-                {isAr ? '// جاري تحديث المعرض' : '// PORTFOLIO VAULT'}
+                {isAr ? 'جاري تحديث المعرض' : 'PORTFOLIO VAULT'}
               </span>
 
               <h2 className="text-2xl sm:text-4xl font-heading font-extrabold text-[#F7F6F2]">
-                {isAr
-                  ? 'معرض الأعمال الجديدة قيد التجهيز'
-                  : 'New flagship projects coming shortly'}
+                {isAr ? 'معرض الأعمال الجديدة قيد التجهيز' : 'New flagship projects coming shortly'}
               </h2>
 
               <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
@@ -193,7 +167,7 @@ export function WorkPageView({ lang = 'en' }: WorkPageViewProps) {
               return (
                 <li key={proj.slug}>
                   <Link href={`${prefix}/work/${proj.slug}`} className="group block h-full">
-                    <Card3D intensity={6} className="flex h-full flex-col rounded-2xl overflow-hidden">
+                    <Card3D intensity={6} className="flex h-full flex-col rounded-2xl overflow-hidden arch-corner-frame">
                       <div className="relative grid place-items-center overflow-hidden bg-[#070708] aspect-[4/3] border-b border-[var(--line)]">
                         <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-50 pointer-events-none" />
                         <div
