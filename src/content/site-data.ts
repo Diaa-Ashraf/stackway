@@ -85,6 +85,7 @@ export const CLIENT_NAMES = [
   "Al-Tawhid Dairy & Supermarket",
   "El-Gendy Educational Center",
   "Contracting & Petroleum Services ERP",
+  "Kunuz Real Estate Development",
 ];
 
 export const CLIENT_NAMES_AR = [
@@ -96,6 +97,7 @@ export const CLIENT_NAMES_AR = [
   "ألبان وسوبرماركت التوحيد",
   "سنتر الأستاذ محمد الغندي التعليمي",
   "نظام ERP للمقاولات والخدمات البترولية",
+  "كنوز العقارية للتطوير العقاري",
 ];
 
 export const SERVICES_LIST: ServiceItem[] = [
@@ -799,6 +801,62 @@ export const PROJECTS_LIST: ProjectItem[] = [
     image: '/images/projects/stackway-petroleum-erp/desktop.jpg',
     color: '#D4AF37',
     liveUrl: 'https://stackway.cloud/admin',
+  },
+  {
+    id: 'kunuz-real-estate',
+    slug: 'kunuz-real-estate',
+    number: '09',
+    title: {
+      en: 'Kunuz Real Estate Development',
+      ar: 'كنوز العقارية للتطوير العقاري والاستثمار',
+    },
+    subtitle: {
+      en: 'Bilingual Commercial & Administrative Real Estate Portal, Installment Calculator & Live Site Tracker',
+      ar: 'منصة تطوير عقاري ثنائية اللغة للمشروعات التجارية والإدارية مع حاسبة الأقساط ومتابعة موقع العمل',
+    },
+    category: {
+      en: 'Real Estate / PropTech',
+      ar: 'تطوير عقاري واستثمار',
+    },
+    tags: {
+      en: ['Real Estate', 'Installment Calculator', 'Bilingual AR/EN', 'Live Site Progress'],
+      ar: ['تطوير عقاري', 'حاسبة الأقساط', 'ثنائي اللغة', 'متابعة التنفيذ'],
+    },
+    summary: {
+      en: 'Bilingual dark-luxury real estate development portal for Kunuz Real Estate in Badr City (15+ years heritage), showcasing flagship commercial projects like Orbit Mall, flexible 0% down-payment 6-year installment calculator, executive vision, live on-site construction feed, and instant reservation leads.',
+      ar: 'منصة تطوير عقاري ثنائية اللغة لشركة كنوز العقارية في مدينة بدر (خبرة تتجاوز 15 عامًا)، تستعرض مشروعات الشركة التجارية والإدارية مثل أوربيت مول مع أنظمة سداد تصل إلى 6 سنوات بدون فوائد و0% مقدم، حاسبة الأقساط والاستثمار، الرؤية التنفيذية، متابعة حية لموقع العمل، وحجز الوحدات الفوري.',
+    },
+    whatWeBuilt: {
+      en: [
+        'Luxury real estate hero presenting Orbit Mall commercial & administrative double-face units with 0% down payment and 6-year interest-free plans',
+        'Interactive Installment & Investment Calculator plus direct Reserve Your Unit conversion flows across navigation and hero',
+        'Executive Leadership & Company Vision section highlighting CEO Eng. Ashraf Abo Raya, specialized feasibility studies, and 24/7 facility management',
+        'WE BUILD FOR REAL live construction progress showcase documenting on-site concrete and engineering milestones alongside WhatsApp & phone hotlines',
+      ],
+      ar: [
+        'واجهة رئيسية تستعرض مشروع أوربيت مول التجاري والإداري بنظام دبل فيس وإطلالة مزدوجة مع خطط 0% مقدم وتقسيط حتى 6 سنوات بدون فوائد',
+        'حاسبة الأقساط والاستثمار التفاعلية مع أزرار حجز الوحدات المباشر في شريط التنقل والهيرو',
+        'قسم عن الشركة ورؤية الإدارة التنفيذية بقيادة م/ أشرف أبوريا وإبراز دراسات الجدوى والتصاميم ثلاثية الأبعاد وإدارة المرافق على مدار الساعة',
+        'قسم متابعة موقع العمل الميداني (WE BUILD FOR REAL) لعرض تقدم الخرسانات والبناء لحظيًا مع تكامل واتساب والاتصال المباشر',
+      ],
+    },
+    stats: [
+      {
+        label: { en: 'Development Heritage', ar: 'خبرة التطوير العقاري' },
+        value: '15+ Yrs',
+      },
+      {
+        label: { en: 'Flexible Payment Plans', ar: 'أنظمة السداد' },
+        value: '0% / 6 Yrs',
+      },
+      {
+        label: { en: 'Portal Architecture', ar: 'لغات المنصة' },
+        value: 'AR + EN',
+      },
+    ],
+    image: '/images/projects/kunuz-real-estate/desktop-1.jpg',
+    color: '#D4AF37',
+    liveUrl: 'https://kunuz.stackway.cloud',
   },
 ];
 

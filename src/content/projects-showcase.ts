@@ -453,6 +453,63 @@ export const PROJECTS_SHOWCASE: ProjectShowcaseItem[] = [
       ],
     },
   },
+  {
+    id: 'kunuz-real-estate',
+    slug: 'kunuz-real-estate',
+    number: '09',
+    title: 'Kunuz Real Estate Development',
+    titleAr: 'كنوز العقارية للتطوير العقاري والاستثمار',
+    category: {
+      en: 'Real Estate & PropTech',
+      ar: 'تطوير عقاري واستثمار',
+    },
+    color: '#D4AF37',
+    logo: '',
+    desktopImage: '/images/projects/kunuz-real-estate/desktop-1.jpg',
+    desktopGallery: [
+      '/images/projects/kunuz-real-estate/desktop-2.jpg',
+      '/images/projects/kunuz-real-estate/desktop-3.jpg',
+    ],
+    liveUrl: 'https://kunuz.stackway.cloud',
+    specs: {
+      industry: {
+        en: 'Real Estate Development, Commercial & Administrative Malls',
+        ar: 'التطوير العقاري والمراكز التجارية والإدارية',
+      },
+      services: {
+        en: 'Bilingual PropTech Platform, Installment Calculator & Live Project Progress',
+        ar: 'منصة تطوير عقاري ثنائية اللغة، حاسبة الأقساط ومتابعة موقع العمل',
+      },
+      runsOn: {
+        en: 'Responsive Bilingual Web Application',
+        ar: 'تطبيق ويب متجاوب ثنائي اللغة',
+      },
+      languages: {
+        en: 'Arabic RTL & English',
+        ar: 'العربية والإنجليزية',
+      },
+    },
+    overview: {
+      en: 'Kunuz Real Estate Development spearheads commercial and administrative urban expansion across Badr City with over 15 years of leadership under CEO Eng. Ashraf Abo Raya. We built a bilingual dark-luxury PropTech portal centered around Orbit Mall double-face commercial units, integrating an interactive Installment & Investment Calculator, unit reservation triggers, executive credibility sections, and a live on-site construction progress log.',
+      ar: 'تقود شركة كنوز العقارية مشروعات التطوير العمراني والتجاري والإداري في مدينة بدر والمدن الجديدة بخبرة تتجاوز 15 عامًا تحت قيادة م/ أشرف أبوريا. قمنا بتصميم وتطوير منصة عقارية ثنائية اللغة تبرز مشروع أوربيت مول وأنظمة السداد المرنة (0% مقدم وتقسيط 6 سنوات بدون فوائد)، مدعومة بحاسبة أقساط تفاعلية، قسم الرؤية التنفيذية، وتوثيق حي لتقدم أعمال الخرسانات والبناء في الموقع.',
+    },
+    whatWeBuilt: {
+      en: [
+        'Editorial PropTech hero presenting Orbit Mall double-face commercial & administrative units with 0% down payment and 6-year 0% interest plans',
+        'Interactive Installment & Investment Calculator (حاسبة الأقساط والاستثمار) alongside instant unit booking CTA (احجز وحدتك الآن)',
+        'Leadership & Vision module featuring CEO statement card, 3D architectural showcases, specialized feasibility pillars, and 24/7 facility management',
+        'WE BUILD FOR REAL live construction feed highlighting concrete works, brick masonry, and timeline execution progress on-site',
+        'Full Arabic RTL and English toggle with dual floating WhatsApp and phone consultation channels',
+      ],
+      ar: [
+        'واجهة رئيسية فاخرة لمشروع أوربيت مول بإطلالة مزدوجة مع خطط 0% مقدم وتقسيط 6 سنوات بدون فوائد',
+        'حاسبة الأقساط والاستثمار التفاعلية مع أزرار حجز الوحدات المباشر وسهولة الانتقال بين أقسام المشروع',
+        'قسم الرؤية الاستثمارية وكلمة المدير التنفيذي م/ أشرف أبوريا مع إبراز دراسات الجدوى والتصاميم ثلاثية الأبعاد وإدارة المرافق 24/7',
+        'قسم متابعة موقع العمل (WE BUILD FOR REAL) لنقل صور حية لأعمال الخرسانات والبناء والالتزام بالجدول الزمني',
+        'تبديل سلس بين العربية والإنجليزية مع أزرار اتصال وواتساب عائمة لخدمة المستثمرين',
+      ],
+    },
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectShowcaseItem | undefined {
