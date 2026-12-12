@@ -152,7 +152,7 @@ export function Footer({ lang = 'en' }: FooterProps) {
                 className="text-emerald-400 hover:text-emerald-300 font-medium flex items-center gap-2 tabular-nums"
               >
                 <MessageCircle size={14} className="shrink-0" />
-                <span>{isAr ? 'واتساب: 01202325201' : 'WhatsApp: +201202325201'}</span>
+                <span>{isAr ? 'واتساب: 01202325201' : 'WhatsApp: 01202325201'}</span>
               </a>
               <a
                 href="mailto:hello@stackway.net"
@@ -162,18 +162,18 @@ export function Footer({ lang = 'en' }: FooterProps) {
                 <span>hello@stackway.net</span>
               </a>
               <a
-                href="tel:+201111433787"
+                href="tel:+201202325201"
                 className="hover:text-[#EBD082] transition-colors flex items-center gap-2 tabular-nums"
               >
                 <Phone size={14} className="shrink-0 text-[#D4AF37]" />
-                <span dir="ltr">+20 111 143 3787</span>
+                <span dir="ltr">01202325201</span>
               </a>
               <a
-                href="tel:+13072893064"
+                href="tel:+201029596799"
                 className="hover:text-[#EBD082] transition-colors flex items-center gap-2 tabular-nums"
               >
                 <Phone size={14} className="shrink-0 text-[#D4AF37]" />
-                <span dir="ltr">+1 307 289 3064</span>
+                <span dir="ltr">01029596799</span>
               </a>
             </div>
           </div>

@@ -773,6 +773,62 @@ export const PROJECTS_LIST: ProjectItem[] = [
     color: '#D4AF37',
     liveUrl: 'https://altawhid.stackway.cloud/',
   },
+  {
+    id: 'elgendy-edu',
+    slug: 'elgendy-edu',
+    number: '07',
+    title: {
+      en: 'El-Gendy Educational Center Platform',
+      ar: 'منصة ونظام سنتر الأستاذ محمد الغندي التعليمي',
+    },
+    subtitle: {
+      en: 'Complete Educational Center ERP, QR Attendance, Financial Ledger & Student/Parent Portals',
+      ar: 'نظام إدارة متكامل للسناتر التعليمية يشمل بوابة الطالب وولي الأمر والحضور بـ QR والحسابات',
+    },
+    category: {
+      en: 'EdTech ERP / Multi-Portal SaaS',
+      ar: 'نظام تعليمي متكامل (ERP + بوابات)',
+    },
+    tags: {
+      en: ['EdTech ERP', 'QR Attendance', 'Student & Parent Portals', 'Financial Ledger'],
+      ar: ['نظام تعليمي ERP', 'حضور بـ QR', 'بوابة الطالب وولي الأمر', 'إدارة مالية'],
+    },
+    summary: {
+      en: 'End-to-end educational center management platform combining a public showcase site, Student Portal, Parent Portal, and full Arabic RTL Admin Control Panel with QR attendance scanning, Excel bulk import, exam & question bank engines, and payroll/fee accounting.',
+      ar: 'منصة رقمية متكاملة لإدارة السناتر التعليمية تجمع بين الموقع التعريفي وبوابة الطالب وبوابة ولي الأمر ولوحة تحكم إدارية شاملة تدعم تسجيل الحضور بماسح QR، استيراد الطلاب بملفات Excel، بنك الأسئلة والامتحانات، وإدارة الرسوم والرواتب.',
+    },
+    whatWeBuilt: {
+      en: [
+        'Multi-role portal ecosystem spanning Public Teacher Bio Site, Student Portal, Parent Portal, and Admin ERP Dashboard',
+        'Academic management module covering educational stages (primary, prep, secondary), subjects, groups, online applications, and interactive weekly schedules',
+        'QR code student attendance scanner, automated parent absence alerts, Excel bulk student import, question bank, exams, and honor roll analytics',
+        'Integrated financial ledger covering student fee collection, payment history, staff payroll/salary disbursement, expense tracking, RBAC permissions, and backups',
+      ],
+      ar: [
+        'منظومة بوابات متعددة تضم الموقع التعريفي للأستاذ، بوابة الطالب، بوابة ولي الأمر، ولوحة الإدارة والتحكم الكاملة',
+        'إدارة أكاديمية متكاملة تشمل المراحل الدراسية (ابتدائي، إعدادي، ثانوي)، المواد، المجموعات، طلبات التقديم أونلاين، والجدول الأسبوعي التفاعلي',
+        'ماسح QR لتسجيل حضور الطلاب ومتابعة الغياب لأولياء الأمور، استيراد الطلاب عبر Excel، بنك الأسئلة والامتحانات، ولوحة الشرف والأوائل',
+        'إدارة مالية متكاملة لقبض الرسوم وسجل المدفوعات والرواتب والمصروفات، مع نظام صلاحيات للمستخدمين والنسخ الاحتياطي',
+      ],
+    },
+    stats: [
+      {
+        label: { en: 'Role Portals', ar: 'البوابات المتكاملة' },
+        value: 'Student + Parent + ERP',
+      },
+      {
+        label: { en: 'Attendance & Import', ar: 'الحضور والاستيراد' },
+        value: 'QR + Excel',
+      },
+      {
+        label: { en: 'Core Scope', ar: 'نطاق الإدارة' },
+        value: 'Academic + Finance',
+      },
+    ],
+    image: '/images/projects/elgendy-edu/desktop-1.jpg',
+    color: '#D4AF37',
+    liveUrl: 'https://elgendy.stackway.cloud',
+  },
 ];
 
 export const PROCESS_STAGES: ProcessStage[] = [

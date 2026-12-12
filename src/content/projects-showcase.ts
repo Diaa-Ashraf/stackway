@@ -327,7 +327,7 @@ export const PROJECTS_SHOWCASE: ProjectShowcaseItem[] = [
       },
     },
     overview: {
-      en: 'Al-Tawhid Dairy & Supermarket serves Al-Amreya, Marout villages, and Alexandria across 4 branches with fresh farm dairy, meats, groceries, and household essentials. We built a high-velocity RTL storefront featuring same-day cold-chain delivery scheduling (8 AM to 2 AM), free delivery above 300 EGP, faceted sidebar catalog filters, TAWHEED10 opening voucher banners, InstaPay/Cash support, and instant WhatsApp ordering.',
+      en: 'Al-Tawhid Dairy & Supermarket serves Al-Amreya, Mariout villages, and Alexandria across 4 branches with fresh farm dairy, meats, groceries, and household essentials. We built a high-velocity RTL storefront featuring same-day cold-chain delivery scheduling (8 AM to 2 AM), free delivery above 300 EGP, faceted sidebar catalog filters, TAWHEED10 opening voucher banners, InstaPay/Cash support, and instant WhatsApp ordering.',
       ar: 'تخدم سلسلة ألبان وسوبرماركت التوحيد مناطق العامرية وقرى مريوط والإسكندرية عبر 4 فروع متخصصة في الألبان الفلاحي واللحوم والبقالة والمنظفات. قمنا بتصميم وبناء متجر إلكتروني سريع يدعم التوصيل المبرد في نفس اليوم (من 8 صباحًا حتى 2 بعد منتصف الليل)، شحن مجاني فوق 300 ج.م، فلاتر جانبية ذكية بالأقسام والخصومات، كوبون خصم الافتتاح، الدفع كاش أو إنستاباي، وتتبع الطلبات.',
     },
     whatWeBuilt: {
@@ -342,6 +342,63 @@ export const PROJECTS_SHOWCASE: ProjectShowcaseItem[] = [
         'شريط كوبون خصم الافتتاح (TAWHEED10) وقسم مخصص لمجلة العروض الأسبوعية وتحديثات التخفيضات',
         'تصفية متقدمة للمنتجات بالبحث والاسم والأقسام وعدد المنتجات في كل تصنيف مع عرض نسبة الخصم وإضافة فورية للسلة',
         'صفحات فروعنا الـ 4 وتتبع الطلب، مع دعم الدفع كاش وإنستاباي وزر الطلب السريع عبر واتساب',
+      ],
+    },
+  },
+  {
+    id: 'elgendy-edu',
+    slug: 'elgendy-edu',
+    number: '07',
+    title: 'El-Gendy Educational Center Platform',
+    titleAr: 'منصة ونظام سنتر الأستاذ محمد الغندي التعليمي',
+    category: {
+      en: 'EdTech ERP & Multi-Portal SaaS',
+      ar: 'نظام تعليمي متكامل (ERP + بوابات)',
+    },
+    color: '#D4AF37',
+    logo: '',
+    desktopImage: '/images/projects/elgendy-edu/desktop-1.jpg',
+    desktopGallery: [
+      '/images/projects/elgendy-edu/desktop-2.jpg',
+      '/images/projects/elgendy-edu/desktop-3.jpg',
+    ],
+    liveUrl: 'https://elgendy.stackway.cloud',
+    specs: {
+      industry: {
+        en: 'Education Management, Tutoring Centers & E-Learning ERP',
+        ar: 'إدارة المراكز التعليمية ومنصات التعليم الإلكتروني',
+      },
+      services: {
+        en: 'Custom ERP Architecture, Multi-Portal UX, Attendance & Finance Engine',
+        ar: 'نظام ERP تعليمي متكامل، بوابات متعددة، محرك حضور وحسابات',
+      },
+      runsOn: {
+        en: 'Full-Stack Web ERP + Student/Parent Portals',
+        ar: 'منظومة ويب متكاملة + بوابة الطالب وولي الأمر',
+      },
+      languages: {
+        en: 'Arabic RTL',
+        ar: 'العربية RTL',
+      },
+    },
+    overview: {
+      en: 'Built for Mr. Mohamed El-Gendy Educational Center, this all-in-one platform unifies an authoritative public enrollment website, dedicated Student and Parent Portals, and an expansive Arabic RTL Admin ERP Dashboard covering academic stages, QR attendance, online registration requests, exam banks, and complete center financial accounting.',
+      ar: 'تم بناء هذه المنصة المتكاملة لسنتر الأستاذ محمد الغندي التعليمي لتجمع بين الموقع التعريفي واستمارة التقديم أونلاين، وبوابة الطالب وبوابة ولي الأمر، ولوحة تحكم إدارية ومالية شاملة تدير المراحل الدراسية والحضور بماسح QR وبنك الأسئلة وكافة التدفقات المالية للسنتر.',
+    },
+    whatWeBuilt: {
+      en: [
+        'Executive KPI & Quick-Action Dashboard tracking daily attendance, absences, online enrollment applications, revenue, and expenses',
+        'Full Academic Operations suite: primary/prep/secondary stages CRUD, subjects, study groups, session logs, and interactive weekly timetable',
+        'QR code student check-in scanner paired with Excel student roster import, automated exams, question bank, and honor roll analytics',
+        'Complete Financial & Governance suite: student fee collection, payment ledgers, payroll disbursement, expense reports, RBAC permissions, and backups',
+        'Public Teacher Showcase & Admission Portal featuring direct Student Portal, Parent Portal, and Admin Control login entry points',
+      ],
+      ar: [
+        'لوحة تحكم رئيسية بمؤشرات أداء لحظية للحضور والغياب وطلبات التقديم أونلاين والمتحصلات والمصروفات مع اختصارات الوصول السريع',
+        'إدارة أكاديمية متكاملة للمراحل الدراسية (ابتدائي، إعدادي، ثانوي) والمواد والمجموعات وسجل الحصص والجدول الأسبوعي التفاعلي',
+        'ماسح QR لتسجيل حضور الطلاب فورياً، استيراد قوائم الطلاب من Excel، بنك الأسئلة، الامتحانات والنتائج، ولوحة الشرف والأوائل',
+        'منظومة حسابات شاملة لقبض الرسوم وسجل المدفوعات وصرف الرواتب والتقارير المالية مع صلاحيات المستخدمين والنسخ الاحتياطي',
+        'واجهة عامة تعريفية للأستاذ محمد الغندي مع استمارة تقديم إلكترونية ومداخل مخصصة لبوابة الطالب وولي الأمر ولوحة التحكم',
       ],
     },
   },

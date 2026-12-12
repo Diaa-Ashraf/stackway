@@ -216,11 +216,18 @@ export function MenuOverlay({ isOpen, onClose, lang = 'en' }: MenuOverlayProps) 
                   <span>hello@stackway.net</span>
                 </a>
                 <a
-                  href="tel:+201111433787"
+                  href="tel:+201202325201"
                   className="inline-flex items-center gap-2 text-xs font-mono text-[var(--muted)] hover:text-[#EBD082] tabular-nums"
                 >
                   <Phone size={14} />
-                  <span dir="ltr">+20 111 143 3787</span>
+                  <span dir="ltr">01202325201</span>
+                </a>
+                <a
+                  href="tel:+201029596799"
+                  className="inline-flex items-center gap-2 text-xs font-mono text-[var(--muted)] hover:text-[#EBD082] tabular-nums"
+                >
+                  <Phone size={14} />
+                  <span dir="ltr">01029596799</span>
                 </a>
               </div>
             </div>

@@ -269,7 +269,9 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
                     hasMobile
                       ? 'lg:col-span-7'
                       : isDesktopOnlyMulti
-                        ? 'lg:col-span-6'
+                        ? desktopScreens.length === 3 && idx === 0
+                          ? 'lg:col-span-12'
+                          : 'lg:col-span-6'
                         : 'lg:col-span-12 max-w-4xl mx-auto w-full'
                   } rounded-2xl p-4 sm:p-5 obsidian-surface border border-[var(--line)] flex flex-col`}
                 >
