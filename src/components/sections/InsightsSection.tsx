@@ -24,7 +24,7 @@ export function InsightsSection({ lang = 'en' }: InsightsSectionProps) {
     <section id="insights" className="py-24 md:py-32 border-b border-[var(--line)] bg-transparent relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <SectionHeader
-          number="07"
+          number="05"
           eyebrow={isAr ? 'مجلة الرؤى الهندسية' : 'EDITORIAL JOURNAL'}
           title={isAr ? 'ملاحظات حول بناء المنتجات الرقمية.' : 'Notes on building digital products.'}
           subtitle={

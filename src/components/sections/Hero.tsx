@@ -99,7 +99,7 @@ export function Hero({ lang = 'en' }: HeroProps) {
             </div>
             <div className="hidden sm:flex items-center gap-3 text-xs font-mono text-[var(--muted)] tabular-nums">
               <span className="px-2.5 py-1 rounded-md border border-[var(--line)] bg-[#0E0E10] text-[#D4D4D8]">
-                {isAr ? '15 تخصصاً هندسياً' : '15 Disciplines'}
+                {isAr ? '11 تخصصاً هندسياً' : '11 Disciplines'}
               </span>
               <span className="px-2.5 py-1 rounded-md border border-[var(--line)] bg-[#0E0E10] text-[#EBD082] tabular-nums">
                 {isAr ? '99.9% استقرار سحابي' : '99.9% Cloud SLA'}

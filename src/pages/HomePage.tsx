@@ -3,11 +3,9 @@ import { MainLayout } from '@/components/layout/MainLayout';
 import { Hero } from '@/components/sections/Hero';
 import { ClientsMarquee } from '@/components/sections/ClientsMarquee';
 import { DigitalInfrastructure } from '@/components/sections/DigitalInfrastructure';
-import { WhatWeBuild } from '@/components/sections/WhatWeBuild';
 import { SelectedWork } from '@/components/sections/SelectedWork';
 import { Process } from '@/components/sections/Process';
 import { WhyStackway } from '@/components/sections/WhyStackway';
-import { Technology } from '@/components/sections/Technology';
 import { InsightsSection } from '@/components/sections/InsightsSection';
 import { FinalCta } from '@/components/sections/FinalCta';
 
@@ -38,9 +36,6 @@ export function HomePage({ lang = 'en' }: HomePageProps) {
         <DigitalInfrastructure lang={lang} />
       </div>
       <div className="section-deferred">
-        <WhatWeBuild lang={lang} />
-      </div>
-      <div className="section-deferred">
         <SelectedWork lang={lang} />
       </div>
       <div className="section-deferred">
@@ -48,9 +43,6 @@ export function HomePage({ lang = 'en' }: HomePageProps) {
       </div>
       <div className="section-deferred">
         <WhyStackway lang={lang} />
-      </div>
-      <div className="section-deferred">
-        <Technology lang={lang} />
       </div>
       <div className="section-deferred">
         <InsightsSection lang={lang} />

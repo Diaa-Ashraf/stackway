@@ -24,7 +24,7 @@ export function Process({ lang = 'en' }: ProcessProps) {
     <section id="process" className="py-24 md:py-32 border-b border-[var(--line)] bg-transparent relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <SectionHeader
-          number="04"
+          number="03"
           eyebrow={isAr ? 'منهجية التنفيذ' : 'EXECUTION BLUEPRINT'}
           title={isAr ? 'من الفكرة حتى الإطلاق والريادة.' : 'From idea to launch.'}
           subtitle={

@@ -3,7 +3,7 @@ export interface ServiceItem {
   slug: string;
   code: string;
   number: string;
-  group: 'technology' | 'infrastructure' | 'growth' | 'brand';
+  group: 'technology' | 'growth' | 'brand';
   groupName: { en: string; ar: string };
   title: { en: string; ar: string };
   subtitle: { en: string; ar: string };
@@ -77,22 +77,25 @@ export interface SolutionItem {
 }
 
 export const CLIENT_NAMES = [
-  "Kid Zeal", "Golden Era General Trading", "Energyex", "Elfaleh Tours", 
-  "Brandware", "Beta & Alpha for Trading", "Edge Heating", "Mumanta Construction", 
-  "Laft Spa Beauty Center", "Learnuva", "Network Knowledge", "B.Connect", 
-  "King Tut Industrial", "Shurfah Building Technologies", "AS Architecture Interiors", 
-  "Aliaa Inc", "Molvoo", "DB Global Logistic", "Shifa Way", 
-  "Eagles Economic Consultancy", "Alimomo Tours", "Aalaf", "Bayan Digital", 
-  "Alraya", "Alferdaws", "Diyar Projects", "Tabsira", "Adhar", "Falcon Spice Co."
+  "Horus Group Finishing & Decor",
+  "INTOK Academy",
+  "Regalest Store",
+  "Stylab Pharma",
+  "Tower Top",
+  "Al-Tawhid Dairy & Supermarket",
+  "El-Gendy Educational Center",
+  "Contracting & Petroleum Services ERP",
 ];
 
 export const CLIENT_NAMES_AR = [
-  "شركة كينج توت الصناعية", "شرفة لتكنولوجيا البناء", "ديار للاستثمار والتطوير",
-  "بيان للحلول والأنظمة الرقمية", "النسر للاستشارات الاقتصادية", "شبكة المعرفة للبرمجيات",
-  "الفالح للسياحة والخدمات", "مجموعة جولدن إيرا التجارية", "إينرجيكس للطاقة",
-  "إيدج للتدفئة والتبريد", "مومانتا للمقاولات", "ليرنوفا للتعليم الرقمي",
-  "بي كونيكت", "أيه إس للهندسة المعمارية", "دي بي جلوبال للخدمات اللوجستية",
-  "الراية", "تبصرة", "شركة فالكون"
+  "حورس جروب للتشطيبات والديكور",
+  "أكاديمية INTOK للتعليم الدولي",
+  "متجر ريجاليست — Regalest Store",
+  "ستاي لاب فارما — Stylab Pharma",
+  "تاور توب للإنشاءات الفاخرة",
+  "ألبان وسوبرماركت التوحيد",
+  "سنتر الأستاذ محمد الغندي التعليمي",
+  "نظام ERP للمقاولات والخدمات البترولية",
 ];
 
 export const SERVICES_LIST: ServiceItem[] = [
@@ -186,98 +189,10 @@ export const SERVICES_LIST: ServiceItem[] = [
     iconType: "nodes",
   },
   {
-    id: "infra",
-    slug: "cloud-hosting",
-    code: "INFRA",
-    number: "05",
-    group: "infrastructure",
-    groupName: { en: "Infrastructure & Digital Services", ar: "البنية التحتية والخدمات الرقمية" },
-    title: { en: "Hosting & Infrastructure", ar: "الاستضافة السحابية والبنية التحتية" },
-    subtitle: { 
-      en: "Managed NVMe cloud servers, LiteSpeed optimization, and 99.9% uptime monitored around the clock.", 
-      ar: "خوادم سحابية فائقة السرعة بأقراص NVMe وتقنية LiteSpeed مع مراقبة مدار الساعة وضمان تشغيل 99.9%." 
-    },
-    description: {
-      en: "Host your digital assets on hardware optimized for real workload demands. Powered by CloudLinux account isolation, LiteSpeed Web Server, and proactive patch management.",
-      ar: "استضافة مُدارة بالكامل تحمي بياناتك بعزل CloudLinux وتسرع استجابة صفحاتك بنظام LiteSpeed المعتمد عالمياً."
-    },
-    deliverables: {
-      en: ["Enterprise NVMe SSD storage arrays", "LiteSpeed cache integration", "Automated daily offsite backups", "24/7 proactive infrastructure telemetry"],
-      ar: ["أقراص تخزين NVMe فائقة السرعة", "تسريع فوري مع LiteSpeed Cache", "نسخ احتياطي يومي آمن ومستقل", "مراقبة مستمرة للأداء على مدار الساعة"]
-    },
-    iconType: "server",
-  },
-  {
-    id: "dns",
-    slug: "domains",
-    code: "DNS",
-    number: "06",
-    group: "infrastructure",
-    groupName: { en: "Infrastructure & Digital Services", ar: "البنية التحتية والخدمات الرقمية" },
-    title: { en: "Domains & DNS", ar: "النطاقات وإدارة نظام DNS" },
-    subtitle: { 
-      en: "Enterprise domain registration, Anycast DNS routing, and proactive DNSSEC protection.", 
-      ar: "تسجيل رسمي لنطاقات الأعمال، توجيه Anycast DNS العالمي، وحماية متقدمة ضد هجمات التزييف." 
-    },
-    description: {
-      en: "Your domain is your brand's digital address. We manage global TLD registrations, DNS Anycast routing for sub-millisecond resolutions, and domain theft protection.",
-      ar: "تسجيل وإدارة النطاقات العالمية والمحلية بدقة مع تسريع التوجيه وحماية الملكية وحماية الخصوصية."
-    },
-    deliverables: {
-      en: ["Instant TLD registration and renewals", "Ultra-fast Anycast DNS network", "WHOIS privacy protection", "DNSSEC and SPF/DKIM automated records"],
-      ar: ["تسجيل فوري لجميع امتدادات النطاقات", "شبكة توجيه DNS موزعة عالمياً", "حماية خصوصية بيانات المالك WHOIS", "ضبط سجلات الأمان SPF و DKIM"]
-    },
-    iconType: "globe",
-  },
-  {
-    id: "mail",
-    slug: "business-email",
-    code: "MAIL",
-    number: "07",
-    group: "infrastructure",
-    groupName: { en: "Infrastructure & Digital Services", ar: "البنية التحتية والخدمات الرقمية" },
-    title: { en: "Business Email", ar: "البريد الإلكتروني للشركات والمؤسسات" },
-    subtitle: { 
-      en: "Professional mailbox setups with 100% inbox delivery, anti-spam filters, and mobile sync.", 
-      ar: "بريد إلكتروني رسمي باسم شركتك يضمن وصول الرسائل إلى صندوق الوارد ومحمياً من الرسائل المزعجة." 
-    },
-    description: {
-      en: "Empower your team with domain-branded email accounts protected by strict SPF, DKIM, and DMARC policies that prevent your messages from hitting spam filters.",
-      ar: "حلول بريد إلكتروني موثوقة لأعضاء فريقك تدعم التوافق مع برامج Outlook وتطبيقات الهواتف الذكية مع حماية تامة ضد التجسس."
-    },
-    deliverables: {
-      en: ["Domain branded emails (name@yourdomain.com)", "DMARC, DKIM & SPF inbox deliverability", "Enterprise spam & virus shield", "Cross-device webmail and IMAP/SMTP sync"],
-      ar: ["بريد رسمي بنطاق شركتك", "تهيئة سجلات تسليم البريد لصندوق الوارد", "فلترة صارمة للفيروسات والسبام", "مزامنة فورية عبر أجهزة الموظفين"]
-    },
-    iconType: "mail",
-  },
-  {
-    id: "sec",
-    slug: "cybersecurity",
-    code: "SEC",
-    number: "08",
-    group: "infrastructure",
-    groupName: { en: "Infrastructure & Digital Services", ar: "البنية التحتية والخدمات الرقمية" },
-    title: { en: "Cybersecurity", ar: "الأمن السيبراني وحماية المواقع" },
-    subtitle: { 
-      en: "Web Application Firewalls, automated malware scanners, and hardening for zero breaches.", 
-      ar: "جدران حماية للتطبيقات (WAF)، وفحص دوري للبرمجيات الخبيثة، وتأمين وحماية ضد محاولات الاختراق." 
-    },
-    description: {
-      en: "Security is non-negotiable. We implement multi-layered defenses including WAF, DDoS mitigation, real-time vulnerability checks, and automated SSL certificate management.",
-      ar: "حلول حماية سيبرانية شاملة تحصن بنيتك الرقمية من الهجمات وهجمات حجب الخدمة DDoS وتسريب البيانات."
-    },
-    deliverables: {
-      en: ["Web Application Firewall (WAF)", "Automated malware isolation & removal", "DDoS mitigation & rate limiting", "Security patch audits & hardening"],
-      ar: ["جدار حماية ذكي WAF للتطبيقات", "فحص دوري وعزل للبرمجيات الخبيثة", "حماية متقدمة من هجمات DDoS", "تدقيق أمني دوري وسد الثغرات"]
-    },
-    iconType: "shield",
-  },
-  {
     id: "grow",
     slug: "digital-marketing",
     code: "GROW",
-    number: "09",
+    number: "05",
     group: "growth",
     groupName: { en: "Growth", ar: "النمو والتسويق الرقمي" },
     title: { en: "Digital Marketing", ar: "التسويق الرقمي واستراتيجيات النمو" },
@@ -299,7 +214,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     id: "ppc",
     slug: "ppc",
     code: "PPC",
-    number: "10",
+    number: "06",
     group: "growth",
     groupName: { en: "Growth", ar: "النمو والتسويق الرقمي" },
     title: { en: "Google Ads & PPC", ar: "إعلانات جوجل والحملات المدفوعة" },
@@ -321,7 +236,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     id: "seo",
     slug: "seo",
     code: "SEO",
-    number: "11",
+    number: "07",
     group: "growth",
     groupName: { en: "Growth", ar: "النمو والتسويق الرقمي" },
     title: { en: "Search Engine Optimization (SEO)", ar: "تحسين محركات البحث وتصدر النتائج" },
@@ -343,7 +258,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     id: "social",
     slug: "social-media",
     code: "SOCIAL",
-    number: "12",
+    number: "08",
     group: "growth",
     groupName: { en: "Growth", ar: "النمو والتسويق الرقمي" },
     title: { en: "Social Media Management", ar: "إدارة منصات التواصل الاجتماعي" },
@@ -365,7 +280,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     id: "brand",
     slug: "branding",
     code: "BRAND",
-    number: "13",
+    number: "09",
     group: "brand",
     groupName: { en: "Brand", ar: "الهوية والتواصل البصري" },
     title: { en: "Branding & Identity", ar: "بناء وتصميم الهوية التجارية" },
@@ -387,7 +302,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     id: "copy",
     slug: "copywriting",
     code: "COPY",
-    number: "14",
+    number: "10",
     group: "brand",
     groupName: { en: "Brand", ar: "الهوية والتواصل البصري" },
     title: { en: "Marketing Copywriting", ar: "كتابة المحتوى التسويقي والإعلاني" },
@@ -409,7 +324,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     id: "keys",
     slug: "digital-products",
     code: "KEYS",
-    number: "15",
+    number: "11",
     group: "brand",
     groupName: { en: "Brand", ar: "الهوية والتواصل البصري" },
     title: { en: "Licenses & Digital Products", ar: "التراخيص والمنتجات الرقمية" },
@@ -1225,7 +1140,7 @@ export const WHY_POINTS = [
 export const STATS_LIST = [
   { value: "11", label: { en: "Years building digital products", ar: "عاماً في بناء المنتجات والأنظمة الرقمية" } },
   { value: "41", label: { en: "Client brands we've built for", ar: "علامة تجارية وشركة قمنا بالبناء لها" } },
-  { value: "15", label: { en: "Disciplines under one roof", ar: "تخصصاً تقنياً ورقمياً تحت سقف واحد" } },
+  { value: "11", label: { en: "Disciplines under one roof", ar: "تخصصاً تقنياً ورقمياً تحت سقف واحد" } },
   { value: "24/7", label: { en: "Support, every day", ar: "دعم فني متواصل يومياً على مدار الساعة" } }
 ];
 

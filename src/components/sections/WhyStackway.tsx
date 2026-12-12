@@ -88,7 +88,7 @@ export function WhyStackway({ lang = 'en' }: WhyStackwayProps) {
     <section className="py-24 md:py-32 border-b border-[var(--line)] bg-transparent relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-14 sm:space-y-20">
         <SectionHeader
-          number="05"
+          number="04"
           eyebrow={isAr ? 'المعيار الهندسي' : 'WHY STACKWAY'}
           title={isAr ? 'ما تحصل عليه عند العمل معنا.' : 'What you get when you work with us.'}
           subtitle={

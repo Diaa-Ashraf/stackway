@@ -76,7 +76,6 @@ export function Header({ lang = 'en' }: HeaderProps) {
 
   const groups = [
     { key: 'technology', label: isAr ? 'التكنولوجيا' : 'Technology' },
-    { key: 'infrastructure', label: isAr ? 'البنية التحتية' : 'Infrastructure' },
     { key: 'growth', label: isAr ? 'النمو الرقمي' : 'Growth' },
     { key: 'brand', label: isAr ? 'الهوية والعلامة' : 'Brand' },
   ];
@@ -177,7 +176,7 @@ export function Header({ lang = 'en' }: HeaderProps) {
                       <div className="flex items-center gap-2.5">
                         <span className="w-2 h-2 rotate-45 bg-[#D4AF37]" />
                         <span className="font-mono text-xs tracking-wider uppercase text-[#EBD082] font-semibold">
-                          {isAr ? 'أربعة محاور هندسية · خمس عشرة خدمة' : 'FOUR PILLARS · FIFTEEN CAPABILITIES'}
+                          {isAr ? 'ثلاثة محاور هندسية · إحدى عشرة خدمة' : 'THREE PILLARS · ELEVEN CAPABILITIES'}
                         </span>
                       </div>
                       <Link
@@ -190,7 +189,7 @@ export function Header({ lang = 'en' }: HeaderProps) {
                       </Link>
                     </div>
 
-                    <div className="grid grid-cols-4 gap-5 p-6">
+                    <div className="grid grid-cols-3 gap-5 p-6">
                       {groups.map((group, gIdx) => {
                         const items = SERVICES_LIST.filter((s) => s.group === group.key);
                         return (

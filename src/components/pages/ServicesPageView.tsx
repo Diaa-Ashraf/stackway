@@ -20,9 +20,8 @@ export function ServicesPageView({ lang = 'en' }: ServicesPageViewProps) {
   const [activeFilter, setActiveFilter] = useState<string>('all');
 
   const groups = [
-    { id: 'all', label: isAr ? 'جميع الخدمات (15)' : 'All Capabilities (15)' },
+    { id: 'all', label: isAr ? 'جميع الخدمات (11)' : 'All Capabilities (11)' },
     { id: 'technology', label: isAr ? 'التكنولوجيا البرمجية' : 'Technology' },
-    { id: 'infrastructure', label: isAr ? 'البنية التحتية والخدمات' : 'Infrastructure' },
     { id: 'growth', label: isAr ? 'النمو والتسويق' : 'Growth' },
     { id: 'brand', label: isAr ? 'الهوية والمحتوى' : 'Brand' },
   ];
@@ -44,11 +43,11 @@ export function ServicesPageView({ lang = 'en' }: ServicesPageViewProps) {
         <SectionHeader
           number="01"
           eyebrow={isAr ? 'دليل القدرات الهندسية' : 'CAPABILITY DIRECTORY'}
-          title={isAr ? 'خمس عشرة خدمة متخصصة، تحت سقف واحد.' : 'Fifteen disciplines, one team.'}
+          title={isAr ? 'إحدى عشرة خدمة متخصصة، تحت سقف واحد.' : 'Eleven disciplines, one team.'}
           subtitle={
             isAr
-              ? 'من كتابة أول سطر كود حتى تشغيل خوادم الاستضافة وإطلاق الحملات، كل ما تحتاجه شركتك للنمو الرقمي.'
-              : 'From first commit to managed cloud virtualization and conversion marketing. Engineered with zero compromises.'
+              ? 'من كتابة أول سطر كود حتى بناء الهوية وإطلاق الحملات، كل ما تحتاجه شركتك للنمو الرقمي.'
+              : 'From first commit to brand systems and conversion marketing. Engineered with zero compromises.'
           }
         />
 
@@ -73,7 +72,7 @@ export function ServicesPageView({ lang = 'en' }: ServicesPageViewProps) {
           })}
         </div>
 
-        {/* 15 Services 3D Architectural Grid */}
+        {/* 11 Services 3D Architectural Grid */}
         <motion.div
           layout
           variants={staggerContainer(0.04)}

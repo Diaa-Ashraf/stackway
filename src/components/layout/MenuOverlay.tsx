@@ -37,7 +37,7 @@ export function MenuOverlay({ isOpen, onClose, lang = 'en' }: MenuOverlayProps) 
 
   const mainPages = [
     { num: '01', title: isAr ? 'الرئيسية' : 'Home', desc: isAr ? 'النظرة الشاملة' : 'Studio overview', href: `${prefix || '/'}` },
-    { num: '02', title: isAr ? 'الخدمات' : 'Services', desc: isAr ? '15 تخصصاً هندسياً' : '15 engineering scopes', href: `${prefix}/services` },
+    { num: '02', title: isAr ? 'الخدمات' : 'Services', desc: isAr ? '11 تخصصاً هندسياً' : '11 engineering scopes', href: `${prefix}/services` },
     { num: '03', title: isAr ? 'الحلول' : 'Solutions', desc: isAr ? 'معماريات القطاعات' : 'Industry blueprints', href: `${prefix}/solutions` },
     { num: '04', title: isAr ? 'أعمالنا' : 'Work', desc: isAr ? 'معرض الإنجازات' : 'Portfolio vault', href: `${prefix}/work` },
     { num: '05', title: isAr ? 'الشركة' : 'Company', desc: isAr ? 'القصة والقيم' : 'Collective & values', href: `${prefix}/company` },

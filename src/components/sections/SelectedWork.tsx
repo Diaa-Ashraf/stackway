@@ -81,7 +81,7 @@ export function SelectedWork({ lang = 'en' }: SelectedWorkProps) {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <SectionHeader
-          number="03"
+          number="02"
           eyebrow={isAr ? 'معرض الأعمال الثلاثي الأبعاد' : 'EXHIBITION STAGE'}
           title={isAr ? 'مشاريع حقيقية. نتائج ملموسة.' : 'Real projects. Real results.'}
           subtitle={

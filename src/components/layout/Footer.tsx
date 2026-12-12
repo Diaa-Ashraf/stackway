@@ -72,7 +72,7 @@ export function Footer({ lang = 'en' }: FooterProps) {
               href={`${prefix}/services`}
               className="inline-flex items-center gap-1.5 text-xs font-mono text-[#EBD082] hover:underline tabular-nums pt-1"
             >
-              <span>{isAr ? 'استعراض جميع الخدمات (15)' : 'All 15 capabilities'}</span>
+              <span>{isAr ? 'استعراض جميع الخدمات (11)' : 'All 11 capabilities'}</span>
               <ArrowUpRight size={12} className="rtl:scale-x-[-1]" />
             </Link>
           </div>

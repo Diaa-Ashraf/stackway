@@ -10,8 +10,8 @@ export function ServicesPage({ lang = 'en' }: { lang?: 'en' | 'ar' }) {
       title={isAr ? 'الخدمات والتخصصات الهندسية | ستاك واي' : 'Services & Capabilities | Stackway'}
       description={
         isAr
-          ? '15 تخصصاً رئيسياً تشمل تطوير الويب، والتطبيقات، والبرمجيات الخاصة، والاستضافة السحابية والنمو الرقمي.'
-          : 'Fifteen core disciplines spanning web development, mobile apps, SaaS engineering, cloud infrastructure, and growth.'
+          ? '11 تخصصاً رئيسياً تشمل تطوير الويب، والتطبيقات، والبرمجيات الخاصة، والنمو الرقمي وبناء الهوية.'
+          : 'Eleven core disciplines spanning web development, mobile apps, SaaS engineering, brand identity, and growth.'
       }
     >
       <ServicesPageView lang={lang} />
