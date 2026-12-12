@@ -717,6 +717,62 @@ export const PROJECTS_LIST: ProjectItem[] = [
     color: '#D4AF37',
     liveUrl: 'https://towertop-eg.com/',
   },
+  {
+    id: 'altawhid-market',
+    slug: 'altawhid-market',
+    number: '06',
+    title: {
+      en: 'Al-Tawhid Dairy & Supermarket',
+      ar: 'ألبان وسوبرماركت التوحيد',
+    },
+    subtitle: {
+      en: 'Multi-Branch Grocery, Fresh Farm Dairy & Same-Day Chilled Delivery E-Commerce',
+      ar: 'متجر إلكتروني متعدد الفروع للألبان الطازجة والبقالة مع توصيل مبرد في نفس اليوم',
+    },
+    category: {
+      en: 'Grocery E-Commerce / Quick Commerce',
+      ar: 'تجارة إلكترونية وسوبرماركت',
+    },
+    tags: {
+      en: ['Grocery E-Commerce', 'Multi-Branch', 'InstaPay & COD', 'Promo Flyers'],
+      ar: ['سوبرماركت أونلاين', '4 فروع', 'إنستاباي وكاش', 'مجلة عروض'],
+    },
+    summary: {
+      en: 'Full Arabic quick-commerce grocery & farm-dairy platform serving 4 branches across Al-Amreya and Alexandria with same-day chilled delivery (free over 300 EGP), faceted sidebar filtering, coupon banners (TAWHEED10), weekly promo flyers, live order tracking, and Cash/InstaPay checkout.',
+      ar: 'منصة تسوق سريع وتجارة إلكترونية شاملة لألبان وسوبرماركت التوحيد عبر 4 فروع في العامرية والإسكندرية، تضم توصيلًا مبردًا في نفس اليوم، مجلة عروض أسبوعية، كوبون خصم الافتتاح، تصفية ذكية للمنتجات حسب القسم والسعر، دفع كاش أو إنستاباي، وتتبع لحظي للطلبات.',
+    },
+    whatWeBuilt: {
+      en: [
+        'Same-day chilled delivery storefront operating 8:00 AM to 2:00 AM with free shipping threshold over 300 EGP',
+        'Faceted sidebar product filter with instant search, department counts (fresh dairy, cheeses, farm ghee, groceries, canned goods, household care), and offers-only toggles',
+        'Promo ribbon with instant copy/apply voucher (TAWHEED10) alongside a dedicated Weekly Offers Magazine section',
+        'Multi-branch support banner highlighting 4 pickup/dispatch branches plus Cash, InstaPay, wishlist, and direct WhatsApp ordering',
+      ],
+      ar: [
+        'واجهة متجر للتوصيل المبرد في نفس اليوم (من 8 صباحًا حتى 2 بعد منتصف الليل) مع شحن مجاني للطلبات فوق 300 ج.م',
+        'شريط تصفية جانبي متقدم يشمل البحث بالاسم، عدد المنتجات بكل قسم (الألبان، الأجبان، السمن البلدي، البقالة، المنظفات)، وفلتر العروض فقط',
+        'شريط كوبون خصم الافتتاح (TAWHEED10) مع مجلة العروض الأسبوعية وعلامات نسبة الخصم المباشرة على المنتجات',
+        'دعم 4 فروع بالعامرية مع خيارات الدفع كاش أو إنستاباي، تتبع الطلب، قائمة المفضلة، والطلب المباشر عبر واتساب',
+      ],
+    },
+    stats: [
+      {
+        label: { en: 'Active Branches', ar: 'فروع التغطية' },
+        value: '4',
+      },
+      {
+        label: { en: 'Chilled Delivery', ar: 'التوصيل اليومي' },
+        value: '8AM-2AM',
+      },
+      {
+        label: { en: 'Payment Options', ar: 'طرق الدفع' },
+        value: 'Cash + InstaPay',
+      },
+    ],
+    image: '/images/projects/altawhid-market/desktop-1.jpg',
+    color: '#D4AF37',
+    liveUrl: 'https://altawhid.stackway.cloud/',
+  },
 ];
 
 export const PROCESS_STAGES: ProcessStage[] = [

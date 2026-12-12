@@ -293,6 +293,58 @@ export const PROJECTS_SHOWCASE: ProjectShowcaseItem[] = [
       ],
     },
   },
+  {
+    id: 'altawhid-market',
+    slug: 'altawhid-market',
+    number: '06',
+    title: 'Al-Tawhid Dairy & Supermarket',
+    titleAr: 'ألبان وسوبرماركت التوحيد',
+    category: {
+      en: 'Grocery E-Commerce & Quick Commerce',
+      ar: 'تجارة إلكترونية وسوبرماركت',
+    },
+    color: '#D4AF37',
+    logo: '',
+    desktopImage: '/images/projects/altawhid-market/desktop-1.jpg',
+    desktopGallery: ['/images/projects/altawhid-market/desktop-2.jpg'],
+    liveUrl: 'https://altawhid.stackway.cloud/',
+    specs: {
+      industry: {
+        en: 'Supermarket, Fresh Farm Dairy & Household Essentials',
+        ar: 'السوبرماركت والألبان الفلاحي والسلع الغذائية',
+      },
+      services: {
+        en: 'Quick-Commerce Storefront, Multi-Branch Catalog, Promo & Order Tracking',
+        ar: 'متجر تسوق سريع، كتالوج متعدد الأقسام، كوبونات وتتبع طلبات',
+      },
+      runsOn: {
+        en: 'Full-Stack Web Storefront',
+        ar: 'منصة تجارة إلكترونية متكاملة',
+      },
+      languages: {
+        en: 'Arabic RTL',
+        ar: 'العربية RTL',
+      },
+    },
+    overview: {
+      en: 'Al-Tawhid Dairy & Supermarket serves Al-Amreya, Marout villages, and Alexandria across 4 branches with fresh farm dairy, meats, groceries, and household essentials. We built a high-velocity RTL storefront featuring same-day cold-chain delivery scheduling (8 AM to 2 AM), free delivery above 300 EGP, faceted sidebar catalog filters, TAWHEED10 opening voucher banners, InstaPay/Cash support, and instant WhatsApp ordering.',
+      ar: 'تخدم سلسلة ألبان وسوبرماركت التوحيد مناطق العامرية وقرى مريوط والإسكندرية عبر 4 فروع متخصصة في الألبان الفلاحي واللحوم والبقالة والمنظفات. قمنا بتصميم وبناء متجر إلكتروني سريع يدعم التوصيل المبرد في نفس اليوم (من 8 صباحًا حتى 2 بعد منتصف الليل)، شحن مجاني فوق 300 ج.م، فلاتر جانبية ذكية بالأقسام والخصومات، كوبون خصم الافتتاح، الدفع كاش أو إنستاباي، وتتبع الطلبات.',
+    },
+    whatWeBuilt: {
+      en: [
+        'Same-day chilled-fleet hero showcase highlighting free delivery over 300 EGP and extended 8 AM–2 AM hours',
+        'Promotional coupon ribbon (TAWHEED10 for 10% opening discount) and dedicated Weekly Offers Magazine navigation',
+        'Faceted sidebar catalog browser with live search, per-category SKU counters, discount badges, wishlist, and add-to-cart actions',
+        'Multi-branch pickup coverage, live order tracking portal, Cash & InstaPay payment modes, and floating WhatsApp express ordering',
+      ],
+      ar: [
+        'واجهة رئيسية تبرز أسطول التوصيل المبرد والتسليم في نفس اليوم مع شحن مجاني للطلبات فوق 300 ج.م',
+        'شريط كوبون خصم الافتتاح (TAWHEED10) وقسم مخصص لمجلة العروض الأسبوعية وتحديثات التخفيضات',
+        'تصفية متقدمة للمنتجات بالبحث والاسم والأقسام وعدد المنتجات في كل تصنيف مع عرض نسبة الخصم وإضافة فورية للسلة',
+        'صفحات فروعنا الـ 4 وتتبع الطلب، مع دعم الدفع كاش وإنستاباي وزر الطلب السريع عبر واتساب',
+      ],
+    },
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectShowcaseItem | undefined {
