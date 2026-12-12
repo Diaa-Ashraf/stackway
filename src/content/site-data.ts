@@ -604,6 +604,119 @@ export const PROJECTS_LIST: ProjectItem[] = [
     color: '#D4AF37',
     liveUrl: 'https://regalest.stackway.cloud/',
   },
+  {
+    id: 'stylab-pharma',
+    slug: 'stylab-pharma',
+    number: '04',
+    title: {
+      en: 'Stylab Pharma',
+      ar: 'ستاي لاب فارما — Stylab Pharma',
+    },
+    subtitle: {
+      en: 'Egyptian Pharmaceutical, Dietary Supplements & Cosmetics Corporate Portal',
+      ar: 'البوابة الرقمية والكتالوج الطبي لشركة ستاي لاب فارما للأدوية والمكملات الغذائية',
+    },
+    category: {
+      en: 'Healthcare / Pharmaceutical',
+      ar: 'رعاية صحية وأدوية',
+    },
+    tags: {
+      en: ['Pharmaceutical', 'Product Catalog', 'Search & Filter', 'Corporate Portal'],
+      ar: ['شركة أدوية', 'كتالوج منتجات', 'بحث وفلترة', 'بوابة مؤسسية'],
+    },
+    summary: {
+      en: 'Corporate digital portal and searchable medical product catalog for Stylab Pharma, showcasing dietary supplements and skincare/cosmetics lines developed through specialized pharmaceutical manufacturing partnerships.',
+      ar: 'بوابة مؤسسية متكاملة وكتالوج منتجات طبية قابل للبحث لشركة ستاي لاب فارما المصرية، لعرض المكملات الغذائية ومستحضرات التجميل المصنعة وفق أعلى معايير الجودة والابتكار.',
+    },
+    whatWeBuilt: {
+      en: [
+        'Modern pharmaceutical hero experience highlighting scientific innovation across nutrition and beauty divisions',
+        'Live searchable and category-filterable product catalog (All Products, Dietary Supplements, Cosmetics)',
+        'Structured medical product cards for formulas including Styzyme, Tuno-Gen, Tunomune, Prosta-Tune, Tima ORS, and Tima-Vit',
+        'Dedicated corporate sections for Company Commitment, News & Events, Blog articles, and Contact portal',
+      ],
+      ar: [
+        'واجهة رئيسية حديثة تعكس الهوية الدوائية والابتكار العلمي عبر قطاعات التغذية والتجميل',
+        'كتالوج منتجات تفاعلي مع بحث فوري وفلترة حسب القسم (جميع المنتجات، المكملات الغذائية، مستحضرات التجميل)',
+        'بطاقات عرض تفصيلية للمستحضرات الطبية مثل Styzyme وTuno-Gen وTunomune وProsta-Tune وTima ORS وTima-Vit',
+        'أقسام مؤسسية متكاملة للتعريف بالشركة ومعايير الجودة والأخبار والفعاليات والمدونة والتواصل',
+      ],
+    },
+    stats: [
+      {
+        label: { en: 'Core Divisions', ar: 'الأقسام الرئيسية' },
+        value: '2+',
+      },
+      {
+        label: { en: 'Featured Formulas', ar: 'مستحضرات طبية' },
+        value: '10+',
+      },
+      {
+        label: { en: 'Catalog Discovery', ar: 'تصفح المنتجات' },
+        value: 'Live Filter',
+      },
+    ],
+    image: '/images/projects/stylab-pharma/desktop-1.jpg',
+    color: '#D4AF37',
+    liveUrl: 'https://www.stylabeg.com/',
+  },
+  {
+    id: 'tower-top',
+    slug: 'tower-top',
+    number: '05',
+    title: {
+      en: 'Tower Top',
+      ar: 'تاور توب للإنشاءات والتشطيبات الفاخرة',
+    },
+    subtitle: {
+      en: 'Premium Construction, Architectural Engineering & Luxury Finishing Showcase',
+      ar: 'منصة عرض أعمال للإنشاءات المعمارية والتشطيبات الفاخرة بأعلى معايير الدقة',
+    },
+    category: {
+      en: 'Construction / Luxury Finishing',
+      ar: 'إنشاءات وتشطيبات فاخرة',
+    },
+    tags: {
+      en: ['Architecture', 'Luxury Finishing', 'Editorial Web', 'Responsive'],
+      ar: ['هندسة معمارية', 'تشطيبات فاخرة', 'تصميم تحريري', 'متجاوب'],
+    },
+    summary: {
+      en: 'Editorial luxury web presence for Tower Top Construction & Finishing, pairing dramatic twilight architectural visuals and bespoke serif typography with streamlined project exploration and expert consultation flows.',
+      ar: 'منصة رقمية بطابع معماري فاخر لشركة تاور توب للإنشاءات والتشطيبات، تجمع بين التصوير المعماري عالي الجودة والتايبوجرافي التحريري مع مسارات واضحة لاستكشاف الأعمال وحجز استشارة هندسية.',
+    },
+    whatWeBuilt: {
+      en: [
+        'Full-bleed architectural hero highlighting precision craftsmanship ("We Build The Details That Make The Difference")',
+        'Dual conversion CTAs guiding visitors directly to Featured Projects exploration or Expert Engineering Consultation',
+        'Custom responsive portrait layout on mobile devices with clear typography hierarchy and smooth scroll indicator',
+        'Cohesive luxury brand atmosphere calibrated for high-end residential and commercial finishing clients',
+      ],
+      ar: [
+        'واجهة هيرو معمارية كاملة الشاشة تبرز جودة التنفيذ والتفاصيل الدقيقة في المشاريع الفاخرة',
+        'مسارا تحويل رئيسيان لاستكشاف سابقة الأعمال أو حجز استشارة مع فريق الخبراء الهندسيين',
+        'تكييف مخصص لنسخة الموبايل مع الحفاظ على توازن النصوص التحريرية ووضوح أزرار الإجراء ومؤشر التمرير',
+        'هوية بصرية هادئة ومتماسكة تعكس مستوى مشاريع السكن الفاخر والتشطيبات المعمارية المتكاملة',
+      ],
+    },
+    stats: [
+      {
+        label: { en: 'Delivery Scope', ar: 'نطاق التنفيذ' },
+        value: 'Turnkey',
+      },
+      {
+        label: { en: 'Design Direction', ar: 'الطابع البصري' },
+        value: 'Editorial',
+      },
+      {
+        label: { en: 'Viewport Adaptation', ar: 'التجاوب' },
+        value: '100% Mobile',
+      },
+    ],
+    image: '/images/projects/tower-top/desktop.jpg',
+    mobileImages: ['/images/projects/tower-top/mobile-1.jpg'],
+    color: '#D4AF37',
+    liveUrl: 'https://towertop-eg.com/',
+  },
 ];
 
 export const PROCESS_STAGES: ProcessStage[] = [

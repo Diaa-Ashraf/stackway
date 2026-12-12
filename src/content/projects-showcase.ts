@@ -10,6 +10,7 @@ export interface ProjectShowcaseItem {
   color: string;
   logo: string;
   desktopImage?: string;
+  desktopGallery?: string[];
   mobileImages?: string[];
   liveUrl?: string;
   specs: {
@@ -185,6 +186,110 @@ export const PROJECTS_SHOWCASE: ProjectShowcaseItem[] = [
         'محرك بحث ذكي، قائمة مفضلة، حسابات عملاء، سلة مشتريات فورية، وتبديل اللغة والعملة (USD)',
         'شريط أقسام دائري بصري للوحات السيارات ثلاثية الأبعاد والمضيئة، لوحات الأنمي، وساعات السيارات',
         'تجربة موبايل سريعة التصفح مع هيدر مدمج وعرض مباشر لقسم الأكثر مبيعا',
+      ],
+    },
+  },
+  {
+    id: 'stylab-pharma',
+    slug: 'stylab-pharma',
+    number: '04',
+    title: 'Stylab Pharma',
+    titleAr: 'ستاي لاب فارما — Stylab Pharma',
+    category: {
+      en: 'Healthcare & Pharmaceutical',
+      ar: 'رعاية صحية وأدوية',
+    },
+    color: '#D4AF37',
+    logo: '',
+    desktopImage: '/images/projects/stylab-pharma/desktop-1.jpg',
+    desktopGallery: ['/images/projects/stylab-pharma/desktop-2.jpg'],
+    liveUrl: 'https://www.stylabeg.com/',
+    specs: {
+      industry: {
+        en: 'Pharmaceuticals, Dietary Supplements & Cosmetics',
+        ar: 'الأدوية والمكملات الغذائية ومستحضرات التجميل',
+      },
+      services: {
+        en: 'Corporate Web Platform, Medical Product Catalog, Search & Filtering',
+        ar: 'منصة شركة أدوية، كتالوج مستحضرات طبية، نظام بحث وفلترة',
+      },
+      runsOn: {
+        en: 'Modern Web Application',
+        ar: 'تطبيق ويب متكامل',
+      },
+      languages: {
+        en: 'English',
+        ar: 'الإنجليزية',
+      },
+    },
+    overview: {
+      en: 'Stylab Pharma is an Egyptian pharmaceutical enterprise offering dietary supplements and cosmetic healthcare solutions through specialized manufacturing partnerships. We built a high-clarity corporate portal and searchable product directory featuring category filters (All Products, Dietary Supplements, Cosmetics), instant product search, corporate quality highlights, and direct medical catalog navigation.',
+      ar: 'تُعد ستاي لاب فارما شركة أدوية مصرية تقدم منتجات الرعاية الصحية والمكملات الغذائية ومستحضرات التجميل عبر شراكات تصنيع متخصصة. قمنا ببناء بوابة رقمية واضحة وكتالوج منتجات تفاعلي يدعم البحث الفوري والتصفية حسب القسم (المكملات الغذائية ومستحضرات التجميل) مع إبراز معايير الجودة والابتكار الدوائي.',
+    },
+    whatWeBuilt: {
+      en: [
+        'Dynamic corporate hero slider showcasing innovation across nutritional supplements and cosmetic care',
+        'Live interactive catalog with keyword search and category dropdown across All Products, Dietary Supplements, and Cosmetics',
+        'Structured medical packaging cards for formulas including Styzyme, Tuno-Gen, Tunomune, Prosta-Tune, Tima ORS, and Tima-Vit',
+        'Dedicated corporate pillars highlighting Quality and Innovation standards alongside News, Events, Blog, and Contact pages',
+      ],
+      ar: [
+        'سلايدر تعريفي للشركة يبرز الابتكار العلمي في قطاعات التغذية العلاجية والتجميل',
+        'كتالوج منتجات تفاعلي يتيح البحث السريع والفلترة عبر المكملات الغذائية ومستحضرات التجميل',
+        'عرض منظم للمستحضرات مثل Styzyme وTuno-Gen وTunomune وProsta-Tune وTima ORS ومجموعة Tima-Vit',
+        'صفحات مؤسسية متكاملة لمعايير الجودة والابتكار والأخبار والفعاليات والمدونة ونموذج التواصل',
+      ],
+    },
+  },
+  {
+    id: 'tower-top',
+    slug: 'tower-top',
+    number: '05',
+    title: 'Tower Top',
+    titleAr: 'تاور توب للإنشاءات والتشطيبات الفاخرة',
+    category: {
+      en: 'Construction & Luxury Finishing',
+      ar: 'إنشاءات وتشطيبات فاخرة',
+    },
+    color: '#D4AF37',
+    logo: '',
+    desktopImage: '/images/projects/tower-top/desktop.jpg',
+    mobileImages: ['/images/projects/tower-top/mobile-1.jpg'],
+    liveUrl: 'https://towertop-eg.com/',
+    specs: {
+      industry: {
+        en: 'Architectural Engineering, Construction & Luxury Finishing',
+        ar: 'الإنشاءات الهندسية والتشطيبات المعمارية الفاخرة',
+      },
+      services: {
+        en: 'Architectural Brand Experience, Editorial UI/UX, Responsive Development',
+        ar: 'تصميم واجهات معمارية، تجربة مستخدم تحريرية، وتطوير متجاوب',
+      },
+      runsOn: {
+        en: 'Responsive Desktop & Mobile Web',
+        ar: 'منصة ويب متجاوبة للديسكتوب والموبايل',
+      },
+      languages: {
+        en: 'English',
+        ar: 'الإنجليزية',
+      },
+    },
+    overview: {
+      en: 'Tower Top delivers turnkey premium construction and luxury interior/exterior finishing. We crafted a quiet-luxury architectural showcase defined by atmospheric twilight property photography, refined serif headlines ("We Build The Details That Make The Difference"), and focused conversion CTAs inviting clients to explore completed works or consult the engineering team.',
+      ar: 'تقدم شركة تاور توب خدمات الإنشاءات المتكاملة والتشطيبات الفاخرة للوحدات السكنية والمعمارية الراقية. صممنا تجربة ويب بطابع فخامة معمارية هادئة تجمع بين التصوير الليلي للواجهات والتايبوجرافي التحريري، مع أزرار واضحة لاستكشاف سابقة الأعمال وحجز استشارة هندسية متخصصة.',
+    },
+    whatWeBuilt: {
+      en: [
+        'Edge-to-edge architectural photography framing with balanced overlay legibility on desktop and mobile screens',
+        'Editorial serif typographic hierarchy anchored around Tower Top precision finishing standards',
+        'Dual action pathways directly in the viewport: Explore Our Work and Consult Our Experts',
+        'Tailored mobile hero framing featuring full-width stacked CTAs and animated vertical scroll indicator',
+      ],
+      ar: [
+        'توظيف التصوير المعماري الكامل للشاشة مع تباين مضبوط لوضوح النصوص على الكمبيوتر والموبايل',
+        'تسلسل تايبوجرافي تحريري يعكس الدقة الهندسية والفخامة المعمارية في التشطيبات',
+        'مسارا تفاعل مباشران في الواجهة الأولى: استكشاف الأعمال واستشارة الخبراء',
+        'تصميم مخصص لشاشات الموبايل مع ترتيب الأزرار عموديا ومؤشر تمرير أنيق للأسفل',
       ],
     },
   },

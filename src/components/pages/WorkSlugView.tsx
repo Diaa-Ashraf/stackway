@@ -216,89 +216,134 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
       </section>
 
       {/* 2.5 Responsive Multi-Device Gallery */}
-      {(project.desktopImage || (project.mobileImages && project.mobileImages.length > 0)) && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 lg:pt-16">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-            <div>
-              <h2 className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] flex items-center gap-2">
-                <span className="size-2 rounded-full" style={{ background: accentColor }} />
-                <span>{isAr ? 'واجهة المنصة عبر الأجهزة' : 'Multi-Device Interface'}</span>
-              </h2>
-              <p className="mt-2 text-lg sm:text-xl font-heading font-bold text-[#F7F6F2]">
-                {isAr
-                  ? 'تجربة متكاملة على شاشات الكمبيوتر والموبايل'
-                  : 'Precision-built across desktop and mobile viewports'}
-              </p>
-            </div>
-            <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
-              {isAr ? 'ديسكتوب + موبايل RTL' : 'Desktop + Mobile Viewport'}
-            </span>
-          </div>
+      {(project.desktopImage || (project.desktopGallery && project.desktopGallery.length > 0) || (project.mobileImages && project.mobileImages.length > 0)) && (() => {
+        const hasMobile = Boolean(project.mobileImages && project.mobileImages.length > 0);
+        const desktopScreens = [project.desktopImage, ...(project.desktopGallery || [])].filter(
+          (src): src is string => Boolean(src)
+        );
+        const isDesktopOnlyMulti = !hasMobile && desktopScreens.length > 1;
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {project.desktopImage && (
-              <Card3D
-                intensity={4}
-                className="lg:col-span-7 rounded-2xl p-4 sm:p-5 obsidian-surface border border-[var(--line)] flex flex-col justify-between"
-              >
-                <div className="flex items-center justify-between pb-3 mb-3 border-b border-[var(--line)]">
-                  <div className="flex items-center gap-1.5">
-                    <span className="size-2.5 rounded-full bg-[#D4AF37]/80" />
-                    <span className="size-2.5 rounded-full bg-white/20" />
-                    <span className="size-2.5 rounded-full bg-white/10" />
-                  </div>
-                  <span className="font-mono text-[11px] text-[var(--muted)] uppercase tracking-wider">
-                    {isAr ? 'نسخة سطح المكتب' : 'Desktop Viewport'}
+        return (
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 lg:pt-16">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div>
+                <h2 className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] flex items-center gap-2">
+                  <span className="size-2 rounded-full" style={{ background: accentColor }} />
+                  <span>
+                    {hasMobile
+                      ? isAr
+                        ? 'واجهة المنصة عبر الأجهزة'
+                        : 'Multi-Device Interface'
+                      : isAr
+                        ? 'واجهات سطح المكتب'
+                        : 'Multi-Screen Desktop Interface'}
                   </span>
-                </div>
-                <div className="relative w-full aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-[#070708]">
-                  <Image
-                    src={project.desktopImage}
-                    alt={`${title} desktop view`}
-                    fill
-                    className="object-cover object-top"
-                  />
-                </div>
-              </Card3D>
-            )}
-
-            {project.mobileImages && project.mobileImages.length > 0 && (
-              <div
-                className={`grid gap-4 sm:gap-5 ${
-                  project.desktopImage
-                    ? project.mobileImages.length === 1
-                      ? 'lg:col-span-5 grid-cols-1 max-w-[270px] mx-auto w-full'
-                      : 'lg:col-span-5 grid-cols-2'
-                    : 'lg:col-span-12 grid-cols-1 sm:grid-cols-2 md:grid-cols-3'
-                }`}
-              >
-                {project.mobileImages.map((mobImg, idx) => (
-                  <Card3D
-                    key={mobImg}
-                    intensity={5}
-                    className="rounded-2xl p-3 sm:p-4 obsidian-surface border border-[var(--line)] flex flex-col items-center"
-                  >
-                    <div className="w-full flex items-center justify-between pb-2.5 mb-2.5 border-b border-[var(--line)]">
-                      <span className="w-6 h-1 rounded-full bg-[#D4AF37]/60" />
-                      <span className="font-mono text-[10px] text-[var(--muted)] uppercase tabular-nums">
-                        {isAr ? `موبايل 0${idx + 1}` : `Mobile 0${idx + 1}`}
-                      </span>
-                    </div>
-                    <div className="relative w-full aspect-[9/19] overflow-hidden rounded-[1.1rem] border border-[#D4AF37]/35 bg-[#070708] shadow-[0_14px_34px_rgba(0,0,0,0.85)]">
-                      <Image
-                        src={mobImg}
-                        alt={`${title} mobile screen ${idx + 1}`}
-                        fill
-                        className="object-cover object-top"
-                      />
-                    </div>
-                  </Card3D>
-                ))}
+                </h2>
+                <p className="mt-2 text-lg sm:text-xl font-heading font-bold text-[#F7F6F2]">
+                  {hasMobile
+                    ? isAr
+                      ? 'تجربة متكاملة على شاشات الكمبيوتر والموبايل'
+                      : 'Precision-built across desktop and mobile viewports'
+                    : isAr
+                      ? 'استعراض شامل لشاشات المنصة والكتالوج التفاعلي'
+                      : 'Key desktop platform views and product discovery screens'}
+                </p>
               </div>
-            )}
-          </div>
-        </section>
-      )}
+              <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
+                {hasMobile
+                  ? isAr
+                    ? 'ديسكتوب + موبايل RTL'
+                    : 'Desktop + Mobile Viewport'
+                  : isAr
+                    ? 'استعراض سطح المكتب'
+                    : 'Desktop Viewports'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              {desktopScreens.map((deskSrc, idx) => (
+                <Card3D
+                  key={deskSrc}
+                  intensity={4}
+                  className={`${
+                    hasMobile
+                      ? 'lg:col-span-7'
+                      : isDesktopOnlyMulti
+                        ? 'lg:col-span-6'
+                        : 'lg:col-span-12 max-w-4xl mx-auto w-full'
+                  } rounded-2xl p-4 sm:p-5 obsidian-surface border border-[var(--line)] flex flex-col`}
+                >
+                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-[var(--line)]">
+                    <div className="flex items-center gap-1.5">
+                      <span className="size-2.5 rounded-full bg-[#D4AF37]/80" />
+                      <span className="size-2.5 rounded-full bg-white/20" />
+                      <span className="size-2.5 rounded-full bg-white/10" />
+                    </div>
+                    <span className="font-mono text-[11px] text-[var(--muted)] uppercase tracking-wider tabular-nums">
+                      {desktopScreens.length > 1
+                        ? isAr
+                          ? `نسخة سطح المكتب ${String(idx + 1).padStart(2, '0')}`
+                          : `Desktop View ${String(idx + 1).padStart(2, '0')}`
+                        : isAr
+                          ? 'نسخة سطح المكتب'
+                          : 'Desktop Viewport'}
+                    </span>
+                  </div>
+                  <div
+                    className={`relative w-full overflow-hidden rounded-xl border border-white/10 bg-[#070708] ${
+                      isDesktopOnlyMulti ? 'aspect-[16/9]' : 'aspect-[16/10]'
+                    }`}
+                  >
+                    <Image
+                      src={deskSrc}
+                      alt={`${title} desktop view ${idx + 1}`}
+                      fill
+                      className="object-cover object-top"
+                    />
+                  </div>
+                </Card3D>
+              ))}
+
+              {hasMobile && project.mobileImages && (
+                <div
+                  className={`grid gap-4 sm:gap-5 ${
+                    desktopScreens.length > 0
+                      ? project.mobileImages.length === 1
+                        ? 'lg:col-span-5 grid-cols-1 max-w-[270px] mx-auto w-full'
+                        : 'lg:col-span-5 grid-cols-2'
+                      : 'lg:col-span-12 grid-cols-1 sm:grid-cols-2 md:grid-cols-3'
+                  }`}
+                >
+                  {project.mobileImages.map((mobImg, idx) => (
+                    <Card3D
+                      key={mobImg}
+                      intensity={5}
+                      className="rounded-2xl p-3 sm:p-4 obsidian-surface border border-[var(--line)] flex flex-col items-center"
+                    >
+                      <div className="w-full flex items-center justify-between pb-2.5 mb-2.5 border-b border-[var(--line)]">
+                        <span className="w-6 h-1 rounded-full bg-[#D4AF37]/60" />
+                        <span className="font-mono text-[10px] text-[var(--muted)] uppercase tabular-nums">
+                          {isAr
+                            ? `موبايل ${String(idx + 1).padStart(2, '0')}`
+                            : `Mobile ${String(idx + 1).padStart(2, '0')}`}
+                        </span>
+                      </div>
+                      <div className="relative w-full aspect-[9/19] overflow-hidden rounded-[1.1rem] border border-[#D4AF37]/35 bg-[#070708] shadow-[0_14px_34px_rgba(0,0,0,0.85)]">
+                        <Image
+                          src={mobImg}
+                          alt={`${title} mobile screen ${idx + 1}`}
+                          fill
+                          className="object-cover object-top"
+                        />
+                      </div>
+                    </Card3D>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        );
+      })()}
 
       {/* 3. Overview & What We Built */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-24 border-b border-[var(--line)]">

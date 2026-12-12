@@ -129,12 +129,24 @@ body {
   font-family: var(--font-arabic), "Cairo", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+[dir="rtl"] .font-mono,
+.rtl .font-mono {
+  font-family: var(--font-arabic), "Cairo", var(--font-mono), sans-serif;
+  letter-spacing: 0;
+}
+
 [dir="rtl"] .tracking-tight,
 [dir="rtl"] .tracking-tighter,
 [dir="rtl"] .tracking-wide,
+[dir="rtl"] .tracking-wider,
+[dir="rtl"] .tracking-widest,
+[dir="rtl"] .mono-tag,
 .rtl .tracking-tight,
 .rtl .tracking-tighter,
-.rtl .tracking-wide {
+.rtl .tracking-wide,
+.rtl .tracking-wider,
+.rtl .tracking-widest,
+.rtl .mono-tag {
   letter-spacing: normal;
 }
 
