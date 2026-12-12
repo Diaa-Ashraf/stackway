@@ -490,6 +490,120 @@ export const PROJECTS_LIST: ProjectItem[] = [
     color: '#D4AF37',
     liveUrl: 'https://hourosgroup.online/',
   },
+  {
+    id: 'intok-academy',
+    slug: 'intok-academy',
+    number: '02',
+    title: {
+      en: 'INTOK Academy',
+      ar: 'أكاديمية INTOK للتعليم والتأهيل الدولي',
+    },
+    subtitle: {
+      en: 'European Study Abroad, Languages, Certified Translation & Vocational Training Platform',
+      ar: 'منصة الدراسة في أوروبا، تعلم اللغات، الترجمة المعتمدة والتدريب المهني',
+    },
+    category: {
+      en: 'EdTech / Academic Placement',
+      ar: 'منصة تعليمية وتأهيل دولي',
+    },
+    tags: {
+      en: ['EdTech', 'Study Abroad', 'Bilingual AR/EN', 'Admission Funnel'],
+      ar: ['منصة تعليمية', 'الدراسة بأوروبا', 'ثنائي اللغة', 'فحص القبول'],
+    },
+    summary: {
+      en: 'Comprehensive bilingual platform for INTOK Academy connecting students with 10+ European study destinations, certified translation, language programs, vocational tracks, admission eligibility checks, and end-to-end file preparation.',
+      ar: 'منصة تعليمية شاملة لأكاديمية INTOK تربط الطلاب بأكثر من 10 وجهات دراسية أوروبية، مع برامج تعلم اللغات، الترجمة المعتمدة، التأهيل المهني، فحص القبول الفوري، وتجهيز ملفات التقديم بنسبة اكتمال 100%.',
+    },
+    whatWeBuilt: {
+      en: [
+        'Interactive 4-track academic & vocational showcase covering Study Prep, Languages & Translation, Career Training, and Academic Services',
+        'Admission eligibility checker (فحص قبولك) paired with direct consultation booking and study-interest registration forms',
+        'Partner network & document readiness workflow tracking over 1,200 qualified students across 10+ European countries',
+        'Bilingual Arabic/English interface with quick WhatsApp inquiry integration across desktop and mobile viewports',
+      ],
+      ar: [
+        'بطاقة مسارات تفاعلية تغطي التأهيل للدراسة، اللغات والترجمة المعتمدة، التدريب المهني، والخدمات الأكاديمية',
+        'نظام فحص القبول وحجز الاستشارات ونموذج تسجيل الاهتمام بالدراسة في الجامعات الأوروبية',
+        'لوحة مؤشرات توثق تأهيل أكثر من 1,200 طالب عبر أكثر من 10 وجهات أوروبية بنسبة تجهيز ملفات 100%',
+        'واجهة عربية وإنجليزية متجاوبة بالكامل مع ربط فوري بواتساب لمتابعة ملفات الطلاب على الكمبيوتر والموبايل',
+      ],
+    },
+    stats: [
+      {
+        label: { en: 'European Destinations', ar: 'وجهات دراسية أوروبية' },
+        value: '10+',
+      },
+      {
+        label: { en: 'Qualified Students', ar: 'طالب ومتدرب مؤهل' },
+        value: '1,200+',
+      },
+      {
+        label: { en: 'File Preparation', ar: 'استكمال الملفات' },
+        value: '100%',
+      },
+    ],
+    image: '/images/projects/intok-academy/desktop.jpg',
+    mobileImages: ['/images/projects/intok-academy/mobile-1.jpg'],
+    color: '#D4AF37',
+    liveUrl: 'https://intok.online/ar',
+  },
+  {
+    id: 'regalest-store',
+    slug: 'regalest-store',
+    number: '03',
+    title: {
+      en: 'Regalest Store',
+      ar: 'متجر ريجاليست — Regalest Store',
+    },
+    subtitle: {
+      en: 'Luxury Automotive & Anime LED Wall Art, Gifts & Collectibles E-Commerce',
+      ar: 'متجر إلكتروني فاخر للوحات السيارات ثلاثية الأبعاد، لوحات الأنمي المضيئة والهدايا الملكية',
+    },
+    category: {
+      en: 'Luxury E-Commerce / Collectibles',
+      ar: 'تجارة إلكترونية فاخرة ومقتنيات',
+    },
+    tags: {
+      en: ['E-Commerce', 'Multi-Currency', 'Bilingual AR/EN', 'COD & WhatsApp'],
+      ar: ['متجر فاخر', 'متعدد العملات', 'ثنائي اللغة', 'دفع عند الاستلام'],
+    },
+    summary: {
+      en: 'Bespoke luxury e-commerce storefront for Regalest Store specializing in LED-illuminated 3D automotive and anime wall frames, luxury watches, savings bundles, bilingual AR/EN shopping, multi-currency checkout, and instant WhatsApp ordering.',
+      ar: 'متجر إلكتروني فاخر لعلامة Regalest Store متخصص في لوحات السيارات ثلاثية الأبعاد المضيئة بتقنية LED، لوحات الأنمي، ساعات السيارات، والباقات الموفرة، بتجربة ثنائية اللغة، تعدد العملات، الدفع عند الاستلام، والطلب الفوري عبر واتساب.',
+    },
+    whatWeBuilt: {
+      en: [
+        'Department-indexed storefront for 3D LED automotive frames, illuminated anime art, royal gift collections, and automotive watches',
+        'Interactive hero slider with dual conversion actions: Collection Explorer and instant WhatsApp direct order',
+        'Multi-currency pricing toggle (USD switcher), Arabic/English language switch, wishlist, customer accounts, and live cart',
+        'Nationwide cash-on-delivery shipping banners paired with an interactive circular category carousel on desktop and mobile',
+      ],
+      ar: [
+        'واجهة متجر مقسمة تشمل لوحات السيارات ثلاثية الأبعاد، لوحات الأنمي المضيئة، ساعات السيارات، والباقات الموفرة',
+        'سلايدر عرض رئيسي بمساري تحويل مباشرين: استكشاف التشكيلة أو الطلب الفوري عبر واتساب',
+        'تبديل اللغة العربية والإنجليزية وتعدد العملات مع قائمة المفضلة، حسابات العملاء، وسلة التسوق اللحظية',
+        'تغطية شحن لكل المحافظات مع الدفع عند الاستلام وشريط أقسام دائري تفاعلي متجاوب للموبايل والديسكتوب',
+      ],
+    },
+    stats: [
+      {
+        label: { en: 'Curated Divisions', ar: 'أقسام المقتنيات' },
+        value: '6+',
+      },
+      {
+        label: { en: 'Storefront Languages', ar: 'لغات المتجر' },
+        value: 'AR + EN',
+      },
+      {
+        label: { en: 'Direct Checkout', ar: 'مسارات الطلب' },
+        value: 'COD + WA',
+      },
+    ],
+    image: '/images/projects/regalest-store/desktop.jpg',
+    mobileImages: ['/images/projects/regalest-store/mobile-1.jpg'],
+    color: '#D4AF37',
+    liveUrl: 'https://regalest.stackway.cloud/',
+  },
 ];
 
 export const PROCESS_STAGES: ProcessStage[] = [

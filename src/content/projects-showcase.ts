@@ -80,6 +80,114 @@ export const PROJECTS_SHOWCASE: ProjectShowcaseItem[] = [
       ],
     },
   },
+  {
+    id: 'intok-academy',
+    slug: 'intok-academy',
+    number: '02',
+    title: 'INTOK Academy',
+    titleAr: 'أكاديمية INTOK للتعليم والتأهيل الدولي',
+    category: {
+      en: 'EdTech & Academic Placement',
+      ar: 'منصة تعليمية وتأهيل دولي',
+    },
+    color: '#D4AF37',
+    logo: '',
+    desktopImage: '/images/projects/intok-academy/desktop.jpg',
+    mobileImages: ['/images/projects/intok-academy/mobile-1.jpg'],
+    liveUrl: 'https://intok.online/ar',
+    specs: {
+      industry: {
+        en: 'International Education, Languages & Study Abroad',
+        ar: 'التعليم الدولي وتعلم اللغات والدراسة بالخارج',
+      },
+      services: {
+        en: 'Bilingual Architecture, Custom UI/UX, Lead & Admission Funnel',
+        ar: 'تصميم واجهات مخصص، منصة ثنائية اللغة، ومسار تسجيل القبول',
+      },
+      runsOn: {
+        en: 'Responsive Bilingual Web Platform',
+        ar: 'منصة ويب متجاوبة ثنائية اللغة',
+      },
+      languages: {
+        en: 'Arabic & English',
+        ar: 'العربية والإنجليزية',
+      },
+    },
+    overview: {
+      en: 'INTOK Academy required a high-trust multilingual portal to showcase accredited language courses, certified translation services, vocational training, and university placement across more than 10 European destinations. We engineered an interactive 4-track hero showcase, clear trust counters (1,200+ trained students, 100% file completion), instant eligibility checks, and seamless consultation booking.',
+      ar: 'احتاجت أكاديمية INTOK إلى منصة رقمية تعكس الثقة والاحترافية لعرض برامج اللغات والترجمة المعتمدة، التدريب المهني، والتأهيل للدراسة في أكثر من 10 دول أوروبية. قمنا ببناء تجربة مستخدم متكاملة تضم بطاقة مسارات تفاعلية، مؤشرات إنجاز واضحة (+1,200 طالب ومتدرب و100% استكمال ملفات)، فحص قبول فوري، وحجز استشارات بسهولة.',
+    },
+    whatWeBuilt: {
+      en: [
+        'Interactive 4-tab hero module spanning Study Abroad Prep, Languages & Translation, Vocational Training, and Academic Services',
+        'Dedicated admission eligibility checker (فحص قبولك) and consultation booking CTA in navigation and hero',
+        'Verified credibility indicators highlighting European university partnerships and certified translation workflows',
+        'Study-interest registration funnel and direct WhatsApp student support button',
+        'Clean RTL mobile-first adaptation preserving clear typography, badges, and key statistics cards',
+      ],
+      ar: [
+        'وحدة عرض تفاعلية رباعية التبويبات تغطي التأهيل للدراسة، اللغات والترجمة، التدريب المهني، والخدمات الأكاديمية',
+        'مسار فحص القبول وحجز الاستشارات المباشر من الشريط العلوي والهيرو مع صفحة تسجيل الاهتمام بالدراسة',
+        'إبراز الشراكات وبروتوكولات التعاون مع الجامعات الأوروبية وإجراءات تجهيز وترجمة الملفات المعتمدة',
+        'تكامل مباشر مع واتساب للتواصل السريع مع مستشاري القبول الأكاديمي',
+        'تكييف كامل لواجهة الموبايل بالاتجاه العربي RTL مع وضوح الأرقام القياسية وأزرار الإجراء',
+      ],
+    },
+  },
+  {
+    id: 'regalest-store',
+    slug: 'regalest-store',
+    number: '03',
+    title: 'Regalest Store',
+    titleAr: 'متجر ريجاليست — Regalest Store',
+    category: {
+      en: 'Luxury E-Commerce & Collectibles',
+      ar: 'تجارة إلكترونية فاخرة ومقتنيات',
+    },
+    color: '#D4AF37',
+    logo: '',
+    desktopImage: '/images/projects/regalest-store/desktop.jpg',
+    mobileImages: ['/images/projects/regalest-store/mobile-1.jpg'],
+    liveUrl: 'https://regalest.stackway.cloud/',
+    specs: {
+      industry: {
+        en: 'Luxury Decor, 3D LED Wall Art & Collectibles',
+        ar: 'الديكور الفاخر، اللوحات المضيئة والمقتنيات',
+      },
+      services: {
+        en: 'Custom E-Commerce Storefront, Multi-Currency & Brand UI',
+        ar: 'متجر إلكتروني مخصص، تعدد العملات وتصميم هوية فاخرة',
+      },
+      runsOn: {
+        en: 'Responsive Desktop & Mobile Storefront',
+        ar: 'منصة متجر متجاوبة للكمبيوتر والموبايل',
+      },
+      languages: {
+        en: 'Arabic RTL & English',
+        ar: 'العربية والإنجليزية',
+      },
+    },
+    overview: {
+      en: 'Regalest Store specializes in curated 3D LED-backlit automotive and anime wall art, luxury car-inspired timepieces, and royal gift bundles. We designed a gold-and-obsidian storefront highlighting precision LED craftsmanship, seamless AR/EN and USD currency switching, curated discount bundles, nationwide cash-on-delivery trust messaging, and rapid WhatsApp conversion.',
+      ar: 'يتخصص متجر ريجاليست في تقديم اللوحات الجدارية ثلاثية الأبعاد المضيئة بتقنية LED للسيارات والأنمي، وساعات السيارات الفاخرة، والباقات الموفرة للهدايا. صممنا واجهة متجر بطابع ذهبي وأسود فخم مع دعم العربية والإنجليزية وتعدد العملات (USD)، ونظام شحن لكافة المحافظات مع الدفع عند الاستلام وطلب فوري عبر واتساب.',
+    },
+    whatWeBuilt: {
+      en: [
+        'Editorial luxury hero slider showcasing 2026 Royal Collectibles edition with direct WhatsApp order action',
+        'Top promo announcement bar highlighting fast delivery and cash-on-delivery across all governorates',
+        'Smart product search, wishlist, customer account portal, live cart totals, and multi-currency USD switcher',
+        'Circular visual category carousel for 3D car frames, LED automotive art, illuminated anime art, and watches',
+        'Mobile-optimized storefront with streamlined header actions and Featured Best-Sellers grid',
+      ],
+      ar: [
+        'سلايدر رئيسي بطابع فاخر يعرض تشكيلة المقتنيات الملكية 2026 مع أزرار استكشاف التشكيلة والطلب عبر واتساب',
+        'شريط تنبيهات علوي لإبراز العروض السريعة والشحن الموثوق لكل المحافظات مع الدفع عند الاستلام',
+        'محرك بحث ذكي، قائمة مفضلة، حسابات عملاء، سلة مشتريات فورية، وتبديل اللغة والعملة (USD)',
+        'شريط أقسام دائري بصري للوحات السيارات ثلاثية الأبعاد والمضيئة، لوحات الأنمي، وساعات السيارات',
+        'تجربة موبايل سريعة التصفح مع هيدر مدمج وعرض مباشر لقسم الأكثر مبيعا',
+      ],
+    },
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectShowcaseItem | undefined {

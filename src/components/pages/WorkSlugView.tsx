@@ -265,7 +265,11 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
             {project.mobileImages && project.mobileImages.length > 0 && (
               <div
                 className={`grid gap-4 sm:gap-5 ${
-                  project.desktopImage ? 'lg:col-span-5 grid-cols-2' : 'lg:col-span-12 grid-cols-1 sm:grid-cols-2 md:grid-cols-3'
+                  project.desktopImage
+                    ? project.mobileImages.length === 1
+                      ? 'lg:col-span-5 grid-cols-1 max-w-[270px] mx-auto w-full'
+                      : 'lg:col-span-5 grid-cols-2'
+                    : 'lg:col-span-12 grid-cols-1 sm:grid-cols-2 md:grid-cols-3'
                 }`}
               >
                 {project.mobileImages.map((mobImg, idx) => (
