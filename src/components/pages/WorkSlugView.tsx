@@ -234,9 +234,13 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
                       ? isAr
                         ? 'واجهة المنصة عبر الأجهزة'
                         : 'Multi-Device Interface'
-                      : isAr
-                        ? 'واجهات سطح المكتب'
-                        : 'Multi-Screen Desktop Interface'}
+                      : desktopScreens.length > 1
+                        ? isAr
+                          ? 'واجهات سطح المكتب'
+                          : 'Multi-Screen Desktop Interface'
+                        : isAr
+                          ? 'واجهة المنصة'
+                          : 'Desktop Platform Interface'}
                   </span>
                 </h2>
                 <p className="mt-2 text-lg sm:text-xl font-heading font-bold text-[#F7F6F2]">
@@ -244,9 +248,13 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
                     ? isAr
                       ? 'تجربة متكاملة على شاشات الكمبيوتر والموبايل'
                       : 'Precision-built across desktop and mobile viewports'
-                    : isAr
-                      ? 'استعراض شامل لشاشات المنصة والكتالوج التفاعلي'
-                      : 'Key desktop platform views and product discovery screens'}
+                    : desktopScreens.length > 1
+                      ? isAr
+                        ? 'استعراض شامل لشاشات المنصة والكتالوج التفاعلي'
+                        : 'Key desktop platform views and product discovery screens'
+                      : isAr
+                        ? 'استعراض الواجهة الرئيسية للمنصة ولوحة التحكم'
+                        : 'Primary desktop platform view and live operational interface'}
                 </p>
               </div>
               <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
@@ -254,9 +262,13 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
                   ? isAr
                     ? 'ديسكتوب + موبايل RTL'
                     : 'Desktop + Mobile Viewport'
-                  : isAr
-                    ? 'استعراض سطح المكتب'
-                    : 'Desktop Viewports'}
+                  : desktopScreens.length > 1
+                    ? isAr
+                      ? 'استعراض سطح المكتب'
+                      : 'Desktop Viewports'
+                    : isAr
+                      ? 'نسخة سطح المكتب'
+                      : 'Desktop Viewport'}
               </span>
             </div>
 
@@ -394,12 +406,12 @@ export function WorkSlugView({ slug, lang = 'en' }: WorkSlugViewProps) {
             </Link>
           </div>
 
-          <ul className="grid gap-6 md:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {adjacentList.map((adj) => {
               const adjTitle = isAr ? adj.titleAr : adj.title;
               const adjCat = isAr ? adj.category.ar : adj.category.en;
               return (
-                <li key={adj.slug}>
+                <li key={adj.slug} className="min-w-0">
                   <Link href={`${prefix}/work/${adj.slug}`} className="group block">
                     <Card3D intensity={5} className="rounded-2xl overflow-hidden arch-corner-frame">
                       <div className="relative grid place-items-center overflow-hidden bg-[#070708] aspect-[4/3] border-b border-[var(--line)]">

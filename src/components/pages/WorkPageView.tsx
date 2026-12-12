@@ -162,16 +162,16 @@ export function WorkPageView({ lang = 'en' }: WorkPageViewProps) {
             </div>
           </Card3D>
         ) : (
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((proj) => {
               const title = isAr ? proj.titleAr : proj.title;
               const tag = isAr ? proj.tagAr : proj.tag;
               const desc = isAr ? proj.descAr : proj.desc;
 
               return (
-                <li key={proj.slug}>
+                <li key={proj.slug} className="min-w-0">
                   <Link href={`${prefix}/work/${proj.slug}`} className="group block h-full">
-                    <Card3D intensity={6} className="flex h-full flex-col rounded-2xl overflow-hidden arch-corner-frame">
+                    <Card3D intensity={6} className="min-w-0 flex h-full flex-col rounded-2xl overflow-hidden arch-corner-frame">
                       <div className="relative grid place-items-center overflow-hidden bg-[#070708] aspect-[4/3] border-b border-[var(--line)]">
                         <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-50 pointer-events-none" />
                         <div
@@ -191,7 +191,7 @@ export function WorkPageView({ lang = 'en' }: WorkPageViewProps) {
                         />
                       </div>
 
-                      <div className="relative z-10 flex flex-1 flex-col gap-3 p-5 sm:p-6">
+                      <div className="relative z-10 min-w-0 flex flex-1 flex-col gap-3 p-5 sm:p-6">
                         <p className="font-mono text-xs flex items-center gap-2 text-[var(--muted)]">
                           <span className="size-2 rounded-full shrink-0" style={{ background: proj.color || '#D4AF37' }} />
                           <span className="truncate">{tag}</span>

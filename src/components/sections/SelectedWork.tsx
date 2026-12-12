@@ -234,7 +234,7 @@ export function SelectedWork({ lang = 'en' }: SelectedWorkProps) {
 
             {/* Bottom Dock Controls & Horizontal Selector */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-3 rounded-2xl obsidian-surface">
-              <div className="flex items-center gap-2 overflow-x-auto max-w-full no-scrollbar px-1">
+              <div className="flex items-center gap-2 overflow-x-auto max-w-full min-w-0 sm:flex-1 no-scrollbar px-1">
                 {PROJECTS_LIST.map((proj, idx) => {
                   const active = idx === currentIndex;
                   return (
@@ -242,7 +242,7 @@ export function SelectedWork({ lang = 'en' }: SelectedWorkProps) {
                       key={proj.id}
                       type="button"
                       onClick={() => setCurrentIndex(idx)}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+                      className={`px-3.5 py-2.5 sm:py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
                         active
                           ? 'bg-gradient-to-r from-[#EBD082] to-[#D4AF37] text-[#070708] font-bold'
                           : 'text-[var(--muted)] hover:text-[#F7F6F2] bg-[#070708]'
@@ -266,7 +266,7 @@ export function SelectedWork({ lang = 'en' }: SelectedWorkProps) {
                     <ArrowLeft size={15} className="rtl:rotate-180" />
                   </button>
                 )}
-                <span className="font-mono text-xs text-[#EBD082] px-2 tabular-nums">
+                <span dir="ltr" className="font-mono text-xs text-[#EBD082] px-2 tabular-nums">
                   {currentIndex + 1} / {PROJECTS_LIST.length}
                 </span>
                 {PROJECTS_LIST.length > 1 && (

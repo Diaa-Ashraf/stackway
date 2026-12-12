@@ -402,6 +402,57 @@ export const PROJECTS_SHOWCASE: ProjectShowcaseItem[] = [
       ],
     },
   },
+  {
+    id: 'stackway-petroleum-erp',
+    slug: 'stackway-petroleum-erp',
+    number: '08',
+    title: 'Contracting & Petroleum Services ERP',
+    titleAr: 'نظام ERP للمقاولات والخدمات البترولية',
+    category: {
+      en: 'Enterprise ERP & Petroleum Operations',
+      ar: 'نظام ERP للمقاولات والخدمات البترولية',
+    },
+    color: '#D4AF37',
+    logo: '',
+    desktopImage: '/images/projects/stackway-petroleum-erp/desktop.jpg',
+    liveUrl: 'https://stackway.cloud/admin',
+    specs: {
+      industry: {
+        en: 'Oilfield Services, Heavy Contracting & Enterprise Finance',
+        ar: 'المقاولات والخدمات البترولية والإدارة المالية',
+      },
+      services: {
+        en: 'Custom Enterprise ERP, Executive KPIs, Accounting & Fleet Management',
+        ar: 'تصميم نظام ERP متكامل، لوحة مؤشرات تنفيذية، حسابات وأسطول',
+      },
+      runsOn: {
+        en: 'Cloud Enterprise Admin Web Application',
+        ar: 'منظومة ويب سحابية لإدارة الموارد',
+      },
+      languages: {
+        en: 'Arabic RTL + Financial Numerals',
+        ar: 'العربية RTL والأرقام المالية',
+      },
+    },
+    overview: {
+      en: 'Engineered for high-stakes contracting and petroleum services firms, this custom ERP centers on an Executive Owner Cockpit providing instant visibility over safe/bank liquidity, open site custodies, IPC (Interim Payment Certificate) receivables with retention guarantees, and fleet readiness—connected seamlessly to POS billing, procurement, breakdown intake, inventory, and double-entry financial ledgers.',
+      ar: 'صُمم هذا النظام المخصص لشركات المقاولات والخدمات البترولية ليوفر لوحة مالك تنفيذية (Owner Cockpit) تمنح الإدارة رؤية لحظية للسيولة بالخزائن والبنوك، وإجمالي العهد الميدانية المفتوحة، ومستحقات المستخلصات (IPC) مع محتجز ضمان الأعمال، وحالة أسطول السيارات والمعدات—متصلة مباشرة بنقاط البيع والمشتريات والمخزون واستلام الأعطال ودليل الحسابات والتقارير المالية.',
+    },
+    whatWeBuilt: {
+      en: [
+        'Owner Cockpit dashboard displaying real-time safe/bank cash liquidity, field custodies overdue tracking (>30 days), IPC progress billing & retention guarantees, and fleet operational status',
+        'One-click navigation tabs for Field Custody (العهد الميدانية), IPC Certificates (المستخلصات IPC), and Fleet & Equipment operations',
+        'Department-grouped quick-access ERP launchers spanning Sales POS, Breakdown Intake, Cash Receipts, Purchase Invoices, and Inventory Control',
+        'Complete financial governance suite: Chart of Accounts, Client/Supplier Account Statements, and Real-Time Cash Treasury Ledger',
+      ],
+      ar: [
+        'لوحة المالك التنفيذية لعرض السيولة المتاحة (خزائن وبنوك)، العهد الميدانية ومتابعة التأخير لأكثر من 30 يومًا، مستحقات المستخلصات IPC ومحتجز الضمان، وأسطول السيارات والمعدات',
+        'أزرار وصول رئيسية مدمجة للتنقل الفوري بين العهد الميدانية، المستخلصات IPC، وإدارة الأسطول والمعدات',
+        'شبكة اختصارات مصنفة حسب الإدارة تشمل نقطة البيع، استلام الأعطال، استلام النقدية، فواتير المشتريات، وإدارة المنتجات والمخزون',
+        'منظومة التقارير والحسابات الكاملة: دليل الحسابات، كشف الحساب التفصيلي، وكشف الخزينة اللحظي',
+      ],
+    },
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectShowcaseItem | undefined {

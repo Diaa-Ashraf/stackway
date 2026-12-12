@@ -829,6 +829,62 @@ export const PROJECTS_LIST: ProjectItem[] = [
     color: '#D4AF37',
     liveUrl: 'https://elgendy.stackway.cloud',
   },
+  {
+    id: 'stackway-petroleum-erp',
+    slug: 'stackway-petroleum-erp',
+    number: '08',
+    title: {
+      en: 'Contracting & Petroleum Services ERP',
+      ar: 'نظام ERP للمقاولات والخدمات البترولية',
+    },
+    subtitle: {
+      en: 'Executive Owner Cockpit for Liquidity, IPC Certificates, Field Custody, Fleet & Double-Entry Accounting',
+      ar: 'لوحة المالك التنفيذية ونظام ERP متكامل للسيولة، المستخلصات IPC، العهد الميدانية، الأسطول، والحسابات',
+    },
+    category: {
+      en: 'Enterprise ERP / Petroleum & Contracting',
+      ar: 'نظام ERP للمقاولات والبترول',
+    },
+    tags: {
+      en: ['Enterprise ERP', 'IPC Billing', 'Fleet & Custody', 'Chart of Accounts'],
+      ar: ['نظام ERP متكامل', 'مستخلصات IPC', 'الأسطول والعهد', 'دليل الحسابات'],
+    },
+    summary: {
+      en: 'Enterprise Arabic RTL Owner Cockpit & ERP platform tailored for contracting and oilfield service companies, delivering real-time treasury & bank liquidity, open field custody with overdue alerts, IPC certificates & retention guarantees, fleet availability, POS, inventory, and full chart-of-accounts ledgers.',
+      ar: 'منصة ERP متكاملة ولوحة المالك التنفيذية (Owner Cockpit) المصممة لشركات المقاولات والخدمات البترولية، توفر متابعة لحظية للسيولة بالخزائن والبنوك، العهد الميدانية وتنبيهات التأخير، مستحقات المستخلصات IPC ومحتجز ضمان الأعمال، حالة الأسطول والمعدات، مع نظام متكامل للمبيعات والمشتريات والمخزون ودليل الحسابات.',
+    },
+    whatWeBuilt: {
+      en: [
+        'Executive Owner Cockpit tracking real-time cash & bank liquidity, open field custodies with 30-day overdue alerts, IPC receivables & retention guarantees, and active vehicle fleet metrics',
+        'Quick-access ERP command grid bridging Sales POS & invoicing, Cash Receipts/Vouchers, Purchase & Supply Invoices, and Product Inventory control',
+        'Field operations workflows covering Interim Payment Certificates (IPC), Imprest Custody reconciliation, Equipment Fleet maintenance, and Breakdown Fault Intake',
+        'Full double-entry accounting engine featuring Chart of Accounts, Account Statements, and Cash Treasury Ledger reports in an intuitive RTL interface',
+      ],
+      ar: [
+        'لوحة المالك التنفيذية لمراقبة السيولة بالخزائن والبنوك، العهد الميدانية المفتوحة وتنبيهات الـ 30 يومًا، مستحقات المستخلصات IPC ومحتجز الضمان، وأسطول السيارات والمعدات',
+        'شبكة اختصارات ذكية تربط نقطة البيع وإصدار الفواتير، سندات استلام النقدية، فواتير المشتريات والتوريد، وإدارة المنتجات والمخزون',
+        'إدارة العمليات الميدانية للمستخلصات IPC وتصفية العهد الميدانية واستلام الأعطال ومتابعة الصيانة الدورية للأسطول',
+        'منظومة محاسبية متكاملة تضم دليل الحسابات وكشف الحساب وكشف الخزينة بواجهة عربية RTL دقيقة',
+      ],
+    },
+    stats: [
+      {
+        label: { en: 'Executive Cockpit KPIs', ar: 'مؤشرات المالك اللحظية' },
+        value: '4 Pillars',
+      },
+      {
+        label: { en: 'Field Operations', ar: 'إدارة الميدان' },
+        value: 'IPC + Fleet',
+      },
+      {
+        label: { en: 'Core Architecture', ar: 'المنظومة الكاملة' },
+        value: 'Full ERP + Accounting',
+      },
+    ],
+    image: '/images/projects/stackway-petroleum-erp/desktop.jpg',
+    color: '#D4AF37',
+    liveUrl: 'https://stackway.cloud/admin',
+  },
 ];
 
 export const PROCESS_STAGES: ProcessStage[] = [
